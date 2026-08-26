@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Barre de Son 2.1 120W">
+  <defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#eef6fb"/>
+    <stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="bodyLight" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset="0.55" stop-color="#eef1f4"/>
+    <stop offset="1" stop-color="#cdd4da"/>
+  </linearGradient>
+  <linearGradient id="bodyLightV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset="0.6" stop-color="#eef1f4"/>
+    <stop offset="1" stop-color="#ccd3d9"/>
+  </linearGradient>
+  <linearGradient id="bodyDark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5c6672"/>
+    <stop offset="0.55" stop-color="#3d454e"/>
+    <stop offset="1" stop-color="#262c33"/>
+  </linearGradient>
+  <linearGradient id="bodySilver" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#c7ced4"/>
+    <stop offset="0.15" stop-color="#f4f6f8"/>
+    <stop offset="0.5" stop-color="#dde3e8"/>
+    <stop offset="0.85" stop-color="#f4f6f8"/>
+    <stop offset="1" stop-color="#b9c1c8"/>
+  </linearGradient>
+  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#79c8ec"/>
+    <stop offset="1" stop-color="#2c7293"/>
+  </linearGradient>
+  <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2b3947"/>
+    <stop offset="0.5" stop-color="#17222c"/>
+    <stop offset="1" stop-color="#0c1319"/>
+  </linearGradient>
+  <linearGradient id="glassWarm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3a2a22"/>
+    <stop offset="0.55" stop-color="#221712"/>
+    <stop offset="1" stop-color="#140d0a"/>
+  </linearGradient>
+  <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#334a5c"/>
+    <stop offset="0.5" stop-color="#14212c"/>
+    <stop offset="1" stop-color="#0a1319"/>
+  </linearGradient>
+  <linearGradient id="screenSheen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+    <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.03"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="shadowGrad" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#0b1520" stop-opacity="0.30"/>
+    <stop offset="0.7" stop-color="#0b1520" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#0b1520" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="steamFade" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+  <rect width="800" height="800" fill="url(#bgGrad)"/>
+  <ellipse cx="400" cy="500" rx="220" ry="16" fill="url(#shadowGrad)"/>
+  <rect x="160" y="420" width="480" height="80" rx="28" fill="url(#bodyDark)" stroke="#11161b" stroke-width="2"/>
+  <g>
+    <circle cx="184" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="198" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="212" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="226" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="240" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="254" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="268" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="282" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="296" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="310" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="324" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="338" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="352" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="366" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="380" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="394" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="184" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="198" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="212" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="226" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="240" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="254" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="268" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="282" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="296" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="310" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="324" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="338" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="352" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="366" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="380" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="394" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="184" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="198" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="212" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="226" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="240" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="254" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="268" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="282" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="296" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="310" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="324" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="338" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="352" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="366" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="380" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="394" cy="468" r="2.2" fill="#4a5560"/>
+  </g>
+  <g>
+    <circle cx="360" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="374" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="388" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="402" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="416" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="430" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="444" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="458" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="472" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="486" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="500" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="514" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="528" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="542" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="556" cy="440" r="2.2" fill="#4a5560"/>
+    <circle cx="360" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="374" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="388" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="402" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="416" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="430" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="444" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="458" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="472" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="486" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="500" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="514" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="528" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="542" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="556" cy="454" r="2.2" fill="#4a5560"/>
+    <circle cx="360" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="374" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="388" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="402" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="416" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="430" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="444" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="458" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="472" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="486" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="500" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="514" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="528" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="542" cy="468" r="2.2" fill="#4a5560"/>
+    <circle cx="556" cy="468" r="2.2" fill="#4a5560"/>
+  </g>
+  <circle cx="400" cy="460" r="10" fill="url(#accentGrad)" />
+  <rect x="430" y="452" width="40" height="16" rx="8" fill="#1c2732" />
+  <circle cx="510" cy="460" r="6" fill="#7fd2f0" />
+  <rect x="180" y="494" width="20" height="8" rx="3" fill="#11161b" />
+  <rect x="600" y="494" width="20" height="8" rx="3" fill="#11161b" />
+  <text x="400" y="560" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#8a94a0" text-anchor="middle" letter-spacing="1">NOVARA 2.1 · 120W</text>
+
+</svg>

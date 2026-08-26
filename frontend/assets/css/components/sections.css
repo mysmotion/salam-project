@@ -1,0 +1,356 @@
+/*
+  SECTIONS GENERIQUES REUTILISABLES
+  ----------------------------------
+  Blocs de mise en page utilises sur plusieurs pages (accueil,
+  categories, marques, promotions, a-propos...) : en-tete de section,
+  grille de categories, bloc mission/chiffres, temoignages, bandeau
+  newsletter. Regroupes ici (plutot que dans pages/home.css) car ils
+  ne sont pas propres a la page d'accueil.
+*/
+
+.section {
+  padding-block: var(--section-padding-block);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out-smooth), transform 0.8s var(--ease-out-smooth);
+}
+
+.section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section--tint {
+  background-color: var(--color-gray-50);
+  border-radius: var(--radius-lg);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--section-header-gap);
+  flex-wrap: wrap;
+}
+
+.section-header__text {
+  max-width: 56ch;
+}
+
+.section-header__text p {
+  margin-top: var(--space-2);
+}
+
+.section-header__link {
+  font-weight: 600;
+  color: var(--color-primary-600);
+  white-space: nowrap;
+}
+
+.section-header__link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Pilules de filtre/tri (ex: "Most popular / New in
+   stock / Top rated" sur la page d'accueil) : une seule pilule pleine
+   (noire) active a la fois, les autres restent en contour discret. ---------- */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.filter-pill {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-gray-200);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.filter-pill.is-active {
+  background-color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: var(--color-white);
+  transform: scale(1.03);
+}
+
+/* ---------- Categories ---------- */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-sand-200);
+  text-align: center;
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+}
+
+.category-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-clay-300);
+  transform: translateY(-4px);
+}
+
+/* Conteneur carre a coins adoucis (pas un simple cercle "icon-library"
+   par defaut) : distinctif, et laisse plus de place a des traits fins. */
+.category-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-clay-100);
+  color: var(--color-clay-600);
+  transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
+}
+
+.category-card:hover .category-card__icon {
+  background-color: var(--color-clay-500);
+  color: var(--color-white);
+  transform: rotate(-4deg) scale(1.06);
+}
+
+.category-card__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.category-card__desc {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1100px) {
+  .categories-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Marques ---------- */
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-sand-200);
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+}
+
+.brand-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-clay-300);
+  transform: translateY(-4px);
+}
+
+.brand-card__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-deep);
+  color: var(--color-paper);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  transition: transform var(--transition-base);
+}
+
+:root[data-theme="dark"] .brand-card__logo {
+  background-color: var(--color-clay-600);
+  color: var(--color-white);
+}
+
+.brand-card:hover .brand-card__logo {
+  transform: scale(1.08);
+}
+
+.brand-card__name {
+  font-size: 1.1rem;
+}
+
+.brand-card__link {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-primary-600);
+}
+
+@media (max-width: 900px) {
+  .brands-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .brands-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Mission / chiffres cles ---------- */
+.mission {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.mission__intro p {
+  margin-top: var(--space-3);
+}
+
+.mission__stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.mission-stat {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.mission-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.mission-stat__number {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 2.25rem;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] .mission-stat__number {
+  color: var(--color-text);
+}
+
+.mission-stat__label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Mosaïque 3 images (page À propos). ---------- */
+.mission__gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.mission__gallery-mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+.mission__gallery-mosaic > :first-child {
+  grid-row: span 2;
+}
+
+@media (max-width: 900px) {
+  .mission__gallery-mosaic {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .mission {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .mission__stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Bandeau newsletter avant le footer ---------- */
+.newsletter-cta {
+  max-width: var(--container-max);
+  margin: var(--space-8) auto;
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  /* Fige volontairement en degrade marine (independant du theme, comme
+     le footer) : c'est le SEUL bandeau du site en fond sombre "impact",
+     l'or du bouton y ressort alors davantage plutot que d'etre noye
+     partout ailleurs. */
+  background: linear-gradient(120deg, var(--color-navy-900), var(--color-navy-800));
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.newsletter-cta__text h2 {
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.newsletter-cta__text p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.newsletter-cta .btn--ghost {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--color-white);
+}
+
+.newsletter-cta .btn--ghost:hover {
+  /* Volontairement fige (voir footer.css) : ce bouton vit dans un
+     bandeau sombre permanent, independant du theme du site. */
+  background-color: var(--color-gold-500);
+  border-color: var(--color-gold-500);
+  color: var(--color-on-gold);
+}

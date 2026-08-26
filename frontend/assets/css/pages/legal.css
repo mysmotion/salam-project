@@ -1,0 +1,41 @@
+/*
+  PAGES LEGALES (confidentialite.html, conditions.html)
+  ----------------------------------
+  Simple mise en page "article" : texte en colonne unique, largeur de
+  lecture confortable, hierarchie de titres claire.
+*/
+
+.legal-content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding-bottom: var(--space-9);
+}
+
+.legal-content h2 {
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-3);
+}
+
+.legal-content h2:first-child {
+  margin-top: 0;
+}
+
+.legal-content p {
+  margin-bottom: var(--space-3);
+}
+
+.legal-content ul {
+  margin: var(--space-3) 0 var(--space-4) var(--space-5);
+  list-style: disc;
+}
+
+.legal-content li {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.legal-content__updated {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}

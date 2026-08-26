@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // Applique le theme sauvegarde (ou la preference systeme) AVANT le
+    // premier rendu, pour eviter un flash de theme clair au chargement
+    // d'une page en mode sombre (voir assets/js/modules/themeToggle.js
+    // pour la suite de la logique, chargee plus tard en tant que module).
+    (function () {
+      try {
+        var stored = localStorage.getItem('salamvision_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages | Salam Vision Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/base/variables.css?v=14" />
+  <link rel="stylesheet" href="../assets/css/base/typography.css?v=13" />
+  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/forms.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/toast.css?v=9" />
+  <link rel="stylesheet" href="assets/css/admin.css?v=9" />
+  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=4" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo"><img src="../assets/images/logo.png" alt="" class="admin-sidebar__logo-mark" />Salam<span>Vision</span></div>
+      <nav class="admin-nav">
+        <a href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Tableau de bord</a>
+        <a href="produits.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Produits</a>
+        <a href="categories.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 12.3L12 20.8 3.4 12.3a3 3 0 010-4.2L9 2.5h6l5.6 5.6a3 3 0 010 4.2z"/><circle cx="12" cy="9" r="1.2"/></svg>Catégories</a>
+        <a href="marques.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.9-6.2 3.9 1.6-7L2 9.2l7.1-.6z"/></svg>Marques</a>
+        <a href="commandes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Commandes</a>
+        <a href="messages.html" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>Messages</a>
+        <a href="clients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Clients</a>
+        <a href="parametres.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09A1.65 1.65 0 0015 4.6a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019 9c.14.36.4.68.73.9.32.23.7.36 1.1.36H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Paramètres</a>
+        <a href="journal.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>Journal</a>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <div class="admin-user"><span class="admin-user__avatar">A</span><span class="admin-user__name" id="adminUserName">...</span></div>
+        <button class="btn btn--ghost" id="logoutBtn" style="width:100%; justify-content:center;">Déconnexion</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar"><h1>Messages de contact</h1></div>
+
+      <div class="admin-panel">
+        <div class="admin-panel__header" style="flex-wrap: wrap; gap: var(--space-3);">
+          <input type="search" id="messageSearch" placeholder="Nom, email ou sujet..." style="min-width: 240px;" />
+          <select id="messageStatusFilter">
+            <option value="">Tous les statuts</option>
+            <option value="nouveau">Nouveau</option>
+            <option value="lu">Lu</option>
+            <option value="traite">Traité</option>
+          </select>
+          <input type="date" id="messageDateFrom" title="À partir du" />
+          <input type="date" id="messageDateTo" title="Jusqu'au" />
+          <label class="filter-checkbox" style="display:flex; align-items:center; gap: var(--space-2); font-size: 0.85rem;">
+            <input type="checkbox" id="messageShowArchived" /> Afficher les archivés
+          </label>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Contact</th><th>Sujet</th><th>Message</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead>
+          <tbody id="messagesTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="assets/js/pages/messages.js?v=9"></script>
+</body>
+</html>

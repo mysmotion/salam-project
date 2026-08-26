@@ -1,0 +1,255 @@
+/*
+  CARTE PRODUIT
+  ----------------------------------
+  Composant central du site. Traitement "systeme de photographie" plutot
+  que "cartes flottantes translucides" : chaque produit est mis en
+  scene sur le MEME fond studio (.product-card__media, un ton papier
+  distinct du corps de la carte), avec le MEME cadrage et la MEME
+  ombre — pour donner l'impression d'un vrai catalogue photographie de
+  maniere coherente, pas de vignettes recuperees ca et la. Bordure fine
+  + ombre douce (logique combinee, pas juste une ombre generique) pour
+  definir le bord de carte.
+*/
+
+.product-card {
+  --product-card-border: var(--card-border);
+  --product-card-radius: var(--card-radius);
+  --product-card-shadow: var(--shadow-card-rest);
+  --product-card-shadow-hover: var(--shadow-card-hover);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: var(--product-card-border);
+  border-radius: var(--product-card-radius);
+  box-shadow: var(--product-card-shadow);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+}
+
+.product-card:hover {
+  box-shadow: var(--product-card-shadow-hover);
+  border-color: var(--color-clay-300);
+  transform: translateY(-5px);
+}
+
+.product-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  padding: var(--space-6);
+  background-color: var(--surface-media);
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease-out-smooth);
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.06);
+}
+
+.product-card__tag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.product-card__tag--new {
+  /* Fige (voir footer.css) : le badge "Nouveau" reste marine dans les
+     deux themes. */
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+/* Badge de remise : couleur explicitement reservee aux remises (voir
+   variables.css) — le seul badge dore de la carte produit, pour ne
+   pas banaliser l'or ailleurs sur la page. */
+.product-card__tag--discount {
+  top: var(--space-3);
+  left: auto;
+  right: var(--space-3);
+  background-color: var(--color-gold-500);
+  color: var(--color-on-gold);
+}
+
+.product-card__tag--new ~ .product-card__tag--discount {
+  right: var(--space-3);
+}
+
+.product-card__wishlist {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.product-card__wishlist:hover {
+  transform: scale(1.1);
+  color: var(--color-danger);
+}
+
+.product-card__wishlist.is-active {
+  color: var(--color-danger);
+}
+
+.product-card__wishlist.is-active svg {
+  fill: currentColor;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  padding-top: 0;
+}
+
+/* ---------- Ligne d'action : "Buy now" (pilule pleine largeur) +
+   prix (pilule fixe) cote a cote, plutot qu'un bouton pleine largeur
+   suivi du prix en petit au-dessus (traitement precedent). ---------- */
+.product-card__cta-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.product-card__add-btn {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--space-3);
+  font-size: 0.85rem;
+  gap: var(--space-2);
+}
+
+.product-card__add-btn.is-added {
+  background-color: var(--color-success);
+}
+
+.product-card__add-btn:disabled {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-400);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.product-card__price-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-500);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ---------- Ligne d'info : nom + note a gauche, lien "Details" a
+   droite (aligne avec la carte produit du mockup fourni). ---------- */
+.product-card__info-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.product-card__brand {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-primary-600);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.product-card__name {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.product-card__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.product-card__star {
+  color: var(--color-gold-500);
+  fill: currentColor;
+}
+
+.product-card__reviews {
+  color: var(--color-gray-400);
+}
+
+.product-card__details-link {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-bottom: 2px;
+}
+
+.product-card__details-link:hover {
+  color: var(--color-primary-600);
+}
+
+.product-card__availability {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.product-card__availability--en_stock { color: var(--color-success); }
+.product-card__availability--stock_faible { color: var(--color-warning); }
+.product-card__availability--rupture { color: var(--color-danger); }
+
+/* ---------- Grille de produits reutilisable ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--product-grid-gap);
+}
+
+@media (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 780px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+}

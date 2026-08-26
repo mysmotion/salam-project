@@ -1,0 +1,199 @@
+/*
+  PAGE CHECKOUT
+  ----------------------------------
+  Reprend la mise en page a 2 colonnes du panier (cart-layout,
+  cart-summary deja definis dans cart.css) pour rester visuellement
+  coherent, et ajoute : le formulaire de livraison, le choix du mode
+  de paiement, et le panneau de confirmation affiche apres validation.
+*/
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.checkout-section {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.checkout-section h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.checkout-section__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-500);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+}
+
+/* Les styles .form-grid / .form-field sont mutualises dans components/forms.css */
+
+/* ---------- Choix du mode de paiement ---------- */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1.5px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.payment-option:has(input:checked) {
+  border-color: var(--color-primary-400);
+  background-color: var(--color-primary-50);
+}
+
+.payment-option input {
+  accent-color: var(--color-primary-500);
+  width: 18px;
+  height: 18px;
+}
+
+.payment-option__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-primary-600);
+  flex-shrink: 0;
+}
+
+.payment-option__label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.payment-option__hint {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.card-simulation-fields {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-gray-200);
+}
+
+.card-simulation-fields.is-visible {
+  display: grid;
+}
+
+.card-simulation-notice {
+  grid-column: 1 / -1;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  background-color: var(--color-gray-50);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Recap commande (readonly) ---------- */
+.checkout-summary-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.checkout-summary-item img {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.checkout-summary-item__name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.checkout-summary-item__qty {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.checkout-summary-item__price {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ---------- Confirmation ---------- */
+.order-confirmation {
+  max-width: 640px;
+  margin: var(--space-9) auto;
+  padding: var(--space-8);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  animation: fade-in 0.5s var(--ease-out-smooth);
+}
+
+.order-confirmation__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-5);
+  border-radius: var(--radius-full);
+  background-color: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+.order-confirmation__number {
+  display: inline-block;
+  margin-block: var(--space-3) var(--space-6);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-700);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.order-confirmation .btn {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-simulation-fields.is-visible {
+    grid-template-columns: 1fr;
+  }
+}

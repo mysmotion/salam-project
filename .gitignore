@@ -1,0 +1,21 @@
+# Dependances
+node_modules/
+
+# Variables d'environnement (secrets, cles JWT, identifiants MySQL)
+.env
+.env.local
+
+# Logs
+npm-debug.log*
+*.log
+
+# Local previews, screenshots and browser test profiles
+.tmp/
+
+# Systeme
+.DS_Store
+Thumbs.db
+
+# Editeurs
+.vscode/
+.idea/

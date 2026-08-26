@@ -1,0 +1,82 @@
+/*
+  RESET CSS — normalise les comportements par defaut des navigateurs.
+  Chaque navigateur applique des styles par defaut differents (marges,
+  tailles de police...). Ce reset "remet les compteurs a zero" pour
+  qu'on parte tous du meme point de depart.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding/border inclus dans la largeur totale */
+  margin: 0;
+  padding: 0;
+}
+
+/* Un etat applicatif explicite doit primer sur les display des composants. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+/* Le scroll fluide est gere en JS (scroll-behavior en CSS coupe court
+   le controle fin des animations custom), mais on garde un fallback. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100svh;
+  line-height: 1.5;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Respecte les utilisateurs qui desactivent les animations (accessibilite) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

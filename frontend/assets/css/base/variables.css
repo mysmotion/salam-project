@@ -1,0 +1,325 @@
+/*
+  DESIGN TOKENS — Salam Vision
+  ----------------------------------
+  Toutes les valeurs de design (couleurs, espacements, ombres...) sont
+  centralisees ici sous forme de "custom properties" CSS (variables).
+  Une seule source de verite : changer une couleur ici met a jour tout
+  le site, sans jamais coder une couleur "en dur" dans un composant.
+
+  DIRECTION VISUELLE — commerce premium, technologie et precision :
+  - La palette Salam Vision existante est preservee : bleu nuit,
+    bleu electrique, surfaces claires legerement froides et blanc.
+  - Les couleurs de marque pilotent les CTA, les etats actifs et les
+    informations commerciales. Elles ne sont pas remplacees par les
+    couleurs des references d'art direction.
+  - Les alias semantiques ci-dessous separent la valeur de couleur de
+    son role. Les prochaines sections pourront ainsi evoluer sans
+    modifier les donnees, le balisage fonctionnel ou la marque.
+*/
+
+:root {
+  /* ---------- Surfaces claires et encre marine ---------- */
+  --color-paper:      #f7f9fc;
+  --color-paper-dim:  #edf2f8;
+  --color-ink:        #07101f;
+  --color-ink-soft:   #647086;
+
+  /* ---------- Bleu nuit : hero, navigation et sections d'impact ---------- */
+  --color-deep:    #020713;
+  --color-deep-2:  #071222;
+  --color-deep-3:  #0c1b31;
+
+  /* ---------- Bleu electrique : accent principal ---------- */
+  --color-clay-100: #eaf1ff;
+  --color-clay-200: #cddfff;
+  --color-clay-300: #94baff;
+  --color-clay-500: #1267f3;
+  --color-clay-600: #0758dc;
+  --color-clay-700: #0845b3;
+
+  /* ---------- Bleu clair : accent secondaire ---------- */
+  --color-brass-300: #9bc2ff;
+  --color-brass-500: #4b8df8;
+  --color-brass-700: #145ac5;
+
+  /* ---------- Echelle neutre froide ---------- */
+  --color-sand-100: #eef2f7;
+  --color-sand-200: #dde4ee;
+  --color-sand-300: #c5cfdd;
+  --color-sand-400: #97a5b8;
+  --color-sand-500: #718096;
+  --color-sand-600: #526176;
+
+  --color-white: #ffffff;
+
+  /* ---------- Roles de marque et surfaces ---------- */
+  --brand-primary: var(--color-clay-500);
+  --brand-primary-hover: var(--color-clay-600);
+  --brand-primary-active: var(--color-clay-700);
+  --brand-primary-soft: var(--color-clay-100);
+  --brand-primary-border: var(--color-clay-200);
+  --brand-dark: var(--color-deep);
+  --brand-dark-raised: var(--color-deep-2);
+  --brand-dark-soft: var(--color-deep-3);
+
+  --surface-canvas: var(--color-paper);
+  --surface-subtle: var(--color-paper-dim);
+  --surface-card: var(--color-white);
+  --surface-media: var(--color-paper-dim);
+  --surface-inverse: var(--color-deep);
+
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-soft);
+  --text-muted: var(--color-sand-500);
+  --text-inverse: var(--color-white);
+  --text-link: var(--color-clay-600);
+
+  /* ---------- Alias neutres (compatibilite composants partages) ---------- */
+  --color-gray-50:   var(--color-paper);
+  --color-gray-100:  var(--color-sand-100);
+  --color-gray-200:  var(--color-sand-200);
+  --color-gray-300:  var(--color-sand-300);
+  --color-gray-400:  var(--color-sand-400);
+  --color-gray-500:  var(--color-sand-500);
+  --color-gray-600:  var(--color-sand-600);
+  --color-gray-700:  #344258;
+  --color-gray-800:  var(--color-ink);
+  --color-gray-900:  var(--color-deep);
+
+  --color-surface-muted: var(--color-paper-dim);
+
+  /* Alias de retro-compatibilite : le systeme de composants partages
+     (buttons.css, sections.css...) reference encore --color-primary-* /
+     --color-navy-* / --color-gold-* par convention historique — on les
+     fait pointer vers la nouvelle palette plutot que de renommer des
+     dizaines de regles dans chaque fichier. */
+  --color-primary-50:  var(--color-clay-100);
+  --color-primary-100: var(--color-clay-100);
+  --color-primary-200: var(--color-clay-200);
+  --color-primary-300: var(--color-clay-300);
+  --color-primary-400: var(--color-clay-300);
+  --color-primary-500: var(--color-clay-500);
+  --color-primary-600: var(--color-clay-600);
+  --color-primary-700: var(--color-clay-700);
+
+  --color-navy-50:  var(--color-paper);
+  --color-navy-100: var(--color-sand-100);
+  --color-navy-200: var(--color-sand-200);
+  --color-navy-600: var(--color-deep-3);
+  --color-navy-700: var(--color-deep-2);
+  --color-navy-800: var(--color-deep-2);
+  --color-navy-900: var(--color-deep);
+
+  --color-gold-50:  var(--color-brass-300);
+  --color-gold-100: var(--color-brass-300);
+  --color-gold-300: var(--color-brass-300);
+  --color-gold-500: var(--color-brass-500);
+  --color-gold-600: var(--color-brass-700);
+  --color-gold-700: var(--color-brass-700);
+  --color-on-gold:  var(--color-deep);
+
+  /* ---------- Texte ---------- */
+  --color-text:            var(--color-ink);
+  --color-text-secondary:  var(--color-ink-soft);
+  --color-text-on-primary: #ffffff;
+
+  /* ---------- Surfaces (roles, surcharges en mode sombre) ---------- */
+  --color-surface:       var(--color-white);
+  --color-surface-glass: rgba(255, 255, 255, 0.75);
+  --color-danger-tint:   #f6e2dd;
+  --color-success-tint:  #e3ebdf;
+  color-scheme: light;
+
+  /* ---------- Semantique (teintee chaude pour rester dans la famille) ---------- */
+  --color-success: #16815f;
+  --color-danger:  #b23a2e;
+  --color-warning: #b8863b;
+
+  /* ---------- Typographie ----------
+     Alexandria est auto-hebergee pour le texte courant et les titres. */
+  --font-heading: 'Alexandria', 'Segoe UI', sans-serif;
+  --font-body:    'Alexandria', 'Segoe UI', sans-serif;
+  --font-technical: 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --font-size-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
+  --font-size-h1: clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);
+  --font-size-h2: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+  --font-size-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --font-size-body-lg: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-label: 0.72rem;
+  --font-size-meta: 0.6875rem;
+  --font-size-button: 0.95rem;
+
+  --line-height-display: 1.02;
+  --line-height-heading: 1.08;
+  --line-height-ui: 1.55;
+  --line-height-body: 1.7;
+  --line-height-compact: 1.35;
+
+  --tracking-tighter: -0.045em;
+  --tracking-tight:   -0.025em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.08em;
+
+  /* ---------- Rayons de bordure ---------- */
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   16px;
+  --radius-lg:   26px;
+  --radius-full: 999px;
+
+  /* ---------- Geometrie controlee ----------
+     Quatre familles reutilisables, exposees par base/foundation.css. */
+  --shape-radius-editorial: 4px;
+  --shape-radius-standard: var(--radius-sm);
+  --shape-radius-asymmetric: var(--radius-lg);
+  --shape-cut-size: 20px;
+  --shape-notch-size: 12px;
+
+  /* ---------- Bordures architecturales ---------- */
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+  --border-color: var(--color-sand-200);
+  --border-color-strong: var(--color-sand-300);
+  --border-color-inverse: rgba(255, 255, 255, 0.18);
+  --border-default: var(--border-width) solid var(--border-color);
+  --border-strong: var(--border-width-strong) solid var(--border-color-strong);
+
+  /* ---------- Ombres (teinte chaude, pas de gris/noir neutre generique) ---------- */
+  --shadow-xs: 0 1px 2px rgba(2, 7, 19, 0.06);
+  --shadow-sm: 0 5px 16px rgba(2, 7, 19, 0.08);
+  --shadow-md: 0 14px 34px rgba(2, 7, 19, 0.12);
+  --shadow-lg: 0 30px 70px rgba(2, 7, 19, 0.2);
+  --shadow-primary: 0 14px 34px rgba(18, 103, 243, 0.24);
+  --shadow-gold:    0 14px 34px rgba(75, 141, 248, 0.2);
+  --shadow-card-rest: var(--shadow-xs);
+  --shadow-card-hover: var(--shadow-lg);
+  --shadow-action: var(--shadow-primary);
+  --shadow-action-hover: 0 18px 38px rgba(18, 103, 243, 0.3);
+
+  /* ---------- Espacements (echelle en 4px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 168px;
+  --space-section-sm: clamp(3.5rem, 6vw, 5rem);
+  --space-section: clamp(4.5rem, 8vw, 7rem);
+  --space-section-lg: clamp(5.5rem, 10vw, 9rem);
+
+  /* ---------- Transitions ---------- */
+  --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 0.2s var(--ease-out-smooth);
+  --transition-base: 0.35s var(--ease-out-smooth);
+  --transition-slow: 0.6s var(--ease-out-smooth);
+
+  /* ---------- Mise en page ---------- */
+  --container-max: 1360px;
+  --container-narrow: 840px;
+  --container-wide: 1440px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+  --grid-columns-desktop: 12;
+  --grid-columns-tablet: 8;
+  --grid-columns-mobile: 4;
+  --grid-gap: clamp(1rem, 1.8vw, 1.5rem);
+  --grid-gap-tight: clamp(0.5rem, 1vw, 0.875rem);
+  --grid-line-color: rgba(7, 16, 31, 0.075);
+  --grid-line-color-inverse: rgba(255, 255, 255, 0.08);
+
+  /* ---------- Composants interactifs ---------- */
+  --control-height-sm: 36px;
+  --control-height: 44px;
+  --control-height-lg: 52px;
+  --icon-control-size: 42px;
+  --control-padding-inline: 1rem;
+  --control-radius: var(--radius-sm);
+  --control-border: 1.5px solid var(--color-gray-200);
+  --focus-ring-color: rgba(18, 103, 243, 0.22);
+  --focus-ring: 0 0 0 4px var(--focus-ring-color);
+
+  /* ---------- Cartes et sections ---------- */
+  --card-padding: clamp(1rem, 2vw, 1.5rem);
+  --card-border: var(--border-default);
+  --card-radius: var(--radius-lg);
+  --product-grid-gap: var(--space-5);
+  --section-padding-block: var(--space-9);
+  --section-header-gap: var(--space-7);
+
+  /* ---------- Z-index ---------- */
+  --z-navbar: 100;
+  --z-modal: 200;
+}
+
+/* ==========================================================
+   MODE SOMBRE
+   ----------------------------------
+   Part directement de --color-deep (l'expresso, deja la couleur
+   sombre de la marque) plutot que d'un noir/marine neutre — coherent
+   avec l'identite plutot qu'un mode sombre "generique" recolle par
+   dessus.
+   ========================================================== */
+:root[data-theme="dark"] {
+  --color-surface:       var(--color-deep-2);
+  --color-surface-glass: rgba(7, 18, 34, 0.88);
+
+  --color-gray-50:   #030916;
+  --color-gray-100:  #091526;
+  --color-gray-200:  #15243a;
+  --color-gray-300:  #61718a;
+  --color-gray-400:  #8795a9;
+  --color-gray-500:  #aab5c4;
+  --color-gray-600:  #cad2dc;
+  --color-gray-700:  #e2e7ed;
+  --color-gray-800:  #f7f9fc;
+
+  --color-text:            #f5f7f4;
+  --color-text-secondary:  #9bb0b5;
+
+  --color-primary-50:  #071934;
+  --color-primary-100: #0a2349;
+  --color-primary-200: #10366f;
+  --color-primary-300: #1757b8;
+
+  --color-gold-50:  #091b38;
+  --color-gold-100: #0c2854;
+
+  --color-danger-tint:  rgba(178, 58, 46, 0.2);
+  --color-success-tint: rgba(76, 122, 74, 0.2);
+
+  --color-surface-muted: #050d1c;
+
+  --surface-canvas: #030916;
+  --surface-subtle: #091526;
+  --surface-card: var(--color-deep-2);
+  --surface-media: var(--color-surface-muted);
+  --surface-inverse: var(--color-white);
+
+  --text-primary: #f5f7f4;
+  --text-secondary: #9bb0b5;
+  --text-muted: #8795a9;
+  --text-inverse: var(--color-deep);
+  --text-link: var(--color-clay-300);
+
+  --border-color: #15243a;
+  --border-color-strong: #243652;
+  --grid-line-color: rgba(255, 255, 255, 0.06);
+  --focus-ring-color: rgba(148, 186, 255, 0.22);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 55px rgba(0, 0, 0, 0.55);
+  --shadow-primary: 0 12px 28px rgba(18, 103, 243, 0.2);
+  --shadow-gold:    0 12px 30px rgba(75, 141, 248, 0.18);
+
+  color-scheme: dark;
+}

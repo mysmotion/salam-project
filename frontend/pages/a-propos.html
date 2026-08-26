@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // Applique le theme sauvegarde (ou la preference systeme) AVANT le
+    // premier rendu, pour eviter un flash de theme clair au chargement
+    // d'une page en mode sombre (voir modules/themeToggle.js pour la
+    // suite de la logique, chargee plus tard en tant que module).
+    (function () {
+      try {
+        var stored = localStorage.getItem('salamvision_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos | Salam Vision</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+  <meta name="description" content="Découvrez l'histoire, la mission et les valeurs de Salam Vision." />
+
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/base/variables.css?v=14" />
+  <link rel="stylesheet" href="../assets/css/base/typography.css?v=13" />
+  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/navbar.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/toast.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/footer.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/sections.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/pages/shop.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/public-refresh.css?v=4" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="navbar__container">
+      <a href="../index.html" class="navbar__logo"><img src="../assets/images/logo.png" alt="" class="navbar__logo-mark" />Salam<span>Vision</span></a>
+      <nav class="navbar__nav" id="navbarNav" aria-label="Navigation principale">
+        <ul class="navbar__links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="produits.html">Produits</a></li>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="promotions.html">Promotions</a></li>
+          <li><a href="a-propos.html" class="active">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Basculer le mode sombre" aria-pressed="false">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+        <a href="panier.html" class="icon-btn icon-btn--cart" aria-label="Voir le panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="icon-btn__badge" id="cartBadge">0</span>
+        </a>
+        <button class="navbar__burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="shop-breadcrumb" aria-label="Fil d'Ariane">
+      <a href="../index.html">Accueil</a> / <span>À propos</span>
+    </nav>
+
+    <div class="shop-title-block">
+      <h1>À propos de Salam Vision</h1>
+      <p>Un catalogue d'électroménager organisé pour comparer, comprendre et commander simplement.</p>
+    </div>
+
+    <section class="section" data-reveal style="padding-top:0;">
+      <div class="mission">
+        <div class="mission__intro">
+          <span class="eyebrow">Notre approche</span>
+          <h2>Rendre le choix plus lisible</h2>
+          <p>Salam Vision rassemble des appareils pour la cuisine, l'entretien, le confort et l'image. Chaque fiche met en avant les informations qui comptent réellement : prix, disponibilité, dimensions et caractéristiques.</p>
+          <p style="margin-top: var(--space-4);">Le site permet de commander sans compte, puis donne à l'équipe un espace unique pour suivre les commandes et répondre aux demandes.</p>
+
+          <div class="mission__stats-grid">
+            <div class="mission-stat">
+              <span class="mission-stat__number" id="aboutProductCount">—</span>
+              <span class="mission-stat__label">Produits actuellement référencés</span>
+            </div>
+            <div class="mission-stat">
+              <span class="mission-stat__number" id="aboutCategoryCount">—</span>
+              <span class="mission-stat__label">Catégories pour trouver le bon usage</span>
+            </div>
+            <div class="mission-stat">
+              <span class="mission-stat__number" id="aboutBrandCount">—</span>
+              <span class="mission-stat__label">Marques disponibles au catalogue</span>
+            </div>
+            <div class="mission-stat">
+              <span class="mission-stat__number">24/7</span>
+              <span class="mission-stat__label">Catalogue et commande accessibles en ligne</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission__gallery-mosaic">
+          <img src="../assets/images/products/televiseur-qned-miniled-55-webos-lg.webp" alt="Téléviseur LG QNED du catalogue Salam Vision" loading="lazy" />
+          <img src="../assets/images/products/refrigerateur-2-portes-320l-vintra.svg" alt="Réfrigérateur Vintra du catalogue Salam Vision" loading="lazy" />
+          <img src="../assets/images/products/lave-linge-hublot-8kg-1200trs-lumina.svg" alt="Lave-linge Lumina du catalogue Salam Vision" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" data-reveal>
+      <div class="section-header">
+        <div class="section-header__text">
+          <span class="eyebrow">Nos valeurs</span>
+          <h2>Les principes du catalogue</h2>
+        </div>
+      </div>
+
+      <div class="categories-grid">
+        <div class="category-card">
+          <span class="category-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>
+          </span>
+          <span class="category-card__label">Information claire</span>
+          <span class="category-card__desc">Les prix, remises, disponibilités et spécifications suivent la même structure.</span>
+        </div>
+        <div class="category-card">
+          <span class="category-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+          </span>
+          <span class="category-card__label">Commande vérifiée</span>
+          <span class="category-card__desc">Le serveur recalcule le prix et contrôle le stock avant l'enregistrement.</span>
+        </div>
+        <div class="category-card">
+          <span class="category-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 000-7.8z"/></svg>
+          </span>
+          <span class="category-card__label">Suivi centralisé</span>
+          <span class="category-card__desc">Les commandes et demandes de contact sont regroupées dans l'espace d'administration.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="newsletter-cta" data-reveal>
+      <div class="newsletter-cta__text">
+        <h2>Une question sur nos produits ?</h2>
+        <p>Notre équipe est à votre écoute pour vous conseiller.</p>
+      </div>
+      <a href="contact.html" class="btn btn--ghost">Nous contacter</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__brand-row">
+      <div class="footer__wordmark-row"><img src="../assets/images/logo.png" alt="" class="footer__logo-mark" /><div class="footer__wordmark">Salam<span>Vision</span></div></div>
+      <div class="footer__socials--top">
+        <a href="#" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" /></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__newsletter-title">S'inscrire à notre newsletter</div>
+        <p class="footer__brand-text">Produits, catégories, promotions et informations de contact réunis au même endroit.</p>
+        <form class="footer__newsletter">
+          <input type="email" placeholder="Votre email" aria-label="Votre email" required />
+          <button type="submit" aria-label="S'inscrire">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="footer__col">
+        <div class="footer__col-title">À propos</div>
+        <ul>
+          <li><a href="a-propos.html">Notre histoire</a></li>
+          <li><a href="marques.html">Nos marques</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <div class="footer__col-title">Boutique</div>
+        <ul>
+          <li><a href="produits.html">Tous les produits</a></li>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="promotions.html">Promotions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <div class="footer__col-title">Support</div>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="conditions.html">Conditions générales</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span class="footer__copyright">© 2026 Salam Vision. Tous droits réservés.</span>
+      <div class="footer__legal-links">
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="conditions.html">CGU</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js?v=11"></script>
+  <script type="module" src="../assets/js/pages/about.js?v=1"></script>
+</body>
+</html>

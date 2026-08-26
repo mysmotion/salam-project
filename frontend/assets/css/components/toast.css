@@ -1,0 +1,45 @@
+/*
+  TOAST (notifications temporaires)
+  ----------------------------------
+  Empile les notifications en bas a droite de l'ecran. Chaque toast
+  glisse depuis le bas et s'estompe en fondu (classe .is-visible
+  ajoutee/retiree par toast.js).
+*/
+
+.toast-container {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.toast {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  /* Fige comme le footer (voir footer.css) : la notification reste
+     toujours un pave sombre, quel que soit le theme. */
+  background-color: #11151c;
+  color: var(--color-white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .toast-container {
+    left: var(--space-4);
+    right: var(--space-4);
+  }
+}

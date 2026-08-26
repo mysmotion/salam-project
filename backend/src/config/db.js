@@ -1,0 +1,39 @@
+/*
+  CONFIGURATION : db.js
+  ----------------------------------
+  Cree un "pool" de connexions MySQL plutot qu'une connexion unique.
+  Un pool garde plusieurs connexions ouvertes et les reutilise entre
+  les requetes : c'est beaucoup plus performant qu'ouvrir/fermer une
+  connexion a chaque requete HTTP, surtout quand plusieurs requetes
+  arrivent en meme temps.
+
+  On utilise "mysql2/promise" (plutot que le mysql2 "callback") pour
+  pouvoir ecrire des requetes avec async/await, plus lisible.
+*/
+
+const mysql = require('mysql2/promise');
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  dateStrings: true,
+});
+
+/** Verifie que la base est joignable au demarrage du serveur. */
+async function testConnection() {
+  const connection = await pool.getConnection();
+  try {
+    await connection.ping();
+    console.log(`✔ Connecté à MySQL (base "${process.env.DB_NAME}")`);
+  } finally {
+    connection.release();
+  }
+}
+
+module.exports = { pool, testConnection };

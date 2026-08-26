@@ -1,0 +1,143 @@
+/*
+  PAGE CONTACT
+  ----------------------------------
+  Colonne de gauche : coordonnees, horaires, carte de substitution
+  (pas de veritable API Google Maps ici pour eviter toute dependance
+  a une cle API externe — un encart stylise fait office de placeholder,
+  a remplacer par un vrai plan interactif en production).
+  Colonne de droite : formulaire de contact.
+*/
+
+.contact-layout {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 0 var(--container-padding) var(--space-9);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-info-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gray-100);
+  color: var(--color-primary-600);
+  flex-shrink: 0;
+}
+
+.contact-info-card__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: var(--space-1);
+}
+
+.business-hours {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.business-hours h3 {
+  margin-bottom: var(--space-4);
+}
+
+.business-hours__row {
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--space-2);
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.business-hours__row:last-child {
+  border-bottom: none;
+}
+
+.business-hours__row span:last-child {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.map-placeholder {
+  position: relative;
+  min-height: 220px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-gray-100), var(--color-gray-300));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.map-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.map-placeholder__pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary-700);
+  font-weight: 700;
+}
+
+/* ---------- Formulaire ---------- */
+.contact-form-wrapper {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-success {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.contact-success__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}

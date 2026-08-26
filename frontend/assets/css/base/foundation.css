@@ -1,0 +1,265 @@
+/*
+  SALAM VISION — VISUAL FOUNDATION
+  --------------------------------
+  Layout and geometry primitives for the section-by-section redesign.
+  They are deliberately opt-in: existing pages do not change until an
+  .sv-* class is applied during a later, explicitly scoped phase.
+*/
+
+/* ---------- Containers and section rhythm ---------- */
+.sv-container {
+  width: min(100% - (2 * var(--container-padding)), var(--container-max));
+  margin-inline: auto;
+}
+
+.sv-container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.sv-container--wide {
+  width: min(100% - (2 * var(--container-padding)), var(--container-wide));
+}
+
+.sv-section {
+  padding-block: var(--section-padding-block);
+}
+
+.sv-section--compact {
+  padding-block: var(--space-section-sm);
+}
+
+.sv-section--spacious {
+  padding-block: var(--space-section-lg);
+}
+
+.sv-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--section-header-gap);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-default);
+}
+
+/* ---------- Responsive editorial grid ----------
+   Desktop: 12 columns. Tablet: 8. Mobile: 4.
+   Span classes intentionally reset at each breakpoint so a desktop
+   span cannot create accidental implicit columns on a smaller grid. */
+.sv-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns-desktop), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.sv-grid--tight {
+  gap: var(--grid-gap-tight);
+}
+
+.sv-grid > * {
+  min-width: 0;
+}
+
+.sv-span-1 { grid-column: span 1; }
+.sv-span-2 { grid-column: span 2; }
+.sv-span-3 { grid-column: span 3; }
+.sv-span-4 { grid-column: span 4; }
+.sv-span-5 { grid-column: span 5; }
+.sv-span-6 { grid-column: span 6; }
+.sv-span-7 { grid-column: span 7; }
+.sv-span-8 { grid-column: span 8; }
+.sv-span-9 { grid-column: span 9; }
+.sv-span-10 { grid-column: span 10; }
+.sv-span-11 { grid-column: span 11; }
+.sv-span-12 { grid-column: span 12; }
+
+@media (max-width: 1024px) {
+  .sv-grid {
+    grid-template-columns: repeat(var(--grid-columns-tablet), minmax(0, 1fr));
+  }
+
+  .sv-grid > [class*="sv-span-"] {
+    grid-column: 1 / -1;
+  }
+
+  .sv-tablet-span-1 { grid-column: span 1 !important; }
+  .sv-tablet-span-2 { grid-column: span 2 !important; }
+  .sv-tablet-span-3 { grid-column: span 3 !important; }
+  .sv-tablet-span-4 { grid-column: span 4 !important; }
+  .sv-tablet-span-5 { grid-column: span 5 !important; }
+  .sv-tablet-span-6 { grid-column: span 6 !important; }
+  .sv-tablet-span-7 { grid-column: span 7 !important; }
+  .sv-tablet-span-8 { grid-column: span 8 !important; }
+}
+
+@media (max-width: 640px) {
+  .sv-grid {
+    grid-template-columns: repeat(var(--grid-columns-mobile), minmax(0, 1fr));
+  }
+
+  .sv-grid > [class*="sv-span-"],
+  .sv-grid > [class*="sv-tablet-span-"] {
+    grid-column: 1 / -1 !important;
+  }
+
+  .sv-mobile-span-1 { grid-column: span 1 !important; }
+  .sv-mobile-span-2 { grid-column: span 2 !important; }
+  .sv-mobile-span-3 { grid-column: span 3 !important; }
+  .sv-mobile-span-4 { grid-column: span 4 !important; }
+
+  .sv-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ---------- Optional architectural grid surface ---------- */
+.sv-grid-surface {
+  background-image:
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size:
+    calc(100% / var(--grid-columns-desktop)) 100%,
+    100% clamp(5rem, 8vw, 7rem);
+}
+
+.sv-grid-surface--inverse {
+  background-image:
+    linear-gradient(to right, var(--grid-line-color-inverse) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color-inverse) 1px, transparent 1px);
+}
+
+@media (max-width: 1024px) {
+  .sv-grid-surface {
+    background-size:
+      calc(100% / var(--grid-columns-tablet)) 100%,
+      100% 6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sv-grid-surface {
+    background-size:
+      calc(100% / var(--grid-columns-mobile)) 100%,
+      100% 5rem;
+  }
+}
+
+/* ---------- Four controlled geometry families ---------- */
+.sv-shape {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 1. Restrained editorial rectangle. */
+.sv-shape--standard {
+  border-radius: var(--shape-radius-editorial);
+}
+
+/* 2. Single clipped top-right corner. */
+.sv-shape--clipped {
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--shape-cut-size)) 0,
+    100% var(--shape-cut-size),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* 3. Small inward notch at the right edge for arrows or metadata. */
+.sv-shape--notched {
+  border-radius: var(--shape-radius-standard) 0 0 var(--shape-radius-standard);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(50% - var(--shape-notch-size)),
+    calc(100% - var(--shape-notch-size)) 50%,
+    100% calc(50% + var(--shape-notch-size)),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* 4. Image-led panel with one generous corner and three precise ones. */
+.sv-shape--asymmetric {
+  border-radius:
+    var(--shape-radius-editorial)
+    var(--shape-radius-asymmetric)
+    var(--shape-radius-editorial)
+    var(--shape-radius-standard);
+}
+
+/* ---------- Technical labels and compact badges ---------- */
+.sv-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-family: var(--font-technical);
+  font-size: var(--font-size-meta);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sv-label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--brand-primary);
+}
+
+.sv-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-default);
+  border-radius: var(--radius-full);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sv-badge--brand {
+  border-color: var(--brand-primary-border);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary-active);
+}
+
+.sv-badge--success {
+  border-color: color-mix(in srgb, var(--color-success) 28%, transparent);
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+.sv-badge--warning {
+  border-color: color-mix(in srgb, var(--color-warning) 28%, transparent);
+  color: var(--color-warning);
+}
+
+.sv-badge--danger {
+  border-color: color-mix(in srgb, var(--color-danger) 28%, transparent);
+  background: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+
+/* One shared, accessible focus treatment for future components. */
+:where(.sv-shape, .sv-badge, .sv-label):focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-shape,
+  .sv-badge,
+  .sv-label {
+    scroll-behavior: auto;
+  }
+}

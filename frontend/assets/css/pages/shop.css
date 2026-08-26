@@ -1,0 +1,257 @@
+/*
+  PAGE CATALOGUE (produits.html, categorie/marque/promotions reutilisent
+  aussi ces classes)
+  ----------------------------------
+  Layout "shop" classique : filtres a gauche (sidebar), resultats a
+  droite. Sur mobile, la sidebar devient un panneau plein ecran
+  declenche par un bouton "Filtrer" (voir modules/shopFilters logique
+  dans pages/produits.js).
+*/
+
+.shop-breadcrumb {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--container-padding) 0;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.shop-breadcrumb a {
+  color: var(--color-text-secondary);
+}
+
+.shop-breadcrumb a:hover {
+  color: var(--color-primary-600);
+}
+
+.shop-title-block {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-4) var(--container-padding) var(--space-6);
+}
+
+.shop-layout {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 0 var(--container-padding) var(--space-9);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* ---------- Filtres ---------- */
+.shop-filters {
+  position: sticky;
+  top: calc(72px + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-gray-50);
+}
+
+.filter-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.filter-block h3 {
+  font-size: 0.95rem;
+  margin-bottom: var(--space-3);
+}
+
+.filter-reset {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary-600);
+}
+
+.filter-reset:hover {
+  text-decoration: underline;
+}
+
+.search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input svg {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-gray-400);
+}
+
+.search-input input {
+  width: 100%;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-8);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-surface);
+  font-size: 0.88rem;
+}
+
+.search-input input:focus {
+  outline: none;
+  border-color: var(--color-primary-400);
+}
+
+.filter-checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.filter-checkbox input {
+  accent-color: var(--color-primary-500);
+  width: 16px;
+  height: 16px;
+}
+
+.filter-checkbox__count {
+  margin-left: auto;
+  color: var(--color-gray-400);
+  font-size: 0.78rem;
+}
+
+.price-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.price-range-inputs input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-gray-200);
+  font-size: 0.85rem;
+}
+
+.mobile-filter-toggle {
+  display: none;
+}
+
+/* ---------- Barre d'outils + resultats ---------- */
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.shop-toolbar__count {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.shop-toolbar__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.shop-toolbar__sort select {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-surface);
+  font-size: 0.85rem;
+}
+
+.shop-empty {
+  text-align: center;
+  padding: var(--space-9) 0;
+  color: var(--color-text-secondary);
+}
+
+.shop-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-7);
+}
+
+.shop-pagination button {
+  min-width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.shop-pagination button:hover {
+  background-color: var(--color-gray-100);
+}
+
+.shop-pagination button.is-active {
+  background-color: var(--color-primary-500);
+  color: var(--color-white);
+}
+
+.shop-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsive : filtres en panneau plein ecran ---------- */
+@media (max-width: 960px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+
+  .shop-filters {
+    position: fixed;
+    inset: 0 20% 0 0;
+    top: 0;
+    z-index: var(--z-modal);
+    border-radius: 0;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shop-filters.is-open {
+    transform: translateX(0);
+  }
+
+  .shop-filters__close {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .shop-filters {
+    inset: 0 10% 0 0;
+  }
+}

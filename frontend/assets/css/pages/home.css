@@ -1,0 +1,707 @@
+/*
+  PAGE D'ACCUEIL
+  ----------------------------------
+  Refonte "atelier premium" : l'objectif explicite de cette passe est
+  de casser le rythme repetitif "eyebrow centre -> titre -> paragraphe
+  -> CTA" qui revenait dans chaque section precedente, et de construire
+  une vraie hierarchie (certaines sections occupent tout l'ecran et
+  s'imposent, d'autres sont volontairement discretes/textuelles).
+
+  Plan de la page (volontairement varie section par section) :
+  1. Hero          — sombre (expresso), asymetrique, photo qui deborde
+  2. Bandeau faits  — une seule ligne discrete, PAS des pilules a icones
+  3. Bloc metier    — editorial 2 colonnes, citation, photo cuisine reelle
+  4. Categories     — grille inegale (une tuile vedette + le reste)
+  5. Produits       — intro alignee a gauche, pas centree
+  6. Chiffres       — sombre, un grand nombre + une rangee de plus petits
+  7. Avis clients   — UNE citation vedette + 2 avis courts en marge
+  8. Newsletter     — bandeau texte, pas de carte encadree
+*/
+
+/* ========================================================
+   BANDEAU PROMO
+   ======================================================== */
+.promo-banner {
+  background-color: var(--color-deep);
+  color: var(--color-paper);
+  text-align: center;
+  padding-block: var(--space-2);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.promo-banner strong {
+  color: var(--color-clay-300);
+  font-weight: 700;
+}
+
+/* ========================================================
+   NAVBAR — pilule flottante, blanche sur le hero sombre
+   ======================================================== */
+.navbar {
+  padding-top: var(--space-4);
+}
+
+.navbar__container {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-sand-200);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  padding-block: var(--space-3);
+}
+
+.navbar--scrolled .navbar__container {
+  box-shadow: var(--shadow-md);
+}
+
+/* ========================================================
+   1. HERO — asymetrique : photo pleine hauteur a gauche qui
+   deborde du cadre, contenu texte decale a droite. Aucun element
+   n'est centre — rupture volontaire avec le hero "centre" par defaut.
+   ======================================================== */
+.hero {
+  position: relative;
+  background-color: var(--color-deep);
+  overflow: hidden;
+  min-height: 88vh;
+  display: flex;
+  align-items: stretch;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: var(--space-9);
+  width: 100%;
+}
+
+/* ---------- Colonne visuel : deborde volontairement en haut/bas du
+   viewport (pas de marge de securite symetrique) et le halo derriere
+   le produit est decale, pas centre. ---------- */
+.hero__visual[data-reveal] {
+  position: relative;
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.9s var(--ease-out-smooth), transform 0.9s var(--ease-out-smooth);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin-block: calc(var(--space-9) * -1);
+  padding-block: var(--space-9);
+}
+
+.hero__visual.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hero__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__image-wrapper::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: 8%;
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181, 80, 47, 0.22), transparent 72%);
+  filter: blur(30px);
+}
+
+.hero__image {
+  position: relative;
+  width: 82%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 40px 46px rgba(0, 0, 0, 0.5));
+}
+
+.hero__floating-card {
+  position: absolute;
+  z-index: 2;
+  right: var(--space-4);
+  bottom: 14%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: rgba(247, 242, 234, 0.08);
+  border: 1px solid rgba(247, 242, 234, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.hero__floating-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-clay-500);
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.hero__floating-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--color-paper);
+}
+
+.hero__floating-subtitle {
+  font-size: 0.76rem;
+  color: rgba(247, 242, 234, 0.55);
+}
+
+/* ---------- Colonne texte : pas de centrage, titre tres grand qui
+   sort du gabarit habituel, sous-titre court. ---------- */
+.hero__content[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out-smooth) 0.1s, transform 0.8s var(--ease-out-smooth) 0.1s;
+}
+
+.hero__content.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__badge {
+  display: inline-block;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgba(247, 242, 234, 0.25);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-clay-300);
+}
+
+.hero__title {
+  color: var(--color-paper);
+  margin-bottom: var(--space-6);
+  max-width: 13ch;
+}
+
+.hero__title em {
+  color: var(--color-clay-300);
+}
+
+.hero__subtitle {
+  max-width: 40ch;
+  margin-bottom: var(--space-7);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(247, 242, 234, 0.68);
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.hero .btn--ghost {
+  border-color: rgba(247, 242, 234, 0.3);
+  color: var(--color-paper);
+}
+
+.hero .btn--ghost:hover {
+  border-color: var(--color-paper);
+  background-color: rgba(247, 242, 234, 0.08);
+  color: var(--color-paper);
+}
+
+/* ---------- Une seule ligne de faits, discrete — remplace la rangee
+   de pastilles de confiance et les puces d'avantages : du texte, pas
+   des badges. ---------- */
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(247, 242, 234, 0.14);
+}
+
+.hero__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero__fact strong {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--color-paper);
+}
+
+.hero__fact span {
+  font-size: 0.78rem;
+  color: rgba(247, 242, 234, 0.5);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+    padding-block: var(--space-8);
+  }
+
+  .hero__container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual {
+    margin-block: 0;
+    padding-block: 0;
+    order: -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero__title {
+    max-width: none;
+  }
+}
+
+/* ========================================================
+   3. BLOC METIER — 2 colonnes editorial, PAS un triptyque de cartes
+   egales : une citation, un vrai point de vue, une photo reelle.
+   ======================================================== */
+.kitchen-feature {
+  padding-block: var(--space-10);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.kitchen-feature__container {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: var(--space-9);
+  align-items: center;
+}
+
+.kitchen-feature__content .eyebrow {
+  margin-bottom: var(--space-4);
+}
+
+.kitchen-feature__title {
+  margin-bottom: var(--space-5);
+  max-width: 16ch;
+}
+
+.kitchen-feature__title em {
+  color: var(--color-clay-600);
+}
+
+:root[data-theme="dark"] .kitchen-feature__title em {
+  color: var(--color-clay-300);
+}
+
+.kitchen-feature__text {
+  max-width: 46ch;
+  margin-bottom: var(--space-6);
+  font-size: 1.05rem;
+}
+
+.kitchen-feature__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-sand-200);
+}
+
+.kitchen-feature__points li {
+  position: relative;
+  padding-left: var(--space-5);
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.kitchen-feature__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-clay-500);
+}
+
+.kitchen-feature__visual {
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out-smooth), transform 0.8s var(--ease-out-smooth);
+}
+
+.kitchen-feature__visual.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kitchen-feature__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 900px) {
+  .kitchen-feature__container {
+    grid-template-columns: 1fr;
+  }
+
+  .kitchen-feature__visual {
+    order: -1;
+  }
+}
+
+/* ========================================================
+   4. CATEGORIES — grille inegale : une tuile vedette (grande photo
+   + libelle) et le reste en tuiles standard, pas 6 cercles identiques.
+   ======================================================== */
+.categories-showcase {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.category-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 160px;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-sand-200);
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.category-tile:hover {
+  border-color: var(--color-clay-300);
+  transform: translateY(-3px);
+}
+
+.category-tile--featured {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 340px;
+  background-color: var(--color-deep);
+  border-color: var(--color-deep);
+}
+
+.category-tile__label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.category-tile--featured .category-tile__label {
+  font-size: 1.6rem;
+  color: var(--color-paper);
+  max-width: 10ch;
+}
+
+.category-tile__count {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.category-tile--featured .category-tile__count {
+  color: rgba(247, 242, 234, 0.55);
+}
+
+.category-tile__icon {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 1;
+  color: var(--color-clay-500);
+  opacity: 0.7;
+}
+
+.category-tile--featured .category-tile__icon {
+  color: var(--color-clay-300);
+}
+
+@media (max-width: 900px) {
+  .categories-showcase {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .category-tile--featured {
+    grid-column: span 2;
+    grid-row: span 1;
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 560px) {
+  .categories-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .category-tile--featured {
+    grid-column: span 1;
+  }
+}
+
+/* ========================================================
+   5. PRODUITS VEDETTES — intro alignee a gauche (pas centree),
+   integree a la meme ligne que le lien "voir tout".
+   ======================================================== */
+.section-header--left {
+  align-items: flex-start;
+}
+
+.section-header--left .section-header__text {
+  max-width: 42ch;
+}
+
+/* ========================================================
+   6. BANDEAU DE CHIFFRES — asymetrique : un grand chiffre a gauche,
+   trois plus petits alignes a droite, pas 4 colonnes identiques.
+   ======================================================== */
+.stat-band {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-deep);
+}
+
+.stat-band__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-10) var(--container-padding);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.stat-band__lead-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(4rem, 3rem + 4vw, 7rem);
+  line-height: 0.9;
+  color: var(--color-paper);
+}
+
+.stat-band__lead-number span {
+  color: var(--color-clay-300);
+}
+
+.stat-band__lead-label {
+  margin-top: var(--space-3);
+  max-width: 22ch;
+  font-size: 0.95rem;
+  color: rgba(247, 242, 234, 0.55);
+}
+
+.stat-band__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-7);
+  border-top: 1px solid rgba(247, 242, 234, 0.16);
+}
+
+.stat-band__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-band__number {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.9rem;
+  color: var(--color-paper);
+}
+
+.stat-band__label {
+  font-size: 0.82rem;
+  color: rgba(247, 242, 234, 0.55);
+}
+
+@media (max-width: 900px) {
+  .stat-band__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-band__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .stat-band__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================================
+   7. AVIS CLIENTS — une citation vedette (grande, serif italique) +
+   deux avis courts empiles en marge, pas trois cartes egales.
+   ======================================================== */
+.testimonial-feature {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-9);
+  align-items: start;
+}
+
+.testimonial-feature__main {
+  padding-right: var(--space-6);
+  border-right: 1px solid var(--color-sand-200);
+}
+
+.testimonial-feature__stars {
+  display: flex;
+  gap: 2px;
+  color: var(--color-clay-500);
+  margin-bottom: var(--space-5);
+}
+
+.testimonial-feature__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.testimonial-feature__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.testimonial-feature__name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.testimonial-feature__role {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.testimonial-feature__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.testimonial-mini {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-sand-200);
+}
+
+.testimonial-mini:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.testimonial-mini__quote {
+  font-size: 0.92rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.testimonial-mini__meta {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .testimonial-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-feature__main {
+    padding-right: 0;
+    border-right: none;
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-sand-200);
+  }
+}
+
+/* ========================================================
+   8. NEWSLETTER — bandeau texte plein-largeur, pas de carte encadree.
+   ======================================================== */
+.newsletter-band {
+  background-color: var(--color-surface-muted);
+  border-top: 1px solid var(--color-sand-200);
+  border-bottom: 1px solid var(--color-sand-200);
+  padding-block: var(--space-8);
+}
+
+.newsletter-band__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.newsletter-band__text h2 {
+  margin-bottom: var(--space-2);
+}
+
+.newsletter-band form {
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.newsletter-band input[type="email"] {
+  width: 260px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-sand-300);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
