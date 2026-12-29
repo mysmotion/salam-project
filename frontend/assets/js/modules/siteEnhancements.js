@@ -1,9 +1,14 @@
 import { showToast } from './toast.js';
+import { fetchSettings } from '../data/settings.js?v=3';
 
 const NEWSLETTER_STORAGE_KEY = 'salamvision_newsletter_email';
 
 function productsUrl() {
   return window.location.pathname.includes('/pages/') ? 'produits.html' : 'pages/produits.html';
+}
+
+function contactUrl() {
+  return window.location.pathname.includes('/pages/') ? 'contact.html' : 'pages/contact.html';
 }
 
 function searchIcon() {
@@ -13,6 +18,23 @@ function searchIcon() {
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
   `;
+}
+
+function initHeaderActions() {
+  const actions = document.querySelector('.navbar__actions');
+  if (!actions) return;
+
+  let contactLink = actions.querySelector('.navbar__contact, .home-navbar__cta');
+
+  if (!contactLink) {
+    contactLink = document.createElement('a');
+    contactLink.href = contactUrl();
+    contactLink.textContent = 'Nous contacter';
+    const burger = actions.querySelector('.navbar__burger');
+    actions.insertBefore(contactLink, burger || null);
+  }
+
+  contactLink.classList.add('navbar__contact');
 }
 
 function initSearch() {
@@ -131,12 +153,55 @@ function normalizeFooterCopy() {
     title.textContent = 'Actualités du catalogue';
   });
   document.querySelectorAll('.footer__brand-text').forEach((text) => {
-    text.textContent = 'Produits, catégories, promotions et informations de contact réunis au même endroit.';
+    text.textContent = 'Produits, catégories et informations de contact réunis au même endroit.';
   });
 }
 
+async function initFooterBusinessInfo() {
+  const footerBrands = document.querySelectorAll('.site-footer .footer__brand');
+  if (!footerBrands.length) return;
+
+  try {
+    const settings = await fetchSettings();
+    footerBrands.forEach((brand) => {
+      if (brand.querySelector('.footer__business')) return;
+
+      const details = document.createElement('address');
+      details.className = 'footer__business';
+
+      if (settings.contact_phone) {
+        const phone = document.createElement('a');
+        const phoneDigits = String(settings.contact_phone).replace(/\D/g, '');
+        phone.href = `tel:${phoneDigits.startsWith('0') ? `+212${phoneDigits.slice(1)}` : `+${phoneDigits}`}`;
+        phone.textContent = settings.contact_phone;
+        details.appendChild(phone);
+      }
+
+      if (settings.contact_email) {
+        const email = document.createElement('a');
+        email.href = `mailto:${settings.contact_email}`;
+        email.textContent = settings.contact_email;
+        details.appendChild(email);
+      }
+
+      if (settings.address) {
+        const address = document.createElement('span');
+        address.textContent = settings.address;
+        details.appendChild(address);
+      }
+
+      const newsletter = brand.querySelector('.footer__newsletter');
+      brand.insertBefore(details, newsletter || null);
+    });
+  } catch {
+    // The footer navigation remains usable when public settings are unavailable.
+  }
+}
+
 export function initSiteEnhancements() {
+  initHeaderActions();
   initSearch();
   normalizeFooterCopy();
   initNewsletterForms();
+  initFooterBusinessInfo();
 }

@@ -25,7 +25,10 @@ function generateOrderNumber() {
   return `SV-${timestamp}${random}`;
 }
 
-async function create({ customerId, paymentMethod, subtotal, shippingCost, total, items }) {
+async function create({ customerId, shippingAddress, paymentMethod, subtotal, shippingCost, total, items }) {
+  // Legacy internal helper retained for COD regression tools only. Card orders
+  // must pass through the payment service; simulated card creation is forbidden.
+  if (paymentMethod !== 'livraison') throw new (require('../utils/ApiError'))(422, 'Le paiement par carte nécessite une session sécurisée.');
   const connection = await pool.getConnection();
 
   try {
@@ -33,9 +36,9 @@ async function create({ customerId, paymentMethod, subtotal, shippingCost, total
 
     const orderNumber = generateOrderNumber();
     const [orderResult] = await connection.query(
-      `INSERT INTO orders (order_number, customer_id, payment_method, subtotal, shipping_cost, total)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [orderNumber, customerId, paymentMethod, subtotal, shippingCost, total]
+      `INSERT INTO orders (order_number, customer_id, payment_method, subtotal, shipping_cost, total, shipping_address, payment_status, payment_environment)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'unpaid', 'none')`,
+      [orderNumber, customerId, paymentMethod, subtotal, shippingCost, total, JSON.stringify(shippingAddress)]
     );
     const orderId = orderResult.insertId;
 
@@ -46,12 +49,21 @@ async function create({ customerId, paymentMethod, subtotal, shippingCost, total
       // Verrouille la ligne produit jusqu'au COMMIT pour empêcher deux
       // commandes simultanées de consommer le même stock.
       const [stockRows] = await connection.query(
-        'SELECT stock FROM products WHERE id = ? FOR UPDATE',
+        'SELECT stock, price, discount_percent FROM products WHERE id = ? FOR UPDATE',
         [item.productId]
       );
       if (!stockRows[0] || Number(stockRows[0].stock) < item.quantity) {
         const error = new Error(`Stock insuffisant pour "${item.name}".`);
         error.statusCode = 422;
+        throw error;
+      }
+      const current = stockRows[0];
+      const currentPrice = current.discount_percent
+        ? Math.round(Number(current.price) * (1 - current.discount_percent / 100))
+        : Number(current.price);
+      if (currentPrice !== item.price) {
+        const error = new Error('Le prix a changé. Rechargez votre panier puis réessayez.');
+        error.statusCode = 409;
         throw error;
       }
 
@@ -131,11 +143,24 @@ async function findById(id) {
   if (!order) return null;
 
   const [items] = await pool.query('SELECT * FROM order_items WHERE order_id = ?', [id]);
-  return { ...order, items };
+  const shipping = typeof order.shipping_address === 'string' ? JSON.parse(order.shipping_address) : order.shipping_address;
+  return { ...order, ...(shipping || {}), code_postal: shipping?.codePostal ?? order.code_postal, items };
 }
 
 async function updateStatus(id, status) {
-  await pool.query('UPDATE orders SET status = ? WHERE id = ?', [status, id]);
+  const db = await pool.getConnection();
+  try {
+    await db.beginTransaction();
+    const [[order]] = await db.query('SELECT payment_method, payment_status, payment_environment FROM orders WHERE id=? FOR UPDATE', [id]);
+    if (!order) throw new (require('../utils/ApiError'))(404, 'Commande introuvable.');
+    if (order.payment_method === 'carte' && !(order.payment_status === 'simulated' && order.payment_environment === 'simulation')) {
+      if (status === 'annulee') throw new (require('../utils/ApiError'))(409, 'Annulez le paiement auprès du prestataire avant toute annulation logistique. Aucun remboursement automatique.');
+      if (status !== 'en_attente' && order.payment_status !== 'paid') throw new (require('../utils/ApiError'))(409, 'Paiement non confirmé : préparation ou expédition interdite.');
+    }
+    await db.query('UPDATE orders SET status = ? WHERE id = ?', [status, id]);
+    await db.commit();
+  } catch (error) { await db.rollback(); throw error; }
+  finally { db.release(); }
   return findById(id);
 }
 
@@ -171,7 +196,7 @@ async function countPending() {
 
 async function sumRevenue() {
   const [[{ revenue }]] = await pool.query(
-    "SELECT COALESCE(SUM(total), 0) AS revenue FROM orders WHERE status != 'annulee' AND archived_at IS NULL"
+    "SELECT COALESCE(SUM(total), 0) AS revenue FROM orders WHERE status != 'annulee' AND archived_at IS NULL AND (payment_method='livraison' OR (payment_status='paid' AND payment_environment <> 'sandbox'))"
   );
   return revenue;
 }

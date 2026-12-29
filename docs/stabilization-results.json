@@ -1,0 +1,882 @@
+{
+  "routes": [
+    {
+      "route": "/admin-entry.html",
+      "status": 200,
+      "target": "/admin-entry.html"
+    },
+    {
+      "route": "/index.html",
+      "status": 200,
+      "target": "/index.html"
+    },
+    {
+      "route": "/route-entry.html",
+      "status": 200,
+      "target": "/route-entry.html"
+    },
+    {
+      "route": "/pages/a-propos.html",
+      "status": 200,
+      "target": "/pages/a-propos.html"
+    },
+    {
+      "route": "/pages/categories.html",
+      "status": 200,
+      "target": "/pages/categories.html"
+    },
+    {
+      "route": "/pages/checkout.html",
+      "status": 200,
+      "target": "/pages/checkout.html"
+    },
+    {
+      "route": "/pages/compte.html",
+      "status": 200,
+      "target": "/pages/compte.html"
+    },
+    {
+      "route": "/pages/conditions.html",
+      "status": 200,
+      "target": "/pages/conditions.html"
+    },
+    {
+      "route": "/pages/confidentialite.html",
+      "status": 200,
+      "target": "/pages/confidentialite.html"
+    },
+    {
+      "route": "/pages/connexion.html",
+      "status": 200,
+      "target": "/pages/connexion.html"
+    },
+    {
+      "route": "/pages/contact.html",
+      "status": 200,
+      "target": "/pages/contact.html"
+    },
+    {
+      "route": "/pages/faq.html",
+      "status": 200,
+      "target": "/pages/faq.html"
+    },
+    {
+      "route": "/pages/inscription.html",
+      "status": 200,
+      "target": "/pages/inscription.html"
+    },
+    {
+      "route": "/pages/marques.html",
+      "status": 200,
+      "target": "/pages/marques.html"
+    },
+    {
+      "route": "/pages/panier.html",
+      "status": 200,
+      "target": "/pages/panier.html"
+    },
+    {
+      "route": "/pages/produit.html",
+      "status": 200,
+      "target": "/pages/produit.html"
+    },
+    {
+      "route": "/pages/produits.html",
+      "status": 200,
+      "target": "/pages/produits.html"
+    },
+    {
+      "route": "/admin/categories.html",
+      "status": 200,
+      "target": "/admin/categories.html"
+    },
+    {
+      "route": "/admin/clients.html",
+      "status": 200,
+      "target": "/admin/clients.html"
+    },
+    {
+      "route": "/admin/commandes.html",
+      "status": 200,
+      "target": "/admin/commandes.html"
+    },
+    {
+      "route": "/admin/customer-detail.html",
+      "status": 200,
+      "target": "/admin/customer-detail.html"
+    },
+    {
+      "route": "/admin/forgot-password.html",
+      "status": 200,
+      "target": "/admin/forgot-password.html"
+    },
+    {
+      "route": "/admin/index.html",
+      "status": 200,
+      "target": "/admin/index.html"
+    },
+    {
+      "route": "/admin/journal.html",
+      "status": 200,
+      "target": "/admin/journal.html"
+    },
+    {
+      "route": "/admin/login.html",
+      "status": 200,
+      "target": "/admin/login.html"
+    },
+    {
+      "route": "/admin/marques.html",
+      "status": 200,
+      "target": "/admin/marques.html"
+    },
+    {
+      "route": "/admin/messages.html",
+      "status": 200,
+      "target": "/admin/messages.html"
+    },
+    {
+      "route": "/admin/parametres.html",
+      "status": 200,
+      "target": "/admin/parametres.html"
+    },
+    {
+      "route": "/admin/produits.html",
+      "status": 200,
+      "target": "/admin/produits.html"
+    },
+    {
+      "route": "/admin/reset-password.html",
+      "status": 200,
+      "target": "/admin/reset-password.html"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "price": 1699,
+      "stock": 12,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 2,
+      "price": 1999,
+      "stock": 13,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 3,
+      "price": 2799,
+      "stock": 7,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 4,
+      "price": 4999,
+      "stock": 18,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 5,
+      "price": 7499,
+      "stock": 19,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 8,
+      "price": 1899,
+      "stock": 4,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 9,
+      "price": 4499,
+      "stock": 15,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 10,
+      "price": 2999,
+      "stock": 11,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 12,
+      "price": 5499,
+      "stock": 8,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 13,
+      "price": 6499,
+      "stock": 16,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 14,
+      "price": 5499,
+      "stock": 5,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 17,
+      "price": 4999,
+      "stock": 3,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 18,
+      "price": 4299,
+      "stock": 3,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 20,
+      "price": 9499,
+      "stock": 8,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 21,
+      "price": 4999,
+      "stock": 12,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 22,
+      "price": 14999,
+      "stock": 4,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 23,
+      "price": 5999,
+      "stock": 18,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 24,
+      "price": 4699,
+      "stock": 13,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 26,
+      "price": 1699,
+      "stock": 7,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 27,
+      "price": 4499,
+      "stock": 5,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 28,
+      "price": 5999,
+      "stock": 1,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 29,
+      "price": 6999,
+      "stock": 12,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 30,
+      "price": 4999,
+      "stock": 6,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 32,
+      "price": 299,
+      "stock": 24,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 33,
+      "price": 1299,
+      "stock": 6,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 34,
+      "price": 3499,
+      "stock": 23,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 37,
+      "price": 1199,
+      "stock": 8,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 38,
+      "price": 9499,
+      "stock": 9,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 40,
+      "price": 6999,
+      "stock": 18,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 41,
+      "price": 1299,
+      "stock": 5,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 42,
+      "price": 1099,
+      "stock": 20,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 45,
+      "price": 2299,
+      "stock": 20,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 46,
+      "price": 5299,
+      "stock": 16,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 47,
+      "price": 2499,
+      "stock": 7,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 48,
+      "price": 7999,
+      "stock": 19,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 51,
+      "price": 499,
+      "stock": 16,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 53,
+      "price": 4499,
+      "stock": 3,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 55,
+      "price": 6999,
+      "stock": 14,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 57,
+      "price": 1299,
+      "stock": 14,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 58,
+      "price": 11999,
+      "stock": 7,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 59,
+      "price": 3999,
+      "stock": 11,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 60,
+      "price": 3499,
+      "stock": 21,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 63,
+      "price": 8499,
+      "stock": 2,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 64,
+      "price": 3199,
+      "stock": 10,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 66,
+      "price": 12999,
+      "stock": 19,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 67,
+      "price": 2999,
+      "stock": 6,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 69,
+      "price": 1199,
+      "stock": 6,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 71,
+      "price": 5999,
+      "stock": 10,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 72,
+      "price": 2799,
+      "stock": 16,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 74,
+      "price": 8999,
+      "stock": 17,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 76,
+      "price": 3599,
+      "stock": 4,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 79,
+      "price": 22999,
+      "stock": 5,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 81,
+      "price": 6499,
+      "stock": 14,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 82,
+      "price": 6999,
+      "stock": 1,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 84,
+      "price": 10999,
+      "stock": 7,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 86,
+      "price": 5499,
+      "stock": 16,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 88,
+      "price": 3799,
+      "stock": 10,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 89,
+      "price": 4299,
+      "stock": 5,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 93,
+      "price": 349,
+      "stock": 19,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 94,
+      "price": 2299,
+      "stock": 8,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 95,
+      "price": 6499,
+      "stock": 15,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 96,
+      "price": 1399,
+      "stock": 11,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 98,
+      "price": 399,
+      "stock": 13,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 99,
+      "price": 4499,
+      "stock": 20,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 103,
+      "price": 1799,
+      "stock": 3,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 106,
+      "price": 5499,
+      "stock": 22,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 108,
+      "price": 2799,
+      "stock": 13,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 109,
+      "price": 3299,
+      "stock": 10,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 110,
+      "price": 3299,
+      "stock": 8,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 112,
+      "price": 599,
+      "stock": 20,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 114,
+      "price": 2499,
+      "stock": 14,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 117,
+      "price": 3999,
+      "stock": 18,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 118,
+      "price": 649,
+      "stock": 1,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 120,
+      "price": 2999,
+      "stock": 15,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 123,
+      "price": 699,
+      "stock": 9,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 124,
+      "price": 4499,
+      "stock": 20,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 127,
+      "price": 20999,
+      "stock": 9,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 128,
+      "price": 13999,
+      "stock": 15,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 130,
+      "price": 6999,
+      "stock": 1,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 131,
+      "price": 5999,
+      "stock": 15,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 132,
+      "price": 329,
+      "stock": 18,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 133,
+      "price": 7499,
+      "stock": 7,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 134,
+      "price": 3999,
+      "stock": 11,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 135,
+      "price": 3999,
+      "stock": 15,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 136,
+      "price": 349,
+      "stock": 15,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 138,
+      "price": 5799,
+      "stock": 18,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 139,
+      "price": 6499,
+      "stock": 3,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 141,
+      "price": 499,
+      "stock": 10,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 147,
+      "price": 9999,
+      "stock": 11,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    },
+    {
+      "id": 149,
+      "price": 8499,
+      "stock": 13,
+      "detail": 200,
+      "image": 200,
+      "cart": "PASS"
+    }
+  ],
+  "checks": 463,
+  "checkout": {
+    "acceptedProducts": 90,
+    "adminVisible": true,
+    "clientPriceIgnored": true
+  }
+}

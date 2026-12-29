@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS users (
   email VARCHAR(150) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,      -- hash bcrypt, jamais le mot de passe en clair
   role ENUM('admin', 'manager') NOT NULL DEFAULT 'admin',
+  session_version INT UNSIGNED NOT NULL DEFAULT 0,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -93,7 +94,10 @@ CREATE TABLE IF NOT EXISTS customers (
   code_postal VARCHAR(10) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-  INDEX idx_customers_email (email)
+  password_hash VARCHAR(255) NULL,
+  account_created_at TIMESTAMP NULL DEFAULT NULL,
+  session_version INT UNSIGNED NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_customers_email (email)
 ) ENGINE=InnoDB;
 
 -- ----------------------------------------------------------
@@ -102,8 +106,11 @@ CREATE TABLE IF NOT EXISTS customers (
 CREATE TABLE IF NOT EXISTS orders (
   id INT AUTO_INCREMENT PRIMARY KEY,
   order_number VARCHAR(30) NOT NULL UNIQUE,
+  shipping_address JSON NULL,
   customer_id INT NOT NULL,
   payment_method ENUM('livraison', 'carte') NOT NULL DEFAULT 'livraison',
+  payment_status ENUM('legacy_unknown','unpaid','initializing','pending','paid','declined','cancelled','expired','review','simulated') NOT NULL DEFAULT 'legacy_unknown',
+  payment_environment ENUM('sandbox','none','simulation') NULL,
   subtotal DECIMAL(10, 2) NOT NULL,
   shipping_cost DECIMAL(10, 2) NOT NULL DEFAULT 0,
   total DECIMAL(10, 2) NOT NULL,
@@ -202,9 +209,9 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 ) ENGINE=InnoDB;
 
 -- ----------------------------------------------------------
--- Jetons de reinitialisation de mot de passe (mode demo : le jeton
--- est affiche a l'ecran au lieu d'etre envoye par email, faute de
--- service SMTP configure pour ce projet).
+-- Jetons de reinitialisation de mot de passe. Seule l'empreinte SHA-256
+-- du jeton est stockee. Le service SMTP reste a configurer pour remettre
+-- le lien contenant le jeton brut a son destinataire.
 -- ----------------------------------------------------------
 CREATE TABLE IF NOT EXISTS password_resets (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -224,11 +231,44 @@ CREATE TABLE IF NOT EXISTS settings (
   id INT PRIMARY KEY DEFAULT 1,
   site_name VARCHAR(150) NOT NULL DEFAULT 'Salam Vision',
   contact_email VARCHAR(150) NOT NULL DEFAULT 'contact@salamvision.ma',
-  contact_phone VARCHAR(20) NOT NULL DEFAULT '05 22 00 00 00',
-  address VARCHAR(255) NOT NULL DEFAULT '123 Boulevard Zerktouni, Casablanca, Maroc',
-  free_shipping_threshold DECIMAL(10, 2) NOT NULL DEFAULT 500,
-  flat_shipping_cost DECIMAL(10, 2) NOT NULL DEFAULT 39,
+  contact_phone VARCHAR(20) NOT NULL DEFAULT '05 22 25 26 28',
+  address VARCHAR(255) NOT NULL DEFAULT '368 Bd Mohammed VI, Casablanca 20250',
+  free_shipping_threshold DECIMAL(10, 2) NOT NULL DEFAULT 0,
+  flat_shipping_cost DECIMAL(10, 2) NOT NULL DEFAULT 50,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
   CONSTRAINT chk_settings_single_row CHECK (id = 1)
+) ENGINE=InnoDB;
+
+-- Additional tables; order columns are added idempotently by migratePayments.js.
+-- Never persist raw gateway payloads, card data, secrets, or checkout bearer keys.
+CREATE TABLE IF NOT EXISTS checkout_payments (
+  id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  key_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+  request_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  owner_id INT NULL,
+  order_id INT NOT NULL UNIQUE,
+  provider VARCHAR(40) NOT NULL,
+  environment ENUM('sandbox','none','simulation') NOT NULL,
+  amount_minor BIGINT UNSIGNED NOT NULL,
+  currency CHAR(3) NOT NULL DEFAULT 'MAD',
+  session_id VARCHAR(200) CHARACTER SET ascii COLLATE ascii_bin NULL,
+  checkout_url VARCHAR(2048) NULL,
+  status ENUM('initializing','pending','paid','declined','cancelled','expired','review','simulated','unpaid') NOT NULL,
+  stock_state ENUM('held','consumed','released') NOT NULL,
+  expires_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_gateway_session (provider, environment, session_id),
+  INDEX idx_payment_reconcile (status, updated_at),
+  CONSTRAINT fk_checkout_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS payment_events (
+  provider VARCHAR(40) NOT NULL,
+  event_id VARCHAR(200) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  payment_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (provider, event_id),
+  CONSTRAINT fk_event_payment FOREIGN KEY (payment_id) REFERENCES checkout_payments(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;

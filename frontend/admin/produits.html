@@ -22,13 +22,15 @@
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="stylesheet" href="../assets/css/base/reset.css?v=9" />
-  <link rel="stylesheet" href="../assets/css/base/variables.css?v=14" />
-  <link rel="stylesheet" href="../assets/css/base/typography.css?v=13" />
-  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/base/variables.css?v=17" />
+  <link rel="preload" href="../assets/fonts/alexandria/Alexandria-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="../assets/css/base/typography.css?v=15" />
+  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=10" />
   <link rel="stylesheet" href="../assets/css/components/forms.css?v=9" />
-  <link rel="stylesheet" href="../assets/css/components/toast.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/toast.css?v=10" />
   <link rel="stylesheet" href="assets/css/admin.css?v=9" />
-  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=4" />
+  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=6" />
+  <link rel="stylesheet" href="assets/css/product-image-picker.css?v=1" />
 </head>
 <body>
   <div class="admin-layout">
@@ -110,8 +112,17 @@
           </div>
 
           <div class="form-field">
-            <label for="productImage">URL de l'image</label>
-            <input type="text" id="productImage" name="imageUrl" required />
+            <label for="productImage">Image du produit</label>
+            <div class="product-image-picker">
+              <label class="product-image-picker__button" for="productImage">Choisir une image
+                <input type="file" id="productImage" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" aria-describedby="productImageHelp productImageError" />
+              </label>
+              <span id="productImageFilename" class="product-image-picker__filename">Aucune image sélectionnée</span>
+              <p id="productImageHelp">PNG, JPG, JPEG ou WEBP · 5 Mo maximum</p>
+              <img id="productImagePreview" class="product-image-picker__preview" alt="Aperçu de l’image du produit" hidden />
+              <button type="button" id="resetProductImage" class="product-image-picker__reset" hidden>Annuler la sélection</button>
+              <p id="productImageError" class="product-image-picker__error" role="alert" hidden></p>
+            </div>
           </div>
 
           <div class="form-field form-field--full">
@@ -143,12 +154,12 @@
 
         <div class="modal__actions">
           <button type="button" class="btn btn--ghost" id="cancelModalBtn">Annuler</button>
-          <button type="submit" class="btn btn--primary">Enregistrer</button>
+          <button type="submit" class="btn btn--primary" id="saveProductBtn">Ajouter le produit</button>
         </div>
       </form>
     </div>
   </div>
 
-  <script type="module" src="assets/js/pages/produits.js?v=9"></script>
+  <script type="module" src="assets/js/pages/produits.js?v=11"></script>
 </body>
 </html>

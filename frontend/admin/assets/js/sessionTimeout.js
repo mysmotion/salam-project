@@ -14,6 +14,7 @@
 
 import api from './api.js';
 import { showToast } from '../../../assets/js/modules/toast.js';
+import { redirectToAdminPage } from './adminRoutes.js?v=1';
 
 const IDLE_LIMIT_MS = 20 * 60 * 1000; // 20 minutes d'inactivite -> deconnexion
 const WARNING_BEFORE_MS = 2 * 60 * 1000; // avertir 2 minutes avant
@@ -34,7 +35,7 @@ export function startSessionTimeout() {
 
     logoutTimer = setTimeout(async () => {
       await api.post('/auth/logout', {}).catch(() => {});
-      window.location.href = 'login.html?expired=1';
+      redirectToAdminPage('login.html', { search: '?expired=1' });
     }, IDLE_LIMIT_MS);
   }
 

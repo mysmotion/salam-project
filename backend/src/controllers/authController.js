@@ -1,12 +1,8 @@
 /*
   CONTROLLER : authController.js
   ----------------------------------
-  Gere la connexion/deconnexion du dashboard admin. Le JWT est envoye
-  de deux facons a la fois pour rester flexible cote frontend :
-  1. Dans un cookie httpOnly "token" (inaccessible en JavaScript cote
-     client -> protection contre le vol de token par une faille XSS).
-  2. Dans la reponse JSON (utile si le frontend prefere le stocker et
-     l'envoyer manuellement en header Authorization).
+  Gere la connexion/deconnexion du dashboard admin. Le JWT est conserve
+  uniquement dans un cookie httpOnly, inaccessible au JavaScript client.
 */
 
 const bcrypt = require('bcryptjs');
@@ -50,13 +46,13 @@ const login = asyncHandler(async (req, res) => {
   res.json({
     success: true,
     data: {
-      token,
       user: { id: user.id, name: user.name, email: user.email, role: user.role },
     },
   });
 });
 
 const logout = asyncHandler(async (req, res) => {
+  await userModel.revokeSessions(req.user.id);
   res.clearCookie('token');
   res.json({ success: true, message: 'Déconnexion réussie.' });
 });
@@ -65,10 +61,8 @@ const me = asyncHandler(async (req, res) => {
   res.json({ success: true, data: req.user });
 });
 
-// NOTE PEDAGOGIQUE : ce projet n'a pas de service SMTP configure. En
-// production, le jeton serait envoye par email et JAMAIS renvoye dans
-// la reponse HTTP. Ici, on le renvoie directement (mode demo) pour que
-// le flux de reinitialisation reste testable de bout en bout.
+// Le projet ne possède pas encore de service SMTP. Le jeton reste côté
+// serveur et n'est jamais exposé dans la réponse HTTP.
 const forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
   const user = await userModel.findByEmail(email);
@@ -89,7 +83,6 @@ const forgotPassword = asyncHandler(async (req, res) => {
   res.json({
     success: true,
     message: "Si un compte existe pour cet email, un lien de réinitialisation a été généré.",
-    devToken: token, // Mode démo uniquement — voir note ci-dessus.
   });
 });
 
@@ -101,7 +94,7 @@ const resetPassword = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Ce lien de réinitialisation est invalide ou a expiré.');
   }
 
-  const passwordHash = await bcrypt.hash(password, 10);
+  const passwordHash = await bcrypt.hash(password, 12);
   await userModel.updatePassword(reset.user_id, passwordHash);
   await passwordResetModel.markUsed(reset.id);
 

@@ -1,0 +1,22 @@
+﻿require('dotenv').config();process.env.NODE_ENV='test';
+const assert=require('node:assert/strict');const {pool}=require('../src/config/db');const app=require('../src/app');let server,cid,oid,mid,tid;
+(async()=>{server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const [[admin]]=await pool.query("SELECT * FROM users WHERE role='admin' LIMIT 1");const headers={Authorization:'Bearer '+require('../src/utils/generateToken')(admin)};
+async function call(route,method='GET',status=200,auth=true){const r=await fetch('http://127.0.0.1:'+server.address().port+'/api'+route,{method,headers:auth?headers:{}});const b=await r.json();assert.equal(r.status,status,JSON.stringify(b));return b.data;}
+const before=await call('/stats/dashboard');
+const [c]=await pool.query("INSERT INTO customers(nom,prenom,email,telephone,adresse,ville,code_postal,password_hash) VALUES('Delete','Test',?,'','','','','test-fixture')",['delete-test-'+Date.now()+'@example.test']);cid=c.insertId;
+assert.equal((await call('/stats/dashboard')).totalAccounts,before.totalAccounts+1);
+const impactEmpty=await call('/customers/'+cid+'/deletion-impact');assert.deepEqual(impactEmpty,{orderCount:0,messageCount:0});
+const [o]=await pool.query('INSERT INTO orders(order_number,customer_id,subtotal,total) VALUES(?,?,1,1)',['DEL-'+Date.now(),cid]);oid=o.insertId;
+const [[p]]=await pool.query('SELECT id FROM products LIMIT 1');await pool.query("INSERT INTO order_items(order_id,product_id,product_name,unit_price,quantity) VALUES(?,?,'Test',1,1)",[oid,p.id]);
+const [m]=await pool.query("INSERT INTO customer_messages(customer_id,order_id,admin_id,subject,body) VALUES(?,?,?,'Test','Delete fixture')",[cid,oid,admin.id]);mid=m.insertId;
+for(const r of ['/customers/'+cid,'/orders/'+oid,'/customer-messages/'+mid])await call(r,'DELETE',401,false);
+const impactLinked=await call('/customers/'+cid+'/deletion-impact');assert.deepEqual(impactLinked,{orderCount:1,messageCount:1});
+const blocked=await fetch('http://127.0.0.1:'+server.address().port+'/api/customers/'+cid,{method:'DELETE',headers});const blockedBody=await blocked.json();assert.equal(blocked.status,409);assert.deepEqual(blockedBody.details,{orderCount:1,messageCount:1});
+await call('/products/'+p.id,'DELETE',409);await call('/orders/'+oid,'DELETE');
+const [[lines]]=await pool.query('SELECT COUNT(*) AS n FROM order_items WHERE order_id=?',[oid]);assert.equal(lines.n,0);
+const [[msg]]=await pool.query('SELECT order_id FROM customer_messages WHERE id=?',[mid]);assert.equal(msg.order_id,null);
+await call('/customers/'+cid,'DELETE',409);await call('/customer-messages/'+mid,'DELETE');await call('/customers/'+cid,'DELETE');await call('/customers/'+cid,'DELETE',404);assert.equal((await call('/stats/dashboard')).totalAccounts,before.totalAccounts);
+const [empty]=await pool.query("INSERT INTO customers(nom,prenom,email,telephone,adresse,ville,code_postal) VALUES('Delete','Empty',?,'','','','')",['delete-empty-'+Date.now()+'@example.test']);await call('/customers/'+empty.insertId,'DELETE');await call('/customers/'+empty.insertId,'DELETE',404);
+const [t]=await pool.query("INSERT INTO message_templates(name,subject,body) VALUES('Delete fixture','Test','Test')");tid=t.insertId;await call('/customer-messages/templates/'+tid,'DELETE');
+console.log('PASS exact dependency counts, empty customer deletion, auth, linked customer/product protection, line cascade, preserved message, sent-message/customer/template deletion, count refresh');
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(mid)await pool.query('DELETE FROM customer_messages WHERE id=?',[mid]);if(oid)await pool.query('DELETE FROM orders WHERE id=?',[oid]);if(cid)await pool.query('DELETE FROM customers WHERE id=?',[cid]);if(tid)await pool.query('DELETE FROM message_templates WHERE id=?',[tid]);if(server)await new Promise(r=>server.close(r));await pool.end();});

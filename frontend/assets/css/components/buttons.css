@@ -11,7 +11,7 @@
     parfaitement ronde par defaut de tous les boutons de tous les
     templates — un detail discret mais qui evite l'effet "sorti d'un
     generateur".
-  - CTA dans le bleu electrique Salam Vision, sans degrade : une seule
+  - CTA dans le bleu Salam Vision, sans degrade : une seule
     couleur d'accent principale et des etats clairement lisibles.
 
   L'effet "ripple" (onde au clic) est gere en JS (voir ripple.js) qui
@@ -44,7 +44,7 @@
 
 .btn--primary {
   background-color: var(--brand-primary);
-  color: var(--color-white);
+  color: var(--color-text-on-primary);
   box-shadow: var(--shadow-action);
 }
 
@@ -66,12 +66,12 @@
 }
 
 :root[data-theme="dark"] .btn--secondary {
-  background-color: var(--color-clay-600);
-  color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-deep);
 }
 
 :root[data-theme="dark"] .btn--secondary:hover {
-  background-color: var(--color-clay-700);
+  background-color: var(--color-paper-dim);
 }
 
 .btn--ghost {
@@ -82,7 +82,7 @@
 
 .btn--ghost:hover {
   border-color: var(--color-clay-600);
-  color: var(--color-clay-600);
+  color: var(--color-clay-700);
   background-color: var(--color-clay-100);
   transform: translateY(-1px);
 }
@@ -92,8 +92,8 @@
    (liens "voir plus"), un registre different du bouton plein. */
 .btn--text {
   padding-inline: 0;
-  color: var(--color-clay-600);
-  background-image: linear-gradient(var(--color-clay-600), var(--color-clay-600));
+  color: var(--color-clay-700);
+  background-image: linear-gradient(var(--color-clay-700), var(--color-clay-700));
   background-size: 0% 1.5px;
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -187,7 +187,7 @@
   padding: 0 4px;
   border-radius: var(--radius-full);
   background-color: var(--color-clay-600);
-  color: var(--color-white);
+  color: var(--color-text-on-primary);
   font-size: 0.65rem;
   font-weight: 700;
   display: flex;

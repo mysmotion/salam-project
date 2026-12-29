@@ -6,7 +6,7 @@
   categoryModel.findAll), chaque carte menant au catalogue filtre.
 */
 
-import { fetchCategories } from '../data/categories.js';
+import { fetchCategories } from '../data/categories.js?v=3';
 import { renderIcon } from '../utils/icons.js';
 import { escapeHtml } from '../utils/escapeHtml.js';
 import { loadingState, errorState, bindPageRetry } from '../utils/states.js';

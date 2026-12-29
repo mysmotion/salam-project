@@ -46,8 +46,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     form.contactEmail.value = settings.contact_email;
     form.contactPhone.value = settings.contact_phone;
     form.address.value = settings.address;
-    form.freeShippingThreshold.value = settings.free_shipping_threshold;
-    form.flatShippingCost.value = settings.flat_shipping_cost;
+    form.freeShippingThreshold.value = 0;
+    form.flatShippingCost.value = 50;
   } catch (error) {
     feedback.textContent = `Erreur de chargement des paramètres : ${error.message}`;
     feedback.hidden = false;

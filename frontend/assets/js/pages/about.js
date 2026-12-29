@@ -1,6 +1,6 @@
-import { fetchProducts } from '../data/products.js';
-import { fetchCategories } from '../data/categories.js';
-import { fetchBrands } from '../data/brands.js';
+import { fetchProducts } from '../data/products.js?v=3';
+import { fetchCategories } from '../data/categories.js?v=3';
+import { fetchBrands } from '../data/brands.js?v=3';
 
 function setMetric(id, value) {
   const element = document.getElementById(id);

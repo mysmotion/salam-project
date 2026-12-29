@@ -28,10 +28,12 @@ const auditLogRoutes = require('./auditLogRoutes');
 const router = express.Router();
 
 router.use('/auth', authRoutes);
+router.use('/account', require('./accountRoutes'));
 router.use('/products', productRoutes);
 router.use('/categories', categoryRoutes);
 router.use('/brands', brandRoutes);
 router.use('/orders', orderRoutes);
+router.use('/payments', require('./paymentRoutes'));
 router.use('/customers', customerRoutes);
 router.use('/contact', contactRoutes);
 router.use('/settings', settingsRoutes);

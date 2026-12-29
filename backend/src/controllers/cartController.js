@@ -11,7 +11,6 @@
 
 const asyncHandler = require('../utils/asyncHandler');
 const productModel = require('../models/productModel');
-const settingsModel = require('../models/settingsModel');
 
 function computeFinalPrice(product) {
   if (!product.discount_percent) return Number(product.price);
@@ -20,14 +19,17 @@ function computeFinalPrice(product) {
 
 const validateCart = asyncHandler(async (req, res) => {
   const { items } = req.body;
-  const settings = await settingsModel.get();
 
   const validatedItems = [];
   for (const line of items || []) {
-    const product = await productModel.findBySlug(line.slug);
+    // New cart entries carry the stable MySQL ID. Slug lookup is retained
+    // only to migrate carts saved before the ID-based product-detail flow.
+    const product = line.id
+      ? await productModel.findById(line.id)
+      : await productModel.findBySlug(line.slug);
 
     if (!product) {
-      validatedItems.push({ slug: line.slug, valid: false, reason: 'Produit introuvable.' });
+      validatedItems.push({ id: line.id || null, slug: line.slug, valid: false, reason: 'Produit introuvable.' });
       continue;
     }
 
@@ -35,7 +37,8 @@ const validateCart = asyncHandler(async (req, res) => {
     const availableQuantity = Math.min(line.quantity, product.stock);
 
     validatedItems.push({
-      slug: line.slug,
+      id: product.id,
+      slug: product.slug,
       name: product.name,
       image: product.image_url,
       valid: product.stock > 0,
@@ -49,7 +52,7 @@ const validateCart = asyncHandler(async (req, res) => {
   }
 
   const subtotal = validatedItems.reduce((sum, item) => sum + (item.lineTotal || 0), 0);
-  const shippingCost = subtotal >= settings.free_shipping_threshold ? 0 : Number(settings.flat_shipping_cost);
+  const shippingCost = null;
 
   res.json({
     success: true,
@@ -57,7 +60,8 @@ const validateCart = asyncHandler(async (req, res) => {
       items: validatedItems,
       subtotal,
       shippingCost,
-      total: subtotal + shippingCost,
+      total: subtotal,
+      deliveryPolicy: { Casablanca: 0, autresVilles: 50, currency: 'MAD' },
     },
   });
 });

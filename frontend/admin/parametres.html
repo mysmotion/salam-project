@@ -21,13 +21,14 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="../assets/css/base/reset.css?v=9" />
-  <link rel="stylesheet" href="../assets/css/base/variables.css?v=14" />
-  <link rel="stylesheet" href="../assets/css/base/typography.css?v=13" />
-  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/base/variables.css?v=17" />
+  <link rel="preload" href="../assets/fonts/alexandria/Alexandria-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="../assets/css/base/typography.css?v=15" />
+  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=10" />
   <link rel="stylesheet" href="../assets/css/components/forms.css?v=9" />
-  <link rel="stylesheet" href="../assets/css/components/toast.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/toast.css?v=10" />
   <link rel="stylesheet" href="assets/css/admin.css?v=9" />
-  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=4" />
+  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=6" />
 </head>
 <body>
   <div class="admin-layout">
@@ -75,12 +76,12 @@
               <input type="text" id="address" name="address" required />
             </div>
             <div class="form-field">
-              <label for="freeShippingThreshold">Seuil livraison gratuite (DH)</label>
-              <input type="number" id="freeShippingThreshold" name="freeShippingThreshold" min="0" required />
+              <label for="freeShippingThreshold">Livraison à Casablanca (DH)</label>
+              <input type="number" id="freeShippingThreshold" name="freeShippingThreshold" value="0" readonly required />
             </div>
             <div class="form-field">
-              <label for="flatShippingCost">Frais de livraison (DH)</label>
-              <input type="number" id="flatShippingCost" name="flatShippingCost" min="0" required />
+              <label for="flatShippingCost">Livraison dans les autres villes (DH)</label>
+              <input type="number" id="flatShippingCost" name="flatShippingCost" value="50" readonly required />
             </div>
           </div>
           <button type="submit" class="btn btn--primary" style="margin-top: var(--space-5);">Enregistrer</button>

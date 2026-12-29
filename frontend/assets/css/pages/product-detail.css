@@ -200,6 +200,24 @@
 }
 
 /* ---------- Onglets ---------- */
+/* Override the shared section rhythm: one gap after the tallest column,
+   rather than stacking the detail bottom and tabs top padding. */
+#productDetailRoot .product-detail {
+  align-items: start;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  row-gap: 2rem;
+}
+
+#productDetailRoot .product-tabs {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+#productDetailRoot .product-gallery__thumbs:empty {
+  margin-top: 0;
+}
+
 .product-tabs {
   max-width: var(--container-max);
   margin-inline: auto;

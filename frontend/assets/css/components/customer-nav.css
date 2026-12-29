@@ -1,0 +1,56 @@
+.customer-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+/* .icon-btn inherits the shared search/cart size, glass, border and hover. */
+.customer-nav > summary { cursor: pointer; list-style: none; }
+.customer-nav > summary::-webkit-details-marker { display: none; }
+.customer-nav > summary::marker { content: ''; }
+.customer-nav > summary svg { display: block; flex-shrink: 0; }
+
+.customer-nav > nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 196px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid rgba(148, 178, 232, 0.24);
+  border-radius: 12px;
+  background: #0c1830;
+  color: #f8fbff;
+  box-shadow: 0 12px 32px #0003;
+  z-index: 100;
+}
+
+.customer-nav:not([open]) > nav { display: none; }
+
+.customer-nav > nav a,
+.customer-nav > nav button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.customer-nav > nav a:hover,
+.customer-nav > nav button:hover,
+.customer-nav > nav a:focus-visible,
+.customer-nav > nav button:focus-visible {
+  background: rgba(111, 157, 244, 0.14);
+  outline: 1px solid rgba(148, 178, 232, 0.4);
+}
+
+.customer-nav > nav button:disabled { opacity: 0.65; cursor: wait; }

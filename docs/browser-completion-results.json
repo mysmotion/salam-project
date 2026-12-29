@@ -1,0 +1,82 @@
+{
+  "frontend": "http://192.168.56.1:3000",
+  "checked": 15,
+  "checks": [
+    {
+      "name": "Guest navbar account menu",
+      "passed": true,
+      "details": "[{\"text\":\"Se connecter\",\"path\":\"/pages/connexion.html\"},{\"text\":\"Créer un compte\",\"path\":\"/pages/inscription.html\"}]"
+    },
+    {
+      "name": "Customer registration UI",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Customer login and profile UI",
+      "passed": true,
+      "details": "{\"heading\":\"Mon profil\",\"email\":\"browser-customer-1788818146585@example.test\"}"
+    },
+    {
+      "name": "Customer HttpOnly cookie",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Authenticated navbar account menu",
+      "passed": true,
+      "details": "Mon compte\nMes commandes\nMes messages\nDéconnexion"
+    },
+    {
+      "name": "Complete browser purchase flow",
+      "passed": true,
+      "details": "{\"number\":\"SV-150595264\",\"total\":\"1 734 DH\"}"
+    },
+    {
+      "name": "Browser order persisted",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Customer order history UI",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Admin login UI",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Admin sees browser order",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Admin client search UI",
+      "passed": true,
+      "details": "customer-detail.html?id=47"
+    },
+    {
+      "name": "Admin client edit UI",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Admin settings form UI",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Admin logout revokes JWT",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Browser console/network",
+      "passed": true,
+      "details": "[]"
+    }
+  ],
+  "failures": []
+}

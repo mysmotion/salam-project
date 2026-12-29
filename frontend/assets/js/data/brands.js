@@ -5,7 +5,7 @@
   (GET /api/brands).
 */
 
-import api from '../services/api.js';
+import api from '../services/api.js?v=3';
 
 export async function fetchBrands() {
   return api.get('/brands');

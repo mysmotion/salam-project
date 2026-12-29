@@ -1,0 +1,562 @@
+[
+  {
+    "page": "index.html",
+    "url": "http://localhost:4173/index.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/a-propos.html",
+    "url": "http://localhost:4173/pages/a-propos.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/categories.html",
+    "url": "http://localhost:4173/pages/categories.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/checkout.html",
+    "url": "http://localhost:4173/pages/checkout.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/compte.html",
+    "url": "http://localhost:4173/pages/compte.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/conditions.html",
+    "url": "http://localhost:4173/pages/conditions.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/confidentialite.html",
+    "url": "http://localhost:4173/pages/confidentialite.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/connexion.html",
+    "url": "http://localhost:4173/pages/connexion.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/contact.html",
+    "url": "http://localhost:4173/pages/contact.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/faq.html",
+    "url": "http://localhost:4173/pages/faq.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/inscription.html",
+    "url": "http://localhost:4173/pages/inscription.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/marques.html",
+    "url": "http://localhost:4173/pages/marques.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/panier.html",
+    "url": "http://localhost:4173/pages/panier.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/produit.html",
+    "url": "http://localhost:4173/pages/produit.html?id=1",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/produits.html",
+    "url": "http://localhost:4173/pages/produits.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/categories.html",
+    "url": "http://localhost:4173/admin/categories.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/clients.html",
+    "url": "http://localhost:4173/admin/clients.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/commandes.html",
+    "url": "http://localhost:4173/admin/commandes.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/customer-detail.html",
+    "url": "http://localhost:4173/admin/customer-detail.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/forgot-password.html",
+    "url": "http://localhost:4173/admin/forgot-password.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/index.html",
+    "url": "http://localhost:4173/admin/index.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/journal.html",
+    "url": "http://localhost:4173/admin/journal.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/login.html",
+    "url": "http://localhost:4173/admin/login.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/marques.html",
+    "url": "http://localhost:4173/admin/marques.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/messages.html",
+    "url": "http://localhost:4173/admin/messages.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/parametres.html",
+    "url": "http://localhost:4173/admin/parametres.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/produits.html",
+    "url": "http://localhost:4173/admin/produits.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/reset-password.html",
+    "url": "http://localhost:4173/admin/reset-password.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "index.html",
+    "url": "http://192.168.1.9:4173/index.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/a-propos.html",
+    "url": "http://192.168.1.9:4173/pages/a-propos.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/categories.html",
+    "url": "http://192.168.1.9:4173/pages/categories.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/checkout.html",
+    "url": "http://192.168.1.9:4173/pages/checkout.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/compte.html",
+    "url": "http://192.168.1.9:4173/pages/compte.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/conditions.html",
+    "url": "http://192.168.1.9:4173/pages/conditions.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/confidentialite.html",
+    "url": "http://192.168.1.9:4173/pages/confidentialite.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/connexion.html",
+    "url": "http://192.168.1.9:4173/pages/connexion.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/contact.html",
+    "url": "http://192.168.1.9:4173/pages/contact.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/faq.html",
+    "url": "http://192.168.1.9:4173/pages/faq.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/inscription.html",
+    "url": "http://192.168.1.9:4173/pages/inscription.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/marques.html",
+    "url": "http://192.168.1.9:4173/pages/marques.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/panier.html",
+    "url": "http://192.168.1.9:4173/pages/panier.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/produit.html",
+    "url": "http://192.168.1.9:4173/pages/produit.html?id=1",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "pages/produits.html",
+    "url": "http://192.168.1.9:4173/pages/produits.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/categories.html",
+    "url": "http://192.168.1.9:4173/admin/categories.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/clients.html",
+    "url": "http://192.168.1.9:4173/admin/clients.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/commandes.html",
+    "url": "http://192.168.1.9:4173/admin/commandes.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/customer-detail.html",
+    "url": "http://192.168.1.9:4173/admin/customer-detail.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/forgot-password.html",
+    "url": "http://192.168.1.9:4173/admin/forgot-password.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/index.html",
+    "url": "http://192.168.1.9:4173/admin/index.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/journal.html",
+    "url": "http://192.168.1.9:4173/admin/journal.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/login.html",
+    "url": "http://192.168.1.9:4173/admin/login.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/marques.html",
+    "url": "http://192.168.1.9:4173/admin/marques.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/messages.html",
+    "url": "http://192.168.1.9:4173/admin/messages.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/parametres.html",
+    "url": "http://192.168.1.9:4173/admin/parametres.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/produits.html",
+    "url": "http://192.168.1.9:4173/admin/produits.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  },
+  {
+    "page": "admin/reset-password.html",
+    "url": "http://192.168.1.9:4173/admin/reset-password.html",
+    "http": 200,
+    "httpDocumentRequests": 1,
+    "location": null,
+    "browserDocumentRequests": "NOT VERIFIED",
+    "visibleRender": "NOT VERIFIED",
+    "status": "PARTIAL"
+  }
+]

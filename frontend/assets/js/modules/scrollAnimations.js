@@ -14,6 +14,11 @@
 export function initScrollAnimations() {
   const selector = '[data-reveal], .product-card, .category-tile, .category-card, .brand-card, .service-dock__item, .home-stats__item';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Functional destinations must not depend on observer callbacks to render.
+  if (document.body.classList.contains('inner-public-page') || reducedMotion || !('IntersectionObserver' in window)) {
+    document.querySelectorAll(selector).forEach(element => element.classList.add('is-visible'));
+    return;
+  }
   const registered = new WeakSet();
 
   const observer = new IntersectionObserver(

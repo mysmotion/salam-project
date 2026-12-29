@@ -9,6 +9,7 @@
 const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const categoryModel = require('../models/categoryModel');
+const logAction = require('../utils/auditLog');
 
 const getCategories = asyncHandler(async (req, res) => {
   const categories = await categoryModel.findAll();
@@ -23,6 +24,12 @@ const getCategoryBySlug = asyncHandler(async (req, res) => {
 
 const createCategory = asyncHandler(async (req, res) => {
   const category = await categoryModel.create(req.body);
+  await logAction(req, {
+    action: 'category.create',
+    entityType: 'category',
+    entityId: category.id,
+    details: { label: category.label },
+  });
   res.status(201).json({ success: true, data: category });
 });
 
@@ -31,6 +38,12 @@ const updateCategory = asyncHandler(async (req, res) => {
   if (!existing) throw new ApiError(404, 'Catégorie introuvable.');
 
   const category = await categoryModel.update(req.params.id, req.body);
+  await logAction(req, {
+    action: 'category.update',
+    entityType: 'category',
+    entityId: category.id,
+    details: { label: category.label },
+  });
   res.json({ success: true, data: category });
 });
 
@@ -49,6 +62,13 @@ const deleteCategory = asyncHandler(async (req, res) => {
     }
     throw error;
   }
+
+  await logAction(req, {
+    action: 'category.delete',
+    entityType: 'category',
+    entityId: existing.id,
+    details: { label: existing.label },
+  });
 
   res.json({ success: true, message: 'Catégorie supprimée.' });
 });

@@ -22,9 +22,10 @@
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="stylesheet" href="../assets/css/base/reset.css?v=9" />
-  <link rel="stylesheet" href="../assets/css/base/variables.css?v=14" />
-  <link rel="stylesheet" href="../assets/css/base/typography.css?v=13" />
-  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/base/variables.css?v=17" />
+  <link rel="preload" href="../assets/fonts/alexandria/Alexandria-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="../assets/css/base/typography.css?v=15" />
+  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=10" />
   <link rel="stylesheet" href="../assets/css/components/forms.css?v=9" />
   <style>
     body {
@@ -96,9 +97,32 @@
     }
     .login-forgot-link:hover { text-decoration: underline; }
   </style>
-  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=4" />
+  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=6" />
+  <style>
+    body.admin-login-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 20px !important;
+      background: var(--admin-canvas);
+    }
+    body.admin-login-page::before { content: none; display: none; }
+    .admin-login-page .login-card {
+      flex: 0 1 460px;
+      min-width: 0;
+      margin: auto;
+      box-shadow: var(--admin-shadow-raised);
+    }
+    .admin-login-page .auth-theme-toggle { z-index: 2; }
+    @media (max-width: 480px) {
+      body.admin-login-page { padding: 72px 16px 24px !important; }
+      .admin-login-page .login-card { padding: 28px 22px; }
+    }
+  </style>
 </head>
-<body>
+<body class="admin-login-page">
   <button class="icon-btn theme-toggle auth-theme-toggle" id="themeToggle" aria-label="Basculer le mode sombre" aria-pressed="false">
     <svg class="theme-toggle__icon theme-toggle__icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"/>
@@ -139,6 +163,6 @@
     </form>
   </div>
 
-  <script type="module" src="assets/js/pages/login.js?v=9"></script>
+  <script type="module" src="assets/js/pages/login.js?v=11"></script>
 </body>
 </html>

@@ -1,60 +1,83 @@
-/* Homepage-only hero choreography and restrained product parallax. */
+/* Homepage-only GSAP choreography. The scrubbed timeline reverses naturally. */
 
-const hero = document.getElementById('hero');
-const scene = hero?.querySelector('[data-hero-scene]');
+const hero = document.querySelector('[data-home-hero]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (hero) {
-  hero.classList.add('hero--motion-ready');
-
-  if (reducedMotion) {
-    hero.classList.add('hero--entered');
-  } else {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => hero.classList.add('hero--entered'));
-    });
+function waitForGsap(attempt = 0) {
+  if (!hero || reducedMotion) return;
+  if (window.gsap && window.ScrollTrigger) {
+    initHomeMotion();
+    return;
   }
+  if (attempt < 120) requestAnimationFrame(() => waitForGsap(attempt + 1));
 }
 
-if (scene && !reducedMotion) {
-  let pointerX = 0;
-  let pointerY = 0;
-  let scrollY = 0;
-  let frame = 0;
+function initHomeMotion() {
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
 
-  const paint = () => {
-    frame = 0;
-    scene.style.setProperty('--hero-product-x', `${pointerX.toFixed(2)}px`);
-    scene.style.setProperty('--hero-product-y', `${pointerY.toFixed(2)}px`);
-    scene.style.setProperty('--hero-scroll-y', `${scrollY.toFixed(2)}px`);
-  };
+  const copy = hero.querySelector('[data-home-hero-copy]');
+  const trust = hero.querySelector('[data-home-hero-trust]');
+  const media = hero.querySelector('[data-home-hero-media]');
+  const scrollCue = hero.querySelector('.sv-home-hero__scroll');
+  const discovery = document.querySelector('.sv-home-discovery');
 
-  const requestPaint = () => {
-    if (!frame) frame = requestAnimationFrame(paint);
-  };
-
-  if (window.matchMedia('(pointer: fine)').matches) {
-    scene.addEventListener('pointermove', (event) => {
-      const bounds = scene.getBoundingClientRect();
-      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 12;
-      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 8;
-      requestPaint();
-    }, { passive: true });
-
-    scene.addEventListener('pointerleave', () => {
-      pointerX = 0;
-      pointerY = 0;
-      requestPaint();
+  const context = gsap.context(() => {
+    ScrollTrigger.matchMedia({
+      '(min-width: 621px)': () => {
+        gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top+=18%',
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+          },
+        })
+          .to(copy, { y: -88, scale: 0.94, autoAlpha: 0 }, 0)
+          .to(trust, { x: -34, y: -58, scale: 0.91, autoAlpha: 0 }, 0.04)
+          .to(scrollCue, { y: -22, autoAlpha: 0 }, 0)
+          .to(media, { yPercent: -2.5, scale: 1.075 }, 0)
+          .fromTo(discovery, { y: 26 }, { y: -24 }, 0.12);
+      },
+      '(max-width: 620px)': () => {
+        gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top+=24%',
+            scrub: 0.5,
+          },
+        })
+          .to(copy, { y: -42, autoAlpha: 0 }, 0)
+          .to(trust, { y: -30, autoAlpha: 0 }, 0.08)
+          .to(media, { scale: 1.035 }, 0);
+      },
     });
-  }
 
-  const updateScrollParallax = () => {
-    const bounds = hero.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, bounds.height)));
-    scrollY = progress * 18;
-    requestPaint();
-  };
+    gsap.utils.toArray('[data-home-section]').forEach((section) => {
+      gsap.fromTo(
+        section.children,
+        { y: 24, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.7,
+          stagger: 0.07,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 86%',
+            toggleActions: 'play none none reverse',
+          },
+        },
+      );
+    });
+  }, document.body);
 
-  window.addEventListener('scroll', updateScrollParallax, { passive: true });
-  updateScrollParallax();
+  window.addEventListener('pagehide', () => context.revert(), { once: true });
 }
+
+waitForGsap();

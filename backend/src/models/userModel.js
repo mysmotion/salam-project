@@ -15,7 +15,7 @@ async function findByEmail(email) {
 }
 
 async function findById(id) {
-  const [rows] = await pool.query('SELECT id, name, email, role, created_at FROM users WHERE id = ?', [id]);
+  const [rows] = await pool.query('SELECT id, name, email, role, session_version, created_at FROM users WHERE id = ?', [id]);
   return rows[0] || null;
 }
 
@@ -33,8 +33,12 @@ async function create({ name, email, passwordHash, role = 'admin' }) {
 }
 
 async function updatePassword(id, passwordHash) {
-  await pool.query('UPDATE users SET password = ? WHERE id = ?', [passwordHash, id]);
+  await pool.query('UPDATE users SET password = ?, session_version = session_version + 1 WHERE id = ?', [passwordHash, id]);
   return findById(id);
 }
 
-module.exports = { findByEmail, findById, findAll, create, updatePassword };
+async function revokeSessions(id) {
+  await pool.query('UPDATE users SET session_version = session_version + 1 WHERE id = ?', [id]);
+}
+
+module.exports = { findByEmail, findById, findAll, create, updatePassword, revokeSessions };

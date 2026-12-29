@@ -6,7 +6,7 @@
   (voir brandModel.findAll).
 */
 
-import { fetchBrands } from '../data/brands.js';
+import { fetchBrands } from '../data/brands.js?v=3';
 import { escapeHtml } from '../utils/escapeHtml.js';
 import { loadingState, errorState, bindPageRetry } from '../utils/states.js';
 

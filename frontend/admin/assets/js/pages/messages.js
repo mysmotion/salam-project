@@ -13,12 +13,43 @@ import api from '../api.js';
 import { requireAuth } from '../authGuard.js';
 import { showToast } from '../../../../assets/js/modules/toast.js';
 import { openConfirmDialog } from '../confirmDialog.js';
+import { escapeHtml } from '../../../../assets/js/utils/escapeHtml.js';
 
 const STATUS_OPTIONS = ['nouveau', 'lu', 'traite'];
 const STATUS_LABELS = { nouveau: 'Nouveau', lu: 'Lu', traite: 'Traité' };
 const DELETE_REASONS = ['Spam', 'Doublon', 'Résolu / plus nécessaire', 'Erreur de saisie'];
 
 let messagesCache = [];
+
+function openMessageDialog(message) {
+  let overlay = document.getElementById('messageViewModal');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'messageViewModal';
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `
+      <section class="modal message-view" role="dialog" aria-modal="true" aria-labelledby="messageViewSubject">
+        <div class="modal__header">
+          <h3 id="messageViewSubject"></h3>
+          <button type="button" class="modal__close" aria-label="Fermer">×</button>
+        </div>
+        <p class="message-view__sender" id="messageViewSender"></p>
+        <p class="message-view__date" id="messageViewDate"></p>
+        <div class="message-view__body" id="messageViewBody"></div>
+      </section>`;
+    document.body.appendChild(overlay);
+    const close = () => overlay.classList.remove('is-open');
+    overlay.querySelector('.modal__close').addEventListener('click', close);
+    overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
+  }
+
+  overlay.querySelector('#messageViewSubject').textContent = message.sujet;
+  overlay.querySelector('#messageViewSender').textContent = `${message.nom} · ${message.email}`;
+  overlay.querySelector('#messageViewDate').textContent = new Date(message.created_at).toLocaleString('fr-FR');
+  overlay.querySelector('#messageViewBody').textContent = message.message;
+  overlay.classList.add('is-open');
+  overlay.querySelector('.modal__close').focus();
+}
 
 function renderRow(message) {
   const isArchived = Boolean(message.archived_at);
@@ -28,12 +59,15 @@ function renderRow(message) {
 
   return `
     <tr class="${isArchived ? 'is-archived' : ''}">
-      <td>${message.nom}<br /><span style="color:var(--color-text-secondary); font-size:0.8rem;">${message.email}</span></td>
-      <td>${message.sujet}</td>
-      <td style="max-width:320px;">${message.message}</td>
+      <td>${escapeHtml(message.nom)}<br /><span style="color:var(--color-text-secondary); font-size:0.8rem;">${escapeHtml(message.email)}</span></td>
+      <td>${escapeHtml(message.sujet)}</td>
+      <td style="max-width:320px;">${escapeHtml(message.message)}</td>
       <td>${new Date(message.created_at).toLocaleDateString('fr-FR')}</td>
       <td><select data-status-for="${message.id}" ${isArchived ? 'disabled' : ''}>${options}</select></td>
       <td class="data-table__actions">
+        <button data-view="${message.id}" title="Ouvrir le message" aria-label="Ouvrir le message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
         <button data-reply="${message.id}" title="Répondre par email">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
         </button>
@@ -94,6 +128,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('messagesTableBody').addEventListener('click', (event) => {
+    const viewBtn = event.target.closest('[data-view]');
+    if (viewBtn) {
+      const message = messagesCache.find((item) => item.id === Number(viewBtn.dataset.view));
+      if (!message) return;
+      openMessageDialog(message);
+      if (message.status === 'nouveau') {
+        api.put(`/contact/${message.id}/status`, { status: 'lu' })
+          .then(() => {
+            message.status = 'lu';
+            return loadMessages();
+          })
+          .catch((error) => showToast(error.message));
+      }
+      return;
+    }
+
     const replyBtn = event.target.closest('[data-reply]');
     if (replyBtn) {
       const message = messagesCache.find((m) => m.id === Number(replyBtn.dataset.reply));
@@ -148,6 +198,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadMessages();
   } catch (error) {
     document.getElementById('messagesTableBody').innerHTML =
-      `<tr><td colspan="6" class="empty-state">Erreur de chargement : ${error.message}</td></tr>`;
+      `<tr><td colspan="6" class="empty-state">Erreur de chargement : ${escapeHtml(error.message)}</td></tr>`;
   }
 });

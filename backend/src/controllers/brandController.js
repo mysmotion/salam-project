@@ -7,6 +7,7 @@
 const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const brandModel = require('../models/brandModel');
+const logAction = require('../utils/auditLog');
 
 const getBrands = asyncHandler(async (req, res) => {
   const brands = await brandModel.findAll();
@@ -21,6 +22,12 @@ const getBrandBySlug = asyncHandler(async (req, res) => {
 
 const createBrand = asyncHandler(async (req, res) => {
   const brand = await brandModel.create(req.body);
+  await logAction(req, {
+    action: 'brand.create',
+    entityType: 'brand',
+    entityId: brand.id,
+    details: { name: brand.name },
+  });
   res.status(201).json({ success: true, data: brand });
 });
 
@@ -29,6 +36,12 @@ const updateBrand = asyncHandler(async (req, res) => {
   if (!existing) throw new ApiError(404, 'Marque introuvable.');
 
   const brand = await brandModel.update(req.params.id, req.body);
+  await logAction(req, {
+    action: 'brand.update',
+    entityType: 'brand',
+    entityId: brand.id,
+    details: { name: brand.name },
+  });
   res.json({ success: true, data: brand });
 });
 
@@ -44,6 +57,13 @@ const deleteBrand = asyncHandler(async (req, res) => {
     }
     throw error;
   }
+
+  await logAction(req, {
+    action: 'brand.delete',
+    entityType: 'brand',
+    entityId: existing.id,
+    details: { name: existing.name },
+  });
 
   res.json({ success: true, message: 'Marque supprimée.' });
 });

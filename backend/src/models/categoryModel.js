@@ -52,4 +52,9 @@ async function remove(id) {
   await pool.query('DELETE FROM categories WHERE id = ?', [id]);
 }
 
-module.exports = { findAll, findById, findBySlug, create, update, remove };
+async function countAll() {
+  const [[{ total }]] = await pool.query('SELECT COUNT(*) AS total FROM categories');
+  return total;
+}
+
+module.exports = { findAll, findById, findBySlug, create, update, remove, countAll };

@@ -1,3 +1,4 @@
+import { trashIcon, confirmDelete } from '../deleteControl.js';
 /*
   SCRIPT DE PAGE : customerDetail.js (admin)
   ----------------------------------
@@ -10,6 +11,7 @@ import api from '../api.js';
 import { requireAuth } from '../authGuard.js';
 import { showToast } from '../../../../assets/js/modules/toast.js';
 import { openMessageComposer } from '../messageComposer.js';
+import { escapeHtml } from '../../../../assets/js/utils/escapeHtml.js';
 
 const STATUS_LABELS = {
   en_attente: 'En attente',
@@ -50,12 +52,12 @@ function renderMessage(message) {
   return `
     <div class="message-thread__item">
       <div class="message-thread__item-header">
-        <span>De : ${message.admin_name} (admin)</span>
+        <span>De : ${escapeHtml(message.admin_name)} (admin) · ${message.is_read ? 'Lu par le client' : 'Non lu'}</span>
         <span>${new Date(message.created_at).toLocaleString('fr-FR')}</span>
       </div>
-      <div class="message-thread__item-subject">${message.subject}</div>
-      <div class="message-thread__item-body">${message.body}</div>
-      ${message.attachment_name ? `<p style="margin-top: var(--space-2); font-size: 0.78rem; color: var(--color-text-secondary);">📎 ${message.attachment_name}</p>` : ''}
+      <button class="danger" data-delete-message="${message.id}" aria-label="Supprimer le message">${trashIcon}</button><div class="message-thread__item-subject">${escapeHtml(message.subject)}</div>
+      <div class="message-thread__item-body">${escapeHtml(message.body)}</div>
+      ${message.attachment_name ? `<p style="margin-top: var(--space-2); font-size: 0.78rem; color: var(--color-text-secondary);">📎 ${escapeHtml(message.attachment_name)}</p>` : ''}
     </div>
   `;
 }
@@ -73,7 +75,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     profileData = await api.get(`/customers/${customerId}/profile`);
   } catch (error) {
-    document.querySelector('.admin-main').innerHTML = `<p class="empty-state">${error.message}</p>`;
+    document.querySelector('.admin-main').innerHTML = `<p class="empty-state">${escapeHtml(error.message)}</p>`;
     return;
   }
 
@@ -104,6 +106,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       : '<p class="empty-state">Aucun message envoyé à ce client.</p>';
   }
 
+  document.getElementById('messageThread').addEventListener('click', event => {
+    const button = event.target.closest('[data-delete-message]'); if (!button) return;
+    const message = messages.find(m => m.id === Number(button.dataset.deleteMessage));
+    confirmDelete('/customer-messages/' + message.id, message.subject, async () => {
+      const refreshed = await api.get('/customers/' + customerId + '/profile');
+      messages.splice(0, messages.length, ...refreshed.messages); renderMessages();
+    });
+  });
   renderProfile();
   renderStats();
   renderOrders();

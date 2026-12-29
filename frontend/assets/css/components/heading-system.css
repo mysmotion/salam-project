@@ -1,0 +1,134 @@
+/*
+  SALAM VISION — SHARED DISPLAY TYPOGRAPHY
+  ------------------------------------------------------------
+  Inter Tight is reserved for customer-facing display text. Body copy,
+  controls and navigation continue to use the existing Alexandria system.
+*/
+
+@font-face {
+  font-family: "SalamVisionDisplay";
+  src: url("../../fonts/inter-tight/InterTight-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "SalamVisionDisplay", "Arial Narrow", "Segoe UI", sans-serif;
+  --type-display-size: clamp(3.35rem, 5.55vw, 5.35rem);
+  --type-page-title-size: clamp(2.35rem, 4.15vw, 4.05rem);
+  --type-product-title-size: clamp(2rem, 3.45vw, 3.35rem);
+  --type-section-title-size: clamp(1.9rem, 3.15vw, 3.05rem);
+  --type-state-title-size: clamp(1.45rem, 2.2vw, 2rem);
+  --type-display-weight: 650;
+  --type-title-weight: 650;
+  --type-display-leading: 0.96;
+  --type-title-leading: 1.02;
+  --type-section-leading: 1.06;
+  --type-display-tracking: -0.052em;
+  --type-title-tracking: -0.043em;
+  --type-section-tracking: -0.034em;
+}
+
+/* One family and one set of metrics for every major storefront heading. */
+body:not(.admin-body) main h1,
+body:not(.admin-body) main h2 {
+  font-family: var(--font-display) !important;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-synthesis: none;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Page titles: catalogue, categories, about, contact, cart, checkout,
+   FAQ, brands, legal pages and dynamically rendered empty states. */
+body:not(.admin-body) main h1 {
+  font-size: var(--type-page-title-size) !important;
+  font-weight: var(--type-title-weight) !important;
+  line-height: var(--type-title-leading) !important;
+  letter-spacing: var(--type-title-tracking) !important;
+}
+
+/* Homepage display is deliberately larger, but no longer ultra-heavy. */
+body.home-page main #heroTitle {
+  font-size: var(--type-display-size) !important;
+  font-weight: var(--type-display-weight) !important;
+  line-height: var(--type-display-leading) !important;
+  letter-spacing: var(--type-display-tracking) !important;
+}
+
+/* Dynamic product names need a slightly calmer scale for long model names. */
+body:not(.admin-body) main .product-info h1,
+body:not(.admin-body) main #productInfo h1 {
+  font-size: var(--type-product-title-size) !important;
+  font-weight: var(--type-title-weight) !important;
+  line-height: 1.01 !important;
+  letter-spacing: -0.04em !important;
+}
+
+/* Major section titles across the homepage and editorial/shop sections. */
+body:not(.admin-body) main .section-header h2,
+body:not(.admin-body) main .mission h2,
+body:not(.admin-body) main .newsletter-cta h2,
+body:not(.admin-body) main .product-lifestyle-inspiration h2,
+body.home-page main #discoveryTitle,
+body.home-page main #trustTitle,
+body.home-page main #reviewsTitle {
+  font-size: var(--type-section-title-size) !important;
+  font-weight: var(--type-title-weight) !important;
+  line-height: var(--type-section-leading) !important;
+  letter-spacing: var(--type-section-tracking) !important;
+}
+
+/* All other h2 elements inherit the display family without being inflated. */
+body:not(.admin-body) main h2 {
+  font-weight: var(--type-title-weight) !important;
+  line-height: var(--type-section-leading) !important;
+  letter-spacing: var(--type-section-tracking) !important;
+}
+
+/* Confirmation and empty-state headings stay compact. */
+body:not(.admin-body) main .cart-empty h2,
+body:not(.admin-body) main .order-confirmation h2,
+body:not(.admin-body) main .contact-success h2 {
+  font-size: var(--type-state-title-size) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.028em !important;
+}
+
+/* Legal article headings are structural, not display-sized. */
+body:not(.admin-body) main .legal-content h2 {
+  font-size: clamp(1.15rem, 1.45vw, 1.38rem) !important;
+  font-weight: 650 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.022em !important;
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --type-display-size: clamp(3rem, 9.5vw, 4.45rem);
+    --type-page-title-size: clamp(2.2rem, 7vw, 3.45rem);
+    --type-product-title-size: clamp(1.95rem, 6vw, 2.9rem);
+    --type-section-title-size: clamp(1.85rem, 5.7vw, 2.75rem);
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --type-display-size: clamp(2.8rem, 13.5vw, 3.9rem);
+    --type-page-title-size: clamp(2rem, 10vw, 2.85rem);
+    --type-product-title-size: clamp(1.85rem, 9vw, 2.5rem);
+    --type-section-title-size: clamp(1.75rem, 8.5vw, 2.35rem);
+    --type-display-leading: 0.98;
+    --type-title-leading: 1.04;
+    --type-display-tracking: -0.046em;
+    --type-title-tracking: -0.038em;
+  }
+
+  body:not(.admin-body) main h1,
+  body:not(.admin-body) main h2 {
+    overflow-wrap: anywhere;
+  }
+}

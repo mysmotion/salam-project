@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon compte | Salam Vision</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+  <meta name="description" content="Votre espace client Salam Vision : profil, commandes et messages." />
+
+  <link rel="stylesheet" href="../assets/css/base/reset.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/base/variables.css?v=17" />
+  <link rel="preload" href="../assets/fonts/alexandria/Alexandria-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="../assets/css/base/typography.css?v=15" />
+  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=10" />
+  <link rel="stylesheet" href="../assets/css/components/navbar.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/toast.css?v=10" />
+  <link rel="stylesheet" href="../assets/css/components/footer.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/forms.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/pages/shop.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/public-refresh.css?v=7" />
+  <link rel="stylesheet" href="../assets/css/storefront-v2.css?v=10" />
+  <link rel="stylesheet" href="../assets/css/lifestyle-images.css?v=5" />
+  <link rel="stylesheet" href="../assets/css/public-page-headers.css?v=1" />
+  <link rel="stylesheet" href="../assets/css/components/navbar-static-glass.css?v=5" />
+  <link rel="stylesheet" href="../assets/css/components/heading-system.css?v=1" />
+<link rel="stylesheet" href="../assets/css/pages/account-area.css?v=1"></head>
+<body class="inner-public-page" data-account-page="compte">  <header class="navbar" id="navbar">
+    <div class="navbar__container">
+      <a href="../index.html" class="navbar__logo" aria-label="Salam Vision - Accueil"><img src="../assets/images/logo.png" alt="" class="navbar__logo-mark" /><span class="navbar__wordmark" aria-hidden="true"><span class="logo-salam">Salam</span><span class="logo-vision">Vision</span></span></a>
+      <nav class="navbar__nav" id="navbarNav" aria-label="Navigation principale">
+        <ul class="navbar__links">
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="produits.html">Produits</a></li>
+          <li><a href="categories.html">Catégories</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <a href="panier.html" class="icon-btn icon-btn--cart" aria-label="Voir le panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="icon-btn__badge" id="cartBadge">0</span>
+        </a>
+        <button class="navbar__burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+<main class="customer-account">
+  <header class="account-heading"><p class="account-eyebrow">ESPACE CLIENT</p><h1>Mon compte</h1><p>Retrouvez vos informations, vos commandes et vos messages.</p></header>
+  <div class="account-layout">
+    <aside class="account-sidebar" aria-label="Votre espace personnel">
+      <div class="account-identity"><span class="account-avatar" id="accountInitials" aria-hidden="true"></span><div><strong id="accountName">Chargement du profil…</strong><span id="accountEmail"></span></div></div>
+      <nav id="accountNavigation" aria-label="Mon compte" hidden>
+        <a href="#section=profil">Mon profil</a><a href="#section=commandes">Mes commandes</a><a href="#section=messages">Mes messages</a>
+      </nav>
+      <div class="account-signout"><button id="accountLogout" type="button" disabled>Déconnexion</button></div>
+    </aside>
+    <div class="account-main">
+      <p id="accountFeedback" class="account-feedback" role="status" aria-live="polite" tabindex="-1" hidden></p>
+      <section id="accountContent" class="account-panel" aria-label="Contenu de votre compte" aria-busy="true"><p role="status">Chargement de votre espace client…</p></section>
+      <p class="account-help">Une question ? <a href="contact.html">Contactez Salam Vision</a></p>
+    </div>
+  </div>
+</main>
+<script type="module" src="../assets/js/main.js?v=17"></script><script type="module" src="../assets/js/pages/accountArea.js?v=1"></script></body></html>

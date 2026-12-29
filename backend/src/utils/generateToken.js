@@ -15,9 +15,14 @@ const jwt = require('jsonwebtoken');
 
 function generateToken(user, expiresIn) {
   return jwt.sign(
-    { id: user.id, role: user.role },
+    { id: user.id, role: user.role, version: Number(user.session_version) || 0 },
     process.env.JWT_SECRET,
-    { expiresIn: expiresIn || process.env.JWT_EXPIRES_IN || '7d' }
+    {
+      algorithm: 'HS256',
+      audience: 'salam-admin',
+      issuer: 'salam-vision',
+      expiresIn: expiresIn || process.env.JWT_EXPIRES_IN || '7d',
+    }
   );
 }
 

@@ -8,6 +8,7 @@
 */
 
 import api from '../api.js';
+import { redirectToAdminPage } from '../adminRoutes.js?v=1';
 import { initThemeToggle } from '../../../../assets/js/modules/themeToggle.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         password: formData.get('password'),
         rememberMe: formData.get('rememberMe') === 'on',
       });
-      window.location.href = 'index.html';
+      redirectToAdminPage('index.html');
     } catch (error) {
       errorEl.textContent = error.message;
       errorEl.hidden = false;

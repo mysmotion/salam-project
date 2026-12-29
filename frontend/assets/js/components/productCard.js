@@ -3,7 +3,7 @@
   ----------------------------------
   Fabrique le HTML d'une carte produit. C'est LE composant le plus
   reutilise du site : page d'accueil (produits vedettes), catalogue,
-  page categorie, page marque, promotions, resultats de recherche.
+  page categorie, page marque et resultats de recherche.
 
   Centraliser ce rendu ici garantit que toutes les cartes produits du
   site sont strictement identiques (memes classes CSS, meme structure)
@@ -23,19 +23,23 @@
   re-interroger l'API pour savoir quoi ajouter au panier.
 */
 
-import { getFinalPrice, getAvailability } from '../data/products.js';
+import { getFinalPrice, getAvailability } from '../data/products.js?v=3';
 import { renderIcon } from '../utils/icons.js';
 import { escapeHtml, safeUrl } from '../utils/escapeHtml.js';
-import { isFavorite } from '../modules/productActions.js';
+import { isFavorite } from '../modules/productActions.js?v=3';
 
 export function renderProductCard(product, { basePath = '' } = {}) {
+  const productId = Number(product.id);
+  const hasValidId = Number.isSafeInteger(productId) && productId > 0;
   const finalPrice = getFinalPrice(product);
   const hasDiscount = product.discount_percent > 0;
   const availability = getAvailability(product.stock);
-  const detailUrl = `${basePath}produit.html?slug=${encodeURIComponent(product.slug)}`;
+  const detailUrl = hasValidId
+    ? `${basePath}produit.html?id=${encodeURIComponent(String(productId))}`
+    : `${basePath}produits.html`;
   const isOutOfStock = product.stock === 0;
   const favorite = isFavorite(product.slug);
-  const imageUrl = safeUrl(product.image_url, `${basePath}../assets/images/favicon.svg`);
+  const imageUrl = safeUrl(product.image_url, `${basePath}../assets/images/product-placeholder.svg`);
   const productName = escapeHtml(product.name);
   const productSlug = escapeHtml(product.slug);
   const brandName = escapeHtml(product.brand_name || 'Salam Vision');
@@ -45,7 +49,7 @@ export function renderProductCard(product, { basePath = '' } = {}) {
     : [];
 
   return `
-    <article class="product-card" data-product-slug="${productSlug}">
+    <article class="product-card" data-product-id="${productId}" data-product-slug="${productSlug}">
       <a href="${detailUrl}" class="product-card__media">
         ${product.is_new ? '<span class="product-card__tag product-card__tag--new">Nouveau</span>' : ''}
         ${hasDiscount ? `<span class="product-card__tag product-card__tag--discount">-${product.discount_percent}%</span>` : ''}
@@ -83,11 +87,12 @@ export function renderProductCard(product, { basePath = '' } = {}) {
           <button
             class="btn btn--primary product-card__add-btn"
             data-add-to-cart="${productSlug}"
+            data-product-id="${hasValidId ? productId : ''}"
             data-product-name="${productName}"
             data-product-price="${finalPrice}"
             data-product-image="${imageUrl}"
             data-product-stock="${Number(product.stock) || 0}"
-            ${isOutOfStock ? 'disabled' : ''}
+            ${isOutOfStock || !hasValidId ? 'disabled' : ''}
           >
             ${renderIcon('cart', { size: 15 })}
             ${isOutOfStock ? 'Indisponible' : 'Ajouter'}

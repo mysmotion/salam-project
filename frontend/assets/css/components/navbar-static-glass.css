@@ -1,0 +1,740 @@
+/*
+  SALAM VISION — STATIC DARK-GLASS NAVBAR
+  ------------------------------------------------------------
+  Loaded last on every public page so one compact, stable header
+  treatment wins over the older page-specific navbar variants.
+*/
+
+:root {
+  --sv-nav-bg: rgba(5, 12, 26, 0.9);
+  --sv-nav-bg-solid: rgba(5, 12, 26, 0.97);
+  --sv-nav-line: rgba(148, 178, 232, 0.18);
+  --sv-nav-line-strong: rgba(111, 157, 244, 0.34);
+  --sv-nav-text: rgba(236, 243, 255, 0.68);
+  --sv-nav-white: #f8fbff;
+  --sv-nav-blue: #6f9df4;
+  --sv-nav-blue-strong: #4d83e8;
+  --sv-nav-radius: 16px;
+  --sv-nav-control-radius: 10px;
+  --sv-nav-logo-icon-size: 32px;
+  --sv-nav-logo-gap: 0.58rem;
+  --sv-nav-wordmark-gap: 0.24rem;
+  --sv-nav-logo-font-size: 1.08rem;
+  --sv-nav-logo-left-inset: 0.92rem;
+}
+
+/* The wrapper stays transparent and never changes on scroll. */
+body:not(.admin-body) .navbar,
+body:not(.admin-body) .navbar.navbar--scrolled,
+body.home-page .home-navbar,
+body.home-page .home-navbar.navbar--scrolled {
+  position: sticky !important;
+  inset: auto !important;
+  top: 0 !important;
+  z-index: var(--z-navbar) !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0.55rem var(--container-padding) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+}
+
+/* One dark liquid-glass shell. */
+body:not(.admin-body) .navbar .navbar__container,
+body:not(.admin-body) .navbar.navbar--scrolled .navbar__container,
+body.home-page .home-navbar .navbar__container,
+body.home-page .home-navbar.navbar--on-dark .navbar__container,
+body.home-page .home-navbar.navbar--scrolled .navbar__container {
+  position: relative !important;
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: minmax(185px, 1fr) auto minmax(185px, 1fr);
+  align-items: center !important;
+  justify-content: normal !important;
+  gap: clamp(0.8rem, 1.65vw, 1.7rem) !important;
+  width: min(100%, 1240px) !important;
+  max-width: 1240px !important;
+  min-height: 60px !important;
+  margin: 0 auto !important;
+  padding: 0.42rem 0.52rem 0.42rem var(--sv-nav-logo-left-inset) !important;
+  overflow: visible !important;
+  border: 1px solid var(--sv-nav-line) !important;
+  border-radius: var(--sv-nav-radius) !important;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.055), transparent 28%),
+    linear-gradient(100deg, rgba(10, 23, 47, 0.92), var(--sv-nav-bg) 58%, rgba(7, 16, 34, 0.94)) !important;
+  box-shadow:
+    0 9px 26px rgba(2, 8, 20, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(78, 131, 232, 0.08) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+  transition: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__container::before,
+body.home-page .home-navbar .navbar__container::before {
+  position: absolute;
+  z-index: 0;
+  inset: 1px;
+  display: block !important;
+  border: 0;
+  border-radius: calc(var(--sv-nav-radius) - 1px);
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.065), transparent 23%, transparent 76%, rgba(111, 157, 244, 0.035));
+  content: "" !important;
+  pointer-events: none;
+}
+
+body:not(.admin-body) .navbar .navbar__container::after,
+body.home-page .home-navbar .navbar__container::after {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 8%;
+  display: block !important;
+  width: 34%;
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  content: "" !important;
+  pointer-events: none;
+}
+
+body:not(.admin-body) .navbar .navbar__container > *,
+body.home-page .home-navbar .navbar__container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* White and blue Salam Vision identity on every page. */
+body:not(.admin-body) .navbar .navbar__logo,
+body:not(.admin-body) .navbar--on-dark:not(.navbar--scrolled) .navbar__logo,
+body:not(.admin-body) .navbar--scrolled .navbar__logo,
+body.home-page .home-navbar .navbar__logo,
+body.home-page .home-navbar.navbar--on-dark:not(.navbar--scrolled) .navbar__logo,
+body.home-page .home-navbar.navbar--scrolled .navbar__logo {
+  justify-self: start;
+  display: inline-flex !important;
+  align-items: center !important;
+  align-self: center !important;
+  flex: 0 0 auto;
+  min-width: max-content;
+  min-height: var(--sv-nav-logo-icon-size) !important;
+  height: var(--sv-nav-logo-icon-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sv-nav-white) !important;
+  font-size: var(--sv-nav-logo-font-size) !important;
+  font-weight: 720 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.03em !important;
+  white-space: nowrap !important;
+  text-decoration: none;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__wordmark,
+body.home-page .home-navbar .navbar__wordmark {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  align-self: center !important;
+  gap: var(--sv-nav-wordmark-gap) !important;
+  height: 1em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--sv-nav-white) !important;
+  font: inherit !important;
+  line-height: 1 !important;
+  letter-spacing: inherit !important;
+  vertical-align: baseline !important;
+  transform: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__wordmark .logo-salam,
+body.home-page .home-navbar .navbar__wordmark .logo-salam {
+  display: inline-block !important;
+  align-self: baseline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--sv-nav-white) !important;
+  font: inherit !important;
+  line-height: 1 !important;
+  letter-spacing: inherit !important;
+  vertical-align: baseline !important;
+  transform: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__wordmark .logo-vision,
+body.home-page .home-navbar .navbar__wordmark .logo-vision {
+  display: inline-block !important;
+  align-self: baseline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--sv-nav-blue) !important;
+  font: inherit !important;
+  line-height: 1 !important;
+  letter-spacing: inherit !important;
+  vertical-align: baseline !important;
+  transform: none !important;
+}
+
+/* Final wordmark color lock. The navbar id deliberately outranks every
+   legacy homepage/page-specific span rule loaded before this file. */
+body:not(.admin-body) #navbar .navbar__logo .navbar__wordmark > .logo-salam {
+  color: #f8fbff !important;
+  -webkit-text-fill-color: #f8fbff !important;
+}
+
+body:not(.admin-body) #navbar .navbar__logo .navbar__wordmark > .logo-vision {
+  color: #6f9df4 !important;
+  -webkit-text-fill-color: #6f9df4 !important;
+}
+
+body:not(.admin-body) .navbar .navbar__logo-mark,
+body:not(.admin-body) .navbar--scrolled .navbar__logo-mark,
+body.home-page .home-navbar .navbar__logo-mark,
+body.home-page .home-navbar.navbar--scrolled .navbar__logo-mark {
+  display: block !important;
+  flex: 0 0 var(--sv-nav-logo-icon-size) !important;
+  align-self: center !important;
+  width: var(--sv-nav-logo-icon-size) !important;
+  min-width: var(--sv-nav-logo-icon-size) !important;
+  height: var(--sv-nav-logo-icon-size) !important;
+  min-height: var(--sv-nav-logo-icon-size) !important;
+  margin: 0 var(--sv-nav-logo-gap) 0 0 !important;
+  padding: 0 !important;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__logo:hover,
+body:not(.admin-body) .navbar .navbar__logo:focus-visible,
+body.home-page .home-navbar .navbar__logo:hover,
+body.home-page .home-navbar .navbar__logo:focus-visible,
+body:not(.admin-body) .navbar .navbar__logo:hover .navbar__logo-mark,
+body.home-page .home-navbar .navbar__logo:hover .navbar__logo-mark {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Center navigation: no secondary capsule or oversized active pill. */
+body:not(.admin-body) .navbar .navbar__nav,
+body.home-page .home-navbar .navbar__nav {
+  position: static !important;
+  inset: auto !important;
+  left: auto !important;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1;
+  visibility: visible;
+  transform: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__nav::after,
+body.home-page .home-navbar .navbar__nav::after {
+  display: none !important;
+  content: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__links,
+body.home-page .home-navbar .navbar__links {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9rem, 1.55vw, 1.5rem) !important;
+  width: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+body:not(.admin-body) .navbar .navbar__links li,
+body.home-page .home-navbar .navbar__links li {
+  margin: 0;
+  border: 0;
+}
+
+body:not(.admin-body) .navbar .navbar__links a,
+body:not(.admin-body) .navbar--on-dark:not(.navbar--scrolled) .navbar__links a,
+body:not(.admin-body) .navbar--scrolled .navbar__links a,
+body.home-page .home-navbar .navbar__links a,
+body.home-page .home-navbar.navbar--on-dark:not(.navbar--scrolled) .navbar__links a,
+body.home-page .home-navbar.navbar--scrolled .navbar__links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 0.08rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--sv-nav-text) !important;
+  box-shadow: none !important;
+  font-size: 0.76rem !important;
+  font-weight: 590 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: none !important;
+  transition: color 150ms ease !important;
+}
+
+body:not(.admin-body) .navbar .navbar__links a::after,
+body.home-page .home-navbar .navbar__links a::after {
+  position: absolute !important;
+  right: auto !important;
+  bottom: 2px !important;
+  left: 50% !important;
+  display: block !important;
+  width: 18px !important;
+  height: 2px !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: var(--sv-nav-blue-strong) !important;
+  content: "" !important;
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0) !important;
+  transform-origin: center !important;
+  transition: opacity 150ms ease, transform 150ms ease !important;
+}
+
+body:not(.admin-body) .navbar .navbar__links a:hover,
+body:not(.admin-body) .navbar .navbar__links a:focus-visible,
+body.home-page .home-navbar .navbar__links a:hover,
+body.home-page .home-navbar .navbar__links a:focus-visible {
+  background: transparent !important;
+  color: var(--sv-nav-white) !important;
+}
+
+body:not(.admin-body) .navbar .navbar__links a.active,
+body.home-page .home-navbar .navbar__links a.active {
+  background: transparent !important;
+  color: var(--sv-nav-white) !important;
+  box-shadow: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__links a.active::after,
+body.home-page .home-navbar .navbar__links a.active::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1) !important;
+}
+
+/* Compact right-hand controls. */
+body:not(.admin-body) .navbar .navbar__actions,
+body.home-page .home-navbar .navbar__actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.36rem !important;
+  margin: 0 !important;
+}
+
+body:not(.admin-body) .navbar .navbar__actions .icon-btn,
+body:not(.admin-body) .navbar--on-dark:not(.navbar--scrolled) .icon-btn,
+body:not(.admin-body) .navbar--scrolled .icon-btn,
+body.home-page .home-navbar .navbar__actions .icon-btn,
+body.home-page .home-navbar.navbar--on-dark:not(.navbar--scrolled) .icon-btn,
+body.home-page .home-navbar.navbar--scrolled .icon-btn {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(148, 178, 232, 0.17) !important;
+  border-radius: var(--sv-nav-control-radius) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  color: rgba(248, 251, 255, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease !important;
+}
+
+body:not(.admin-body) .navbar .navbar__actions .icon-btn:hover,
+body:not(.admin-body) .navbar .navbar__actions .icon-btn:focus-visible,
+body.home-page .home-navbar .navbar__actions .icon-btn:hover,
+body.home-page .home-navbar .navbar__actions .icon-btn:focus-visible {
+  border-color: var(--sv-nav-line-strong) !important;
+  background: rgba(111, 157, 244, 0.1) !important;
+  color: var(--sv-nav-white) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075) !important;
+  transform: none !important;
+}
+
+body:not(.admin-body) .navbar .icon-btn--cart::before,
+body.home-page .home-navbar .icon-btn--cart::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:not(.admin-body) .navbar .icon-btn__badge,
+body.home-page .home-navbar .icon-btn__badge {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  border: 2px solid #071022 !important;
+  border-radius: 999px !important;
+  background: var(--sv-nav-blue-strong) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-size: 0.56rem !important;
+  font-weight: 750 !important;
+  line-height: 1 !important;
+}
+
+body:not(.admin-body) .navbar .navbar__contact,
+body:not(.admin-body) .navbar .home-navbar__cta,
+body.home-page .home-navbar .navbar__contact,
+body.home-page .home-navbar .home-navbar__cta {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px !important;
+  height: 36px;
+  margin: 0 0 0 0.12rem !important;
+  padding: 0 0.86rem !important;
+  border: 1px solid rgba(111, 157, 244, 0.34) !important;
+  border-radius: var(--sv-nav-control-radius) !important;
+  background: rgba(77, 131, 232, 0.12) !important;
+  color: var(--sv-nav-white) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+  font-size: 0.72rem !important;
+  font-weight: 660 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: none !important;
+  transition: border-color 150ms ease, background-color 150ms ease !important;
+}
+
+body:not(.admin-body) .navbar .navbar__contact:hover,
+body:not(.admin-body) .navbar .navbar__contact:focus-visible,
+body:not(.admin-body) .navbar .home-navbar__cta:hover,
+body:not(.admin-body) .navbar .home-navbar__cta:focus-visible,
+body.home-page .home-navbar .navbar__contact:hover,
+body.home-page .home-navbar .navbar__contact:focus-visible {
+  border-color: rgba(111, 157, 244, 0.52) !important;
+  background: rgba(77, 131, 232, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  transform: none !important;
+}
+
+body:not(.admin-body) .navbar .navbar__burger,
+body.home-page .home-navbar .navbar__burger {
+  display: none;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  flex: 0 0 36px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(148, 178, 232, 0.17) !important;
+  border-radius: var(--sv-nav-control-radius) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+}
+
+body:not(.admin-body) .navbar .navbar__burger span,
+body:not(.admin-body) .navbar--on-dark:not(.navbar--scrolled) .navbar__burger span,
+body.home-page .home-navbar .navbar__burger span {
+  width: 18px;
+  height: 2px;
+  margin-inline: auto;
+  background: var(--sv-nav-white) !important;
+}
+
+@media (max-width: 1120px) {
+  body:not(.admin-body) .navbar .navbar__container,
+  body.home-page .home-navbar .navbar__container,
+  body.home-page .home-navbar.navbar--on-dark .navbar__container,
+  body.home-page .home-navbar.navbar--scrolled .navbar__container {
+    grid-template-columns: minmax(165px, 1fr) auto minmax(165px, 1fr);
+    gap: 0.85rem !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__links,
+  body.home-page .home-navbar .navbar__links {
+    gap: 0.82rem !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__contact,
+  body:not(.admin-body) .navbar .home-navbar__cta,
+  body.home-page .home-navbar .navbar__contact,
+  body.home-page .home-navbar .home-navbar__cta {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body:not(.admin-body) .navbar,
+  body:not(.admin-body) .navbar.navbar--scrolled,
+  body.home-page .home-navbar,
+  body.home-page .home-navbar.navbar--scrolled {
+    padding: 0.45rem clamp(0.7rem, 3vw, 1.15rem) !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__container,
+  body:not(.admin-body) .navbar.navbar--scrolled .navbar__container,
+  body.home-page .home-navbar .navbar__container,
+  body.home-page .home-navbar.navbar--on-dark .navbar__container,
+  body.home-page .home-navbar.navbar--scrolled .navbar__container {
+    display: flex !important;
+    min-height: 56px !important;
+    padding: 0.36rem 0.42rem 0.36rem var(--sv-nav-logo-left-inset) !important;
+    border-radius: 14px !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__logo,
+  body.home-page .home-navbar .navbar__logo {
+    margin-right: auto !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__nav,
+  body.home-page .home-navbar .navbar__nav {
+    position: fixed !important;
+    z-index: 3;
+    inset: 0 0 0 auto !important;
+    display: block;
+    width: min(86vw, 340px) !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 5.8rem 1.15rem 2rem !important;
+    overflow-y: auto;
+    border: 0 !important;
+    border-left: 1px solid var(--sv-nav-line) !important;
+    border-radius: 0 !important;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.045), transparent 28%),
+      var(--sv-nav-bg-solid) !important;
+    box-shadow: -14px 0 34px rgba(2, 8, 20, 0.24) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+    transform: translateX(104%) !important;
+    backdrop-filter: blur(20px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
+    transition: transform 240ms ease !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__nav--open,
+  body.home-page .home-navbar .navbar__nav--open {
+    pointer-events: auto;
+    transform: translateX(0) !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__links,
+  body.home-page .home-navbar .navbar__links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem !important;
+    width: 100%;
+  }
+
+  body:not(.admin-body) .navbar .navbar__links li,
+  body.home-page .home-navbar .navbar__links li {
+    width: 100%;
+  }
+
+  body:not(.admin-body) .navbar .navbar__links a,
+  body:not(.admin-body) .navbar--on-dark:not(.navbar--scrolled) .navbar__links a,
+  body:not(.admin-body) .navbar--scrolled .navbar__links a,
+  body.home-page .home-navbar .navbar__links a,
+  body.home-page .home-navbar.navbar--on-dark:not(.navbar--scrolled) .navbar__links a,
+  body.home-page .home-navbar.navbar--scrolled .navbar__links a {
+    width: 100%;
+    min-height: 46px;
+    justify-content: flex-start;
+    padding: 0 0.8rem !important;
+    border-radius: 8px !important;
+    color: var(--sv-nav-text) !important;
+    font-size: 0.88rem !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__links a:hover,
+  body:not(.admin-body) .navbar .navbar__links a:focus-visible,
+  body:not(.admin-body) .navbar .navbar__links a.active,
+  body.home-page .home-navbar .navbar__links a:hover,
+  body.home-page .home-navbar .navbar__links a:focus-visible,
+  body.home-page .home-navbar .navbar__links a.active {
+    background: rgba(111, 157, 244, 0.08) !important;
+    color: var(--sv-nav-white) !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__links a::after,
+  body.home-page .home-navbar .navbar__links a::after {
+    top: 50% !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: 2px !important;
+    height: 16px !important;
+    transform: translateY(-50%) scaleY(0) !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__links a.active::after,
+  body.home-page .home-navbar .navbar__links a.active::after {
+    transform: translateY(-50%) scaleY(1) !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__burger,
+  body.home-page .home-navbar .navbar__burger {
+    position: relative;
+    z-index: 4;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 440px) {
+  :root {
+    --sv-nav-logo-icon-size: 28px;
+    --sv-nav-logo-gap: 0.42rem;
+    --sv-nav-wordmark-gap: 0.2rem;
+    --sv-nav-logo-font-size: 0.94rem;
+    --sv-nav-logo-left-inset: 0.72rem;
+  }
+
+  body:not(.admin-body) .navbar .navbar__logo,
+  body.home-page .home-navbar .navbar__logo {
+    gap: 0 !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__logo-mark,
+  body.home-page .home-navbar .navbar__logo-mark {
+    width: var(--sv-nav-logo-icon-size) !important;
+    height: var(--sv-nav-logo-icon-size) !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__actions,
+  body.home-page .home-navbar .navbar__actions {
+    gap: 0.24rem !important;
+  }
+
+  body:not(.admin-body) .navbar .navbar__actions .icon-btn,
+  body.home-page .home-navbar .navbar__actions .icon-btn,
+  body:not(.admin-body) .navbar .navbar__burger,
+  body.home-page .home-navbar .navbar__burger {
+    flex-basis: 33px !important;
+    width: 33px !important;
+    min-width: 33px !important;
+    height: 33px !important;
+    min-height: 33px !important;
+    border-radius: 9px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.admin-body) .navbar .navbar__nav,
+  body.home-page .home-navbar .navbar__nav {
+    transition: none !important;
+  }
+}
+
+/* Accessible foregrounds on the storefront's intentionally dark surfaces. */
+body:not(.admin-body) :is(
+  .site-footer, .shop-title-block, .contact-info, .business-hours,
+  .mission__gallery-mosaic, .stat-band, .retail-strip, .service-dock,
+  .service-dock__lead, .hero-float, .newsletter-band, .newsletter-cta,
+  .catalog-ratings__summary, .sv-home-review-card
+) :is(h1,h2,h3,h4,h5,h6,strong,label) {
+  color: #fff !important;
+}
+
+body:not(.admin-body) :is(
+  .site-footer, .shop-title-block, .contact-info, .business-hours,
+  .mission__gallery-mosaic, .stat-band, .retail-strip, .service-dock,
+  .service-dock__lead, .hero-float, .newsletter-band, .newsletter-cta,
+  .catalog-ratings__summary, .sv-home-review-card
+) :is(p,small,span,address,blockquote,li) {
+  color: #dbe7f7;
+}
+
+body:not(.admin-body) :is(
+  .site-footer, .contact-info, .business-hours, .service-dock,
+  .newsletter-band, .newsletter-cta, .catalog-ratings__summary
+) a:not(.btn) {
+  color: #eaf2ff !important;
+  text-decoration-color: rgba(234,242,255,.62);
+}
+
+body:not(.admin-body) :is(
+  .site-footer, .contact-info, .business-hours, .service-dock,
+  .newsletter-band, .newsletter-cta, .catalog-ratings__summary
+) a:not(.btn):is(:hover,:focus-visible) {
+  color: #fff !important;
+  outline: 2px solid #8db7ff;
+  outline-offset: 3px;
+}
+
+body:not(.admin-body) .contact-info-card__title,
+body:not(.admin-body) .business-hours h3,
+body:not(.admin-body) .business-hours__row span:last-child {
+  color: #fff !important;
+}
+
+body:not(.admin-body) .business-hours__row { color: #dbe7f7 !important; }
+body:not(.admin-body) .business-hours__row:last-child span:last-child { color: #ffd5dc !important; }
+
+body:not(.admin-body) .site-footer :is(.footer__brand-text,.footer__col a,.footer__legal-links a,.footer__copyright) {
+  color: #c5d4e8 !important;
+}
+
+body:not(.admin-body) .site-footer input::placeholder { color: #c5d4e8 !important; opacity: 1; }
+body:not(.admin-body) .site-footer button:is(:hover,:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+
+.home-page :is(.sv-home-hero,.hero--lifestyle) :is(h1,h2,h3,p,strong,small,span) { color: #fff; }
+.home-page :is(.sv-home-hero,.hero--lifestyle) p { color: #dbe7f7; }

@@ -9,6 +9,7 @@
 
 import api from '../api.js';
 import { requireAuth } from '../authGuard.js';
+import { escapeHtml } from '../../../../assets/js/utils/escapeHtml.js';
 
 const ACTION_LABELS = {
   'auth.login': 'Connexion',
@@ -19,6 +20,16 @@ const ACTION_LABELS = {
   'contact_message.delete': 'Message de contact supprimé',
   'message.send': 'Message envoyé à un client',
   'customer.update': 'Informations client modifiées',
+  'product.create': 'Produit ajouté',
+  'product.update': 'Produit modifié',
+  'product.delete': 'Produit supprimé',
+  'category.create': 'Catégorie ajoutée',
+  'category.update': 'Catégorie modifiée',
+  'category.delete': 'Catégorie supprimée',
+  'brand.create': 'Marque ajoutée',
+  'brand.update': 'Marque modifiée',
+  'brand.delete': 'Marque supprimée',
+  'settings.update': 'Paramètres du site modifiés',
 };
 
 const ENTITY_LABELS = {
@@ -26,6 +37,10 @@ const ENTITY_LABELS = {
   contact_message: 'Message de contact',
   customer: 'Client',
   user: 'Utilisateur',
+  product: 'Produit',
+  category: 'Catégorie',
+  brand: 'Marque',
+  settings: 'Paramètres',
 };
 
 let currentPage = 1;
@@ -36,7 +51,7 @@ function formatDetails(detailsJson) {
     const details = typeof detailsJson === 'string' ? JSON.parse(detailsJson) : detailsJson;
     return Object.entries(details)
       .filter(([, value]) => value !== null && value !== undefined && value !== '')
-      .map(([key, value]) => `${key}: ${value}`)
+      .map(([key, value]) => `${escapeHtml(key)}: ${escapeHtml(value)}`)
       .join(', ') || '—';
   } catch {
     return '—';
@@ -47,9 +62,9 @@ function renderRow(entry) {
   return `
     <tr>
       <td>${new Date(entry.created_at).toLocaleString('fr-FR')}</td>
-      <td>${entry.admin_name || '—'}</td>
-      <td>${ACTION_LABELS[entry.action] || entry.action}</td>
-      <td>${ENTITY_LABELS[entry.entity_type] || entry.entity_type}${entry.entity_id ? ` #${entry.entity_id}` : ''}</td>
+      <td>${escapeHtml(entry.admin_name || '—')}</td>
+      <td>${escapeHtml(ACTION_LABELS[entry.action] || entry.action)}</td>
+      <td>${escapeHtml(ENTITY_LABELS[entry.entity_type] || entry.entity_type)}${entry.entity_id ? ` #${entry.entity_id}` : ''}</td>
       <td style="font-size: 0.8rem; color: var(--color-text-secondary);">${formatDetails(entry.details)}</td>
     </tr>
   `;
@@ -78,6 +93,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadPage(1);
   } catch (error) {
     document.getElementById('auditLogTableBody').innerHTML =
-      `<tr><td colspan="5" class="empty-state">Erreur de chargement : ${error.message}</td></tr>`;
+      `<tr><td colspan="5" class="empty-state">Erreur de chargement : ${escapeHtml(error.message)}</td></tr>`;
   }
 });

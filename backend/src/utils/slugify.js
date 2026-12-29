@@ -1,17 +1,9 @@
-/*
-  UTILITAIRE : slugify.js
-  ----------------------------------
-  Transforme un nom de produit ("Réfrigérateur Combiné 450L") en un
-  slug URL-friendly ("refrigerateur-combine-450l") : minuscules, sans
-  accents, espaces remplaces par des tirets. Utilise quand l'admin crée
-  un produit sans fournir explicitement de slug.
-*/
-
+/* Convertit un libellé UTF-8 en identifiant lisible dans une URL. */
 function slugify(text) {
   return text
     .toString()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '') // retire les accents (marques diacritiques Unicode)
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, '-')

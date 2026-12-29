@@ -1,18 +1,8 @@
-/*
-  MODELE : customerModel.js
-  ----------------------------------
-  Les clients ne creent pas de compte (pas d'inscription cote public,
-  voir le cahier des charges : le checkout est en "invite"). Un client
-  est donc cree automatiquement a sa premiere commande, identifie par
-  son email : si l'email existe deja, on reutilise le client existant
-  au lieu d'en dupliquer un nouveau a chaque commande.
-*/
-
 const { pool } = require('../config/db');
 
 async function findAll() {
   const [rows] = await pool.query(
-    `SELECT cu.*, COUNT(o.id) AS order_count, COALESCE(SUM(o.total), 0) AS total_spent
+    `SELECT cu.id, cu.nom, cu.prenom, cu.email, cu.telephone, cu.adresse, cu.ville, cu.code_postal, cu.created_at, cu.account_created_at, COUNT(o.id) AS order_count, COALESCE(SUM(o.total), 0) AS total_spent
      FROM customers cu
      LEFT JOIN orders o ON o.customer_id = cu.id
      GROUP BY cu.id
@@ -22,17 +12,21 @@ async function findAll() {
 }
 
 async function findById(id) {
-  const [rows] = await pool.query('SELECT * FROM customers WHERE id = ?', [id]);
+  const [rows] = await pool.query('SELECT id, nom, prenom, email, telephone, adresse, ville, code_postal, created_at, account_created_at FROM customers WHERE id = ?', [id]);
   return rows[0] || null;
 }
 
 async function findByEmail(email) {
-  const [rows] = await pool.query('SELECT * FROM customers WHERE email = ?', [email]);
+  const [rows] = await pool.query('SELECT id, nom, prenom, email, telephone, adresse, ville, code_postal, created_at, account_created_at FROM customers WHERE email = ?', [email]);
   return rows[0] || null;
 }
 
 async function findOrCreate(data) {
   const existing = await findByEmail(data.email);
+  if (existing?.account_created_at) {
+    const ApiError = require('../utils/ApiError');
+    throw new ApiError(409, 'Cette adresse appartient à un compte. Connectez-vous pour commander.');
+  }
   if (existing) {
     await pool.query(
       'UPDATE customers SET nom = ?, prenom = ?, telephone = ?, adresse = ?, ville = ?, code_postal = ? WHERE id = ?',

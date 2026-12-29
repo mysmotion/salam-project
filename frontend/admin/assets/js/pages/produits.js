@@ -12,11 +12,15 @@ import api from '../api.js';
 import { requireAuth } from '../authGuard.js';
 import { openConfirmDialog } from '../confirmDialog.js';
 import { showToast } from '../../../../assets/js/modules/toast.js';
+import { escapeHtml, safeUrl } from '../../../../assets/js/utils/escapeHtml.js';
+import { createProductImagePicker } from '../productImagePicker.js';
 
 let categories = [];
 let brands = [];
 let products = [];
 let editingProductId = null;
+let imagePicker;
+let savingProduct = false;
 
 function formatPrice(value) {
   return `${Number(value).toLocaleString('fr-FR')} DH`;
@@ -33,17 +37,21 @@ async function loadReferenceData() {
 }
 
 function renderRow(product) {
+  const imageUrl = safeUrl(product.image_url, '../assets/images/product-placeholder.svg');
   return `
     <tr>
-      <td><img class="data-table__thumb" src="${product.image_url}" alt="${product.name}" /></td>
-      <td>${product.name}</td>
-      <td>${product.category_label}</td>
-      <td>${product.brand_name}</td>
+      <td><img class="data-table__thumb" src="${imageUrl}" alt="${escapeHtml(product.name)}" /></td>
+      <td>${escapeHtml(product.name)}</td>
+      <td>${escapeHtml(product.category_label)}</td>
+      <td>${escapeHtml(product.brand_name)}</td>
       <td>${formatPrice(product.price)}</td>
       <td>${product.stock}</td>
       <td><span class="badge ${product.stock > 0 ? 'badge--green' : 'badge--red'}">${product.stock > 0 ? 'En stock' : 'Rupture'}</span></td>
       <td>
         <div class="data-table__actions">
+          <a href="../pages/produit.html?id=${product.id}" target="_blank" rel="noopener" aria-label="Voir le produit" title="Voir sur le site">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </a>
           <button data-edit="${product.id}" aria-label="Modifier">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
           </button>
@@ -57,7 +65,7 @@ function renderRow(product) {
 }
 
 async function loadProducts() {
-  const result = await api.get('/products?taille=100');
+  const result = await api.get('/products?taille=200');
   products = result.items;
   renderTable(products);
 }
@@ -75,6 +83,8 @@ function openModal(product = null) {
 
   const form = document.getElementById('productForm');
   form.reset();
+  imagePicker.reset(product?.image_url || '');
+  document.getElementById('saveProductBtn').textContent = product ? 'Enregistrer les modifications' : 'Ajouter le produit';
 
   if (product) {
     form.name.value = product.name;
@@ -83,7 +93,6 @@ function openModal(product = null) {
     form.price.value = product.price;
     form.discountPercent.value = product.discount_percent;
     form.stock.value = product.stock;
-    form.imageUrl.value = product.image_url;
     form.shortDescription.value = product.short_description || '';
     form.description.value = product.description || '';
     form.specifications.value = JSON.stringify(product.specifications || {}, null, 2);
@@ -97,12 +106,15 @@ function openModal(product = null) {
 }
 
 function closeModal() {
+  if (savingProduct) return;
   document.getElementById('productModal').classList.remove('is-open');
+  imagePicker.reset();
   editingProductId = null;
 }
 
 async function handleSubmit(event) {
   event.preventDefault();
+  if (savingProduct) return;
   const form = event.target;
   const formData = new FormData(form);
 
@@ -121,7 +133,6 @@ async function handleSubmit(event) {
     price: Number(formData.get('price')),
     discountPercent: Number(formData.get('discountPercent') || 0),
     stock: Number(formData.get('stock')),
-    imageUrl: formData.get('imageUrl'),
     shortDescription: formData.get('shortDescription'),
     description: formData.get('description'),
     specifications,
@@ -130,17 +141,32 @@ async function handleSubmit(event) {
   };
 
   try {
+    savingProduct = true;
+    imagePicker.setBusy(true);
+    document.getElementById('saveProductBtn').disabled = true;
+    document.getElementById('saveProductBtn').textContent = 'Enregistrement…';
+    document.getElementById('cancelModalBtn').disabled = true;
+    document.getElementById('closeModalBtn').disabled = true;
+    payload.imageUrl = await imagePicker.imageUrl(api);
     const wasEditing = Boolean(editingProductId);
     if (editingProductId) {
       await api.put(`/products/${editingProductId}`, payload);
     } else {
       await api.post('/products', payload);
     }
+    savingProduct = false;
     closeModal();
     await loadProducts();
     showToast(wasEditing ? 'Produit mis à jour.' : 'Produit ajouté au catalogue.');
   } catch (error) {
     showToast(error.message);
+  } finally {
+    savingProduct = false;
+    imagePicker.setBusy(false);
+    document.getElementById('saveProductBtn').disabled = false;
+    document.getElementById('saveProductBtn').textContent = editingProductId ? 'Enregistrer les modifications' : 'Ajouter le produit';
+    document.getElementById('cancelModalBtn').disabled = false;
+    document.getElementById('closeModalBtn').disabled = false;
   }
 }
 
@@ -163,6 +189,7 @@ function handleDelete(id) {
 }
 
 function bindEvents() {
+  imagePicker = createProductImagePicker();
   document.getElementById('addProductBtn').addEventListener('click', () => openModal());
   document.getElementById('closeModalBtn').addEventListener('click', closeModal);
   document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
@@ -182,8 +209,11 @@ function bindEvents() {
   });
 
   document.getElementById('productSearch').addEventListener('input', (event) => {
-    const term = event.target.value.toLowerCase();
-    renderTable(products.filter((p) => p.name.toLowerCase().includes(term)));
+    const term = event.target.value.trim().toLocaleLowerCase('fr');
+    renderTable(products.filter((product) =>
+      [product.name, product.category_label, product.brand_name]
+        .some((value) => String(value || '').toLocaleLowerCase('fr').includes(term))
+    ));
   });
 }
 

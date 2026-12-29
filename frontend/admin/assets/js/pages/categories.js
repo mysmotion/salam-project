@@ -8,6 +8,7 @@ import api from '../api.js';
 import { requireAuth } from '../authGuard.js';
 import { openConfirmDialog } from '../confirmDialog.js';
 import { showToast } from '../../../../assets/js/modules/toast.js';
+import { escapeHtml } from '../../../../assets/js/utils/escapeHtml.js';
 
 let categories = [];
 let editingId = null;
@@ -15,8 +16,8 @@ let editingId = null;
 function renderRow(category) {
   return `
     <tr>
-      <td>${category.label}</td>
-      <td><code>${category.slug}</code></td>
+      <td>${escapeHtml(category.label)}</td>
+      <td><code>${escapeHtml(category.slug)}</code></td>
       <td>${category.product_count}</td>
       <td>
         <div class="data-table__actions">
@@ -125,6 +126,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadCategories();
   } catch (error) {
     document.getElementById('categoriesTableBody').innerHTML =
-      `<tr><td colspan="4" class="empty-state">Erreur de chargement : ${error.message}</td></tr>`;
+      `<tr><td colspan="4" class="empty-state">Erreur de chargement : ${escapeHtml(error.message)}</td></tr>`;
   }
 });

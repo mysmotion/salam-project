@@ -12,16 +12,27 @@
 */
 
 function errorHandler(err, req, res, next) { // eslint-disable-line no-unused-vars
-  const statusCode = err.statusCode || 500;
-  const message = statusCode === 500 && process.env.NODE_ENV === 'production'
+  const databaseStatusCodes = {
+    ER_DUP_ENTRY: 409,
+    ER_ROW_IS_REFERENCED_2: 409,
+    ER_NO_REFERENCED_ROW_2: 422,
+  };
+  const statusCode = err.statusCode || databaseStatusCodes[err.code] || 500;
+  const message = statusCode === 500
     ? 'Une erreur interne est survenue.'
-    : err.message;
+    : (databaseStatusCodes[err.code]
+      ? 'La modification demandée est incompatible avec les données existantes.'
+      : err.message);
 
   if (statusCode === 500) {
     console.error(err);
   }
 
-  res.status(statusCode).json({ success: false, message });
+  res.status(statusCode).json({
+    success: false,
+    message,
+    ...(err.details && typeof err.details === 'object' ? { details: err.details } : {}),
+  });
 }
 
 module.exports = errorHandler;

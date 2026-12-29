@@ -30,17 +30,29 @@ const protect = asyncHandler(async (req, res, next) => {
 
   let decoded;
   try {
-    decoded = jwt.verify(token, process.env.JWT_SECRET);
+    decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ['HS256'],
+      audience: 'salam-admin',
+      issuer: 'salam-vision',
+    });
   } catch (error) {
     throw new ApiError(401, 'Session invalide ou expirée, veuillez vous reconnecter.');
   }
 
+  if (!['admin', 'manager'].includes(decoded.role)) {
+    throw new ApiError(401, 'Session administrative requise.');
+  }
   const user = await userModel.findById(decoded.id);
   if (!user) {
     throw new ApiError(401, 'Utilisateur introuvable.');
   }
+  if (!Number.isInteger(decoded.version) || decoded.version !== Number(user.session_version)) {
+    res.clearCookie('token');
+    throw new ApiError(401, 'Session administrative révoquée. Veuillez vous reconnecter.');
+  }
 
   req.user = user;
+  res.set('Cache-Control', 'no-store');
   next();
 });
 

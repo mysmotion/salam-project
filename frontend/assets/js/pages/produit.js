@@ -3,20 +3,40 @@
   ----------------------------------
   Le HTML ne contient que la structure (containers vides avec des id) ;
   ce script la remplit a partir du produit renvoye par l'API pour le
-  slug present dans l'URL (produit.html?slug=...). L'API renvoie deja
+  véritable identifiant MySQL présent dans l'URL (produit.html?id=...).
+  L'API renvoie déjà
   la categorie, la marque ET les produits similaires en une seule
-  requete (voir productController.getProductBySlug), ce qui evite
+  requete (voir productController.getProductById), ce qui evite
   plusieurs allers-retours reseau.
 */
 
-import { fetchProductBySlug, getFinalPrice, getAvailability } from '../data/products.js';
-import { renderProductCard } from '../components/productCard.js';
+import { fetchProductById, resolveProductIdBySlug, getFinalPrice, getAvailability } from '../data/products.js?v=3';
+import { renderProductCard } from '../components/productCard.js?v=3';
 import { renderIcon } from '../utils/icons.js';
 import { escapeHtml, safeUrl } from '../utils/escapeHtml.js';
 import { loadingState, errorState, bindPageRetry } from '../utils/states.js';
 
-function getSlugFromUrl() {
-  return new URLSearchParams(window.location.search).get('slug');
+function getIdFromUrl() {
+  const rawId = new URLSearchParams(window.location.search).get('id');
+  if (!rawId || !/^\d+$/.test(rawId)) return null;
+
+  const id = Number(rawId);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+function getLegacySlugFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('id')) return null;
+
+  const slug = params.get('slug')?.trim();
+  return slug || null;
+}
+
+function redirectToCanonicalProduct(id) {
+  const canonicalUrl = new URL(window.location.href);
+  canonicalUrl.search = '';
+  canonicalUrl.searchParams.set('id', String(id));
+  window.location.replace(canonicalUrl.href);
 }
 
 function renderStars(rating) {
@@ -34,9 +54,22 @@ function renderNotFound() {
   `;
 }
 
-function renderLoadError() {
+function renderInvalidProductId() {
+  document.getElementById('productDetailRoot').innerHTML = `
+    <div class="section" style="text-align:center; padding-block: var(--space-9);">
+      <h1>Adresse produit invalide</h1>
+      <p>L’identifiant du produit doit être un nombre valide.</p>
+      <a href="produits.html" class="btn btn--primary" style="margin-top: var(--space-5); display:inline-flex;">Retour au catalogue</a>
+    </div>
+  `;
+}
+
+function renderLoadError(error) {
   const root = document.getElementById('productDetailRoot');
-  root.innerHTML = errorState('Impossible de contacter le serveur pour le moment. Vérifiez votre connexion et réessayez.');
+  const message = error?.status >= 500
+    ? 'Le serveur n’a pas pu charger ce produit. Réessayez dans quelques instants.'
+    : 'Impossible de charger le produit. Vérifiez la connexion au serveur.';
+  root.innerHTML = errorState(message);
   bindPageRetry(root);
 }
 
@@ -50,7 +83,7 @@ function renderBreadcrumb(product) {
 }
 
 function renderGallery(product) {
-  const imageUrl = safeUrl(product.image_url, '../assets/images/favicon.svg');
+  const imageUrl = safeUrl(product.image_url, '../assets/images/product-placeholder.svg');
   document.getElementById('galleryMain').innerHTML = `<img src="${imageUrl}" alt="${escapeHtml(product.name)}" id="galleryMainImage" />`;
   document.getElementById('galleryThumbs').innerHTML = '';
 }
@@ -61,7 +94,8 @@ function renderInfo(product) {
   const availability = getAvailability(product.stock);
   const productName = escapeHtml(product.name);
   const productSlug = escapeHtml(product.slug);
-  const imageUrl = safeUrl(product.image_url, '../assets/images/favicon.svg');
+  const productId = Number(product.id);
+  const imageUrl = safeUrl(product.image_url, '../assets/images/product-placeholder.svg');
 
   document.getElementById('productInfo').innerHTML = `
     <span class="product-info__brand">${escapeHtml(product.brand_name)}</span>
@@ -93,6 +127,7 @@ function renderInfo(product) {
       <button
         class="btn btn--primary"
         data-add-to-cart="${productSlug}"
+        data-product-id="${productId}"
         data-product-name="${productName}"
         data-product-price="${finalPrice}"
         data-product-image="${imageUrl}"
@@ -123,7 +158,14 @@ function adjustQuantity(delta, maxStock) {
 function renderTabs(product) {
   document.getElementById('descriptionPanel').innerHTML = `<p>${escapeHtml(product.description)}</p>`;
 
-  const specsRows = Object.entries(product.specifications || {})
+  const officialDetails = Object.keys(product.specifications || {}).length
+    ? Object.entries(product.specifications)
+    : [
+      ['Marque', product.brand_name],
+      ['Catégorie', product.category_label],
+      ['Stock disponible', `${Number(product.stock)} unité${Number(product.stock) > 1 ? 's' : ''}`],
+    ];
+  const specsRows = officialDetails
     .map(([label, value]) => `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(value)}</td></tr>`)
     .join('');
   document.getElementById('specsPanel').innerHTML = `<table class="spec-table"><tbody>${specsRows}</tbody></table>`;
@@ -132,7 +174,7 @@ function renderTabs(product) {
     <div class="reviews-summary">
       <span class="reviews-summary__score">${Number(product.rating).toFixed(1)}</span>
       <div>
-        <div class="stars" style="color:#f5b944;">${renderStars(product.rating)}</div>
+        <div class="stars" style="color:var(--accent-warm);">${renderStars(product.rating)}</div>
         <p>${Number(product.review_count) || 0} évaluations renseignées dans le catalogue</p>
       </div>
     </div>
@@ -163,14 +205,35 @@ function renderRelatedProducts(product) {
 }
 
 async function init() {
-  const slug = getSlugFromUrl();
+  const params = new URLSearchParams(window.location.search);
+  const id = getIdFromUrl();
   document.getElementById('productDetailRoot').innerHTML = loadingState('Chargement du produit…');
+
+  if (!id) {
+    const legacySlug = getLegacySlugFromUrl();
+    if (legacySlug) {
+      try {
+        const canonicalId = await resolveProductIdBySlug(legacySlug);
+        if (canonicalId) {
+          redirectToCanonicalProduct(canonicalId);
+          return;
+        }
+      } catch (error) {
+        renderLoadError(error);
+        return;
+      }
+    }
+
+    if (params.has('id') || !legacySlug) renderInvalidProductId();
+    else renderNotFound();
+    return;
+  }
 
   let product;
   try {
-    product = slug ? await fetchProductBySlug(slug) : null;
+    product = await fetchProductById(id);
   } catch (error) {
-    renderLoadError();
+    renderLoadError(error);
     return;
   }
 

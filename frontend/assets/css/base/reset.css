@@ -21,6 +21,9 @@
 html {
   -webkit-font-smoothing: antialiased;
   text-size-adjust: 100%;
+  /* The closed fixed mobile drawer sits beyond the right edge while it
+     animates. It must never enlarge the document's scrollable viewport. */
+  overflow-x: clip;
 }
 
 /* Le scroll fluide est gere en JS (scroll-behavior en CSS coupe court
@@ -34,6 +37,7 @@ html {
 body {
   min-height: 100svh;
   line-height: 1.5;
+  overflow-x: clip;
 }
 
 img,

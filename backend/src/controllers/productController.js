@@ -13,6 +13,7 @@ const productModel = require('../models/productModel');
 const categoryModel = require('../models/categoryModel');
 const brandModel = require('../models/brandModel');
 const slugify = require('../utils/slugify');
+const logAction = require('../utils/auditLog');
 
 const getProducts = asyncHandler(async (req, res) => {
   const { categorie, marque, recherche, prixMin, prixMax, enStock, tri, page, taille } = req.query;
@@ -50,6 +51,14 @@ const getProductBySlug = asyncHandler(async (req, res) => {
   res.json({ success: true, data: { ...product, related } });
 });
 
+const getProductById = asyncHandler(async (req, res) => {
+  const product = await productModel.findById(req.params.id);
+  if (!product) throw new ApiError(404, 'Produit introuvable.');
+
+  const related = await productModel.findRelated(product.category_id, product.id);
+  res.json({ success: true, data: { ...product, related } });
+});
+
 async function resolveCategoryAndBrand({ categoryId, brandId }) {
   const [category, brand] = await Promise.all([
     categoryModel.findById(categoryId),
@@ -64,6 +73,12 @@ const createProduct = asyncHandler(async (req, res) => {
 
   const slug = req.body.slug?.trim() || slugify(req.body.name);
   const product = await productModel.create({ ...req.body, slug });
+  await logAction(req, {
+    action: 'product.create',
+    entityType: 'product',
+    entityId: product.id,
+    details: { name: product.name },
+  });
   res.status(201).json({ success: true, data: product });
 });
 
@@ -77,10 +92,17 @@ const updateProduct = asyncHandler(async (req, res) => {
   const product = await productModel.update(req.params.id, {
     ...req.body,
     slug,
+    imageUrl: req.body.imageUrl ?? existing.image_url,
     // Rating data is not editable in the current admin form. Preserve it
     // instead of silently resetting it whenever another field is changed.
     rating: req.body.rating ?? existing.rating,
     reviewCount: req.body.reviewCount ?? existing.review_count,
+  });
+  await logAction(req, {
+    action: 'product.update',
+    entityType: 'product',
+    entityId: product.id,
+    details: { name: product.name },
   });
   res.json({ success: true, data: product });
 });
@@ -90,10 +112,16 @@ const deleteProduct = asyncHandler(async (req, res) => {
   if (!existing) throw new ApiError(404, 'Produit introuvable.');
 
   await productModel.remove(req.params.id);
+  await logAction(req, {
+    action: 'product.delete',
+    entityType: 'product',
+    entityId: existing.id,
+    details: { name: existing.name },
+  });
   res.json({ success: true, message: 'Produit supprimé.' });
 });
 
 module.exports = {
-  getProducts, getFeaturedProducts, getDiscountedProducts, getProductBySlug,
+  getProducts, getFeaturedProducts, getDiscountedProducts, getProductById, getProductBySlug,
   createProduct, updateProduct, deleteProduct,
 };

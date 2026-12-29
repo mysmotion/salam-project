@@ -98,8 +98,20 @@ async function findAll({ category, brand, search, minPrice, maxPrice, inStock, s
 }
 
 async function findFeatured(limit = 8) {
-  const [rows] = await pool.query(`${BASE_SELECT} WHERE p.is_featured = TRUE ORDER BY p.review_count DESC LIMIT ?`, [limit]);
-  return rows.map(parseRow);
+  const [featuredRows] = await pool.query(
+    `${BASE_SELECT} WHERE p.is_featured = TRUE ORDER BY p.review_count DESC LIMIT ?`,
+    [limit],
+  );
+  if (featuredRows.length) return featuredRows.map(parseRow);
+
+  // Les fichiers officiels ne définissent pas de drapeau "vedette".
+  // La page d'accueil reste alimentée par la base en prenant simplement
+  // une sélection stable de produits officiels disponibles.
+  const [fallbackRows] = await pool.query(
+    `${BASE_SELECT} ORDER BY (p.stock > 0) DESC, p.id ASC LIMIT ?`,
+    [limit],
+  );
+  return fallbackRows.map(parseRow);
 }
 
 async function findDiscounted() {
@@ -170,7 +182,15 @@ async function countAll() {
   return total;
 }
 
+async function countLowStock(threshold = 5) {
+  const [[{ total }]] = await pool.query(
+    'SELECT COUNT(*) AS total FROM products WHERE stock BETWEEN 1 AND ?',
+    [Number(threshold)]
+  );
+  return total;
+}
+
 module.exports = {
   findAll, findFeatured, findDiscounted, findById, findBySlug, findRelated,
-  create, update, remove, decrementStock, countAll,
+  create, update, remove, decrementStock, countAll, countLowStock,
 };

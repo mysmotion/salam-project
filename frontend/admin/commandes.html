@@ -21,13 +21,14 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="../assets/css/base/reset.css?v=9" />
-  <link rel="stylesheet" href="../assets/css/base/variables.css?v=14" />
-  <link rel="stylesheet" href="../assets/css/base/typography.css?v=13" />
-  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/base/variables.css?v=17" />
+  <link rel="preload" href="../assets/fonts/alexandria/Alexandria-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="../assets/css/base/typography.css?v=15" />
+  <link rel="stylesheet" href="../assets/css/components/buttons.css?v=10" />
   <link rel="stylesheet" href="../assets/css/components/forms.css?v=9" />
-  <link rel="stylesheet" href="../assets/css/components/toast.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/components/toast.css?v=10" />
   <link rel="stylesheet" href="assets/css/admin.css?v=9" />
-  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=4" />
+  <link rel="stylesheet" href="assets/css/admin-refresh.css?v=7" />
 </head>
 <body>
   <div class="admin-layout">
@@ -54,19 +55,31 @@
       <div class="admin-topbar"><h1>Commandes</h1></div>
 
       <div class="admin-panel">
-        <div class="admin-panel__header" style="flex-wrap: wrap; gap: var(--space-3);">
-          <input type="search" id="orderSearch" placeholder="Nom du client ou n° commande..." style="min-width: 240px;" />
-          <select id="orderStatusFilter">
+        <div class="admin-panel__header order-filter-toolbar" role="group" aria-label="Filtres des commandes">
+          <div class="order-filter-field order-filter-field--search">
+            <label for="orderSearch">Rechercher une commande</label>
+            <input type="search" id="orderSearch" placeholder="Nom du client ou n° commande..." />
+          </div>
+          <div class="order-filter-field">
+            <label for="orderStatusFilter">Statut</label>
+            <select id="orderStatusFilter">
             <option value="">Tous les statuts</option>
             <option value="en_attente">En attente</option>
             <option value="confirmee">Confirmée</option>
             <option value="expediee">Expédiée</option>
             <option value="livree">Livrée</option>
             <option value="annulee">Annulée</option>
-          </select>
-          <input type="date" id="orderDateFrom" title="À partir du" />
-          <input type="date" id="orderDateTo" title="Jusqu'au" />
-          <label class="filter-checkbox" style="display:flex; align-items:center; gap: var(--space-2); font-size: 0.85rem;">
+            </select>
+          </div>
+          <div class="order-filter-field">
+            <label for="orderDateFrom">Date de début</label>
+            <input type="date" id="orderDateFrom" title="Date de début" />
+          </div>
+          <div class="order-filter-field">
+            <label for="orderDateTo">Date de fin</label>
+            <input type="date" id="orderDateTo" title="Date de fin" />
+          </div>
+          <label class="filter-checkbox order-filter-toolbar__archived">
             <input type="checkbox" id="orderShowArchived" /> Afficher les archivées
           </label>
         </div>
@@ -88,6 +101,6 @@
     </div>
   </div>
 
-  <script type="module" src="assets/js/pages/commandes.js?v=9"></script>
+  <script type="module" src="assets/js/pages/commandes.js?v=10"></script>
 </body>
 </html>

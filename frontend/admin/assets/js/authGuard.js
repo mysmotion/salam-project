@@ -19,6 +19,7 @@ import api from './api.js';
 import { startSessionTimeout } from './sessionTimeout.js';
 import { mountTopbarWidgets } from './topbarWidgets.js';
 import { initAdminShell } from './adminShell.js';
+import { redirectToAdminPage } from './adminRoutes.js?v=1';
 
 export async function requireAuth() {
   initAdminShell();
@@ -33,12 +34,10 @@ export async function requireAuth() {
       await api.post('/auth/logout', {});
     } catch (error) {
       console.error('Erreur lors de la déconnexion :', error);
-    } finally {
-      // Le redirect doit se produire meme si l'appel API echoue (perte
-      // reseau, etc.) : rester bloque sur une page admin est pire
-      // qu'une deconnexion "best effort" cote client.
-      window.location.href = 'login.html';
+      logoutBtn.textContent = 'Réessayer la déconnexion';
+      return;
     }
+    redirectToAdminPage('login.html');
   });
 
   // mountTopbarWidgets()/startSessionTimeout() sont des ameliorations

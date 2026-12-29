@@ -1,3 +1,4 @@
+import { showToast } from '../../../assets/js/modules/toast.js';
 /*
   MODULE : confirmDialog.js
   ----------------------------------
@@ -51,11 +52,13 @@ function closeConfirmDialog() {
   overlay?.classList.remove('is-open');
 }
 
-export function openConfirmDialog({ title = 'Confirmer', message, targetLabel, reasonOptions, onConfirm }) {
+export function openConfirmDialog({ title = 'Confirmer', message, targetLabel, reasonOptions, onConfirm, confirmLabel, cancelLabel = 'Annuler', destructive }) {
   const dialog = ensureDialog();
 
   dialog.querySelector('#confirmDialogTitle').textContent = title;
-  dialog.querySelector('#confirmDialogMessage').textContent = message || '';
+  const deleting = destructive ?? /^supprimer/i.test(title);
+  const confirmationLabel = confirmLabel || (deleting ? 'Supprimer' : 'Confirmer');
+  dialog.querySelector('#confirmDialogMessage').textContent = (message || '') + (deleting ? ' Cette action est irréversible.' : '');
   const targetEl = dialog.querySelector('#confirmDialogTarget');
   targetEl.textContent = targetLabel || '';
   targetEl.hidden = !targetLabel;
@@ -77,6 +80,12 @@ export function openConfirmDialog({ title = 'Confirmer', message, targetLabel, r
   const confirmBtn = dialog.querySelector('#confirmDialogConfirm');
   const freshBtn = confirmBtn.cloneNode(true); // Retire les anciens listeners d'un appel precedent.
   confirmBtn.replaceWith(freshBtn);
+  freshBtn.textContent = confirmationLabel;
+  freshBtn.style.backgroundColor = deleting ? 'var(--color-danger)' : '';
+  freshBtn.style.borderColor = deleting ? 'var(--color-danger)' : '';
+  const cancelBtn = dialog.querySelector('#confirmDialogCancel');
+  cancelBtn.hidden = !cancelLabel;
+  cancelBtn.textContent = cancelLabel || '';
 
   freshBtn.addEventListener('click', async () => {
     const reason = reasonOptions
@@ -88,9 +97,11 @@ export function openConfirmDialog({ title = 'Confirmer', message, targetLabel, r
     try {
       await onConfirm(reason);
       closeConfirmDialog();
+    } catch (error) {
+      showToast(error.message);
     } finally {
       freshBtn.disabled = false;
-      freshBtn.textContent = 'Confirmer';
+      freshBtn.textContent = confirmationLabel;
     }
   });
 

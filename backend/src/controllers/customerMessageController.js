@@ -19,6 +19,10 @@ const sendMessage = asyncHandler(async (req, res) => {
   const customer = await customerModel.findById(customerId);
   if (!customer) throw new ApiError(404, 'Client introuvable.');
 
+  if (orderId) {
+    const order = await require('../models/orderModel').findById(orderId);
+    if (!order || Number(order.customer_id) !== Number(customerId)) throw new ApiError(422, 'La commande ne correspond pas au client.');
+  }
   const message = await customerMessageModel.create({
     customerId,
     orderId,

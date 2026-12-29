@@ -10,6 +10,7 @@ const router = express.Router();
 router.get('/', protect, adminOnly, customerController.getCustomers);
 router.get('/:id', protect, adminOnly, customerController.getCustomerById);
 router.get('/:id/profile', protect, adminOnly, customerController.getCustomerProfile);
+router.get('/:id/deletion-impact', protect, adminOnly, require('express-validator').param('id').isInt({ min: 1 }).toInt(), validate, require('../controllers/adminDeleteController').customerImpact);
 router.put(
   '/:id',
   protect,
@@ -25,5 +26,7 @@ router.put(
   validate,
   customerController.updateCustomer
 );
+
+router.delete('/:id', protect, adminOnly, require('express-validator').param('id').isInt({ min: 1 }).toInt(), validate, require('../controllers/adminDeleteController').customer);
 
 module.exports = router;

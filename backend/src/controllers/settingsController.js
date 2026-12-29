@@ -8,14 +8,26 @@
 
 const asyncHandler = require('../utils/asyncHandler');
 const settingsModel = require('../models/settingsModel');
+const logAction = require('../utils/auditLog');
+const { CITIES } = require('../config/moroccanCities');
 
 const getSettings = asyncHandler(async (req, res) => {
   const settings = await settingsModel.get();
-  res.json({ success: true, data: settings });
+  res.json({ success: true, data: {
+    ...settings,
+    delivery_cities: CITIES,
+    delivery_policy: { casablanca: 0, other_city: 50, currency: 'MAD' },
+  } });
 });
 
 const updateSettings = asyncHandler(async (req, res) => {
   const settings = await settingsModel.update(req.body);
+  await logAction(req, {
+    action: 'settings.update',
+    entityType: 'settings',
+    entityId: settings.id,
+    details: { siteName: settings.site_name },
+  });
   res.json({ success: true, data: settings });
 });
 

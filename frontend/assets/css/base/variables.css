@@ -7,55 +7,72 @@
   le site, sans jamais coder une couleur "en dur" dans un composant.
 
   DIRECTION VISUELLE — commerce premium, technologie et precision :
-  - La palette Salam Vision existante est preservee : bleu nuit,
-    bleu electrique, surfaces claires legerement froides et blanc.
-  - Les couleurs de marque pilotent les CTA, les etats actifs et les
-    informations commerciales. Elles ne sont pas remplacees par les
-    couleurs des references d'art direction.
+  - fonds blanc casse chaleureux et surfaces blanches ;
+  - sections d'impact bleu marine profond ;
+  - bleu moderne pour les CTA et accent or chaud utilise avec parcimonie.
   - Les alias semantiques ci-dessous separent la valeur de couleur de
     son role. Les prochaines sections pourront ainsi evoluer sans
     modifier les donnees, le balisage fonctionnel ou la marque.
 */
 
 :root {
-  /* ---------- Surfaces claires et encre marine ---------- */
-  --color-paper:      #f7f9fc;
-  --color-paper-dim:  #edf2f8;
-  --color-ink:        #07101f;
-  --color-ink-soft:   #647086;
+  /* Palette premium Salam Vision : bleu, marine, blanc casse et or chaud. */
+  --blue-primary: #2563eb;
+  --blue-hover: #1d4ed8;
+  --blue-soft: #eaf1ff;
+  --navy: #0b1220;
+  --navy-soft: #111827;
+  --bg-main: #f7f6f1;
+  --bg-secondary: #f1f0ea;
+  --surface: #ffffff;
+  --dark-primary: var(--navy);
+  --dark-secondary: var(--navy-soft);
+  --accent: var(--blue-primary);
+  --accent-hover: var(--blue-hover);
+  --accent-soft: var(--blue-soft);
+  --accent-ink: var(--blue-hover);
+  --accent-warm: #d6a85f;
+  --border: #d9dee7;
+  --border-dark: #263248;
 
-  /* ---------- Bleu nuit : hero, navigation et sections d'impact ---------- */
-  --color-deep:    #020713;
-  --color-deep-2:  #071222;
-  --color-deep-3:  #0c1b31;
+  /* ---------- Surfaces claires et encre neutre ---------- */
+  --color-paper:      var(--bg-main);
+  --color-paper-dim:  var(--bg-secondary);
+  --color-ink:        #111827;
+  --color-ink-soft:   #667085;
 
-  /* ---------- Bleu electrique : accent principal ---------- */
-  --color-clay-100: #eaf1ff;
-  --color-clay-200: #cddfff;
-  --color-clay-300: #94baff;
-  --color-clay-500: #1267f3;
-  --color-clay-600: #0758dc;
-  --color-clay-700: #0845b3;
+  /* ---------- Bleu marine : hero, navigation et sections d'impact ---------- */
+  --color-deep:    var(--dark-primary);
+  --color-deep-2:  var(--dark-secondary);
+  --color-deep-3:  #1f2937;
 
-  /* ---------- Bleu clair : accent secondaire ---------- */
-  --color-brass-300: #9bc2ff;
-  --color-brass-500: #4b8df8;
-  --color-brass-700: #145ac5;
+  /* ---------- Bleu moderne : accent principal ---------- */
+  --color-clay-100: var(--accent-soft);
+  --color-clay-200: #c7d7fe;
+  --color-clay-300: #93b4ff;
+  --color-clay-500: var(--accent);
+  --color-clay-600: var(--accent-hover);
+  --color-clay-700: var(--accent-ink);
 
-  /* ---------- Echelle neutre froide ---------- */
-  --color-sand-100: #eef2f7;
-  --color-sand-200: #dde4ee;
-  --color-sand-300: #c5cfdd;
-  --color-sand-400: #97a5b8;
-  --color-sand-500: #718096;
-  --color-sand-600: #526176;
+  /* ---------- Or chaud : accent secondaire premium ---------- */
+  --color-brass-300: #f1dfc2;
+  --color-brass-500: var(--accent-warm);
+  --color-brass-700: #946c2f;
+
+  /* ---------- Echelle neutre chaude ---------- */
+  --color-sand-100: #f1f0ea;
+  --color-sand-200: #d9dee7;
+  --color-sand-300: #cbd5e1;
+  --color-sand-400: #9ca3af;
+  --color-sand-500: #667085;
+  --color-sand-600: #4b5563;
 
   --color-white: #ffffff;
 
   /* ---------- Roles de marque et surfaces ---------- */
   --brand-primary: var(--color-clay-500);
   --brand-primary-hover: var(--color-clay-600);
-  --brand-primary-active: var(--color-clay-700);
+  --brand-primary-active: var(--accent-hover);
   --brand-primary-soft: var(--color-clay-100);
   --brand-primary-border: var(--color-clay-200);
   --brand-dark: var(--color-deep);
@@ -72,7 +89,7 @@
   --text-secondary: var(--color-ink-soft);
   --text-muted: var(--color-sand-500);
   --text-inverse: var(--color-white);
-  --text-link: var(--color-clay-600);
+  --text-link: var(--accent-ink);
 
   /* ---------- Alias neutres (compatibilite composants partages) ---------- */
   --color-gray-50:   var(--color-paper);
@@ -82,7 +99,7 @@
   --color-gray-400:  var(--color-sand-400);
   --color-gray-500:  var(--color-sand-500);
   --color-gray-600:  var(--color-sand-600);
-  --color-gray-700:  #344258;
+  --color-gray-700:  #374151;
   --color-gray-800:  var(--color-ink);
   --color-gray-900:  var(--color-deep);
 
@@ -121,7 +138,7 @@
   /* ---------- Texte ---------- */
   --color-text:            var(--color-ink);
   --color-text-secondary:  var(--color-ink-soft);
-  --color-text-on-primary: #ffffff;
+  --color-text-on-primary: var(--color-white);
 
   /* ---------- Surfaces (roles, surcharges en mode sombre) ---------- */
   --color-surface:       var(--color-white);
@@ -136,10 +153,12 @@
   --color-warning: #b8863b;
 
   /* ---------- Typographie ----------
-     Alexandria est auto-hebergee pour le texte courant et les titres. */
-  --font-heading: 'Alexandria', 'Segoe UI', sans-serif;
-  --font-body:    'Alexandria', 'Segoe UI', sans-serif;
-  --font-technical: 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+     Alexandria variable est auto-hebergee sous le nom SalamVisionFont.
+     Une seule famille couvre l'ensemble du storefront et de l'admin. */
+  --font-primary: 'SalamVisionFont', 'Segoe UI', Arial, sans-serif;
+  --font-heading: var(--font-primary);
+  --font-body: var(--font-primary);
+  --font-technical: var(--font-primary);
 
   --font-size-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
   --font-size-h1: clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);
@@ -155,7 +174,7 @@
   --line-height-display: 1.02;
   --line-height-heading: 1.08;
   --line-height-ui: 1.55;
-  --line-height-body: 1.7;
+  --line-height-body: 1.68;
   --line-height-compact: 1.35;
 
   --tracking-tighter: -0.045em;
@@ -187,17 +206,17 @@
   --border-default: var(--border-width) solid var(--border-color);
   --border-strong: var(--border-width-strong) solid var(--border-color-strong);
 
-  /* ---------- Ombres (teinte chaude, pas de gris/noir neutre generique) ---------- */
-  --shadow-xs: 0 1px 2px rgba(2, 7, 19, 0.06);
-  --shadow-sm: 0 5px 16px rgba(2, 7, 19, 0.08);
-  --shadow-md: 0 14px 34px rgba(2, 7, 19, 0.12);
-  --shadow-lg: 0 30px 70px rgba(2, 7, 19, 0.2);
-  --shadow-primary: 0 14px 34px rgba(18, 103, 243, 0.24);
-  --shadow-gold:    0 14px 34px rgba(75, 141, 248, 0.2);
+  /* ---------- Ombres sobres, teintees par le marine de marque ---------- */
+  --shadow-xs: 0 1px 2px rgba(11,18,32, 0.06);
+  --shadow-sm: 0 5px 16px rgba(11,18,32, 0.08);
+  --shadow-md: 0 14px 34px rgba(11,18,32, 0.12);
+  --shadow-lg: 0 30px 70px rgba(11,18,32, 0.2);
+  --shadow-primary: 0 14px 34px rgba(37,99,235, 0.22);
+  --shadow-gold:    0 14px 34px rgba(214, 168, 95, 0.18);
   --shadow-card-rest: var(--shadow-xs);
   --shadow-card-hover: var(--shadow-lg);
   --shadow-action: var(--shadow-primary);
-  --shadow-action-hover: 0 18px 38px rgba(18, 103, 243, 0.3);
+  --shadow-action-hover: 0 18px 38px rgba(37,99,235, 0.26);
 
   /* ---------- Espacements (echelle en 4px) ---------- */
   --space-1: 4px;
@@ -232,7 +251,7 @@
   --grid-columns-mobile: 4;
   --grid-gap: clamp(1rem, 1.8vw, 1.5rem);
   --grid-gap-tight: clamp(0.5rem, 1vw, 0.875rem);
-  --grid-line-color: rgba(7, 16, 31, 0.075);
+  --grid-line-color: rgba(11,18,32, 0.075);
   --grid-line-color-inverse: rgba(255, 255, 255, 0.08);
 
   /* ---------- Composants interactifs ---------- */
@@ -243,7 +262,7 @@
   --control-padding-inline: 1rem;
   --control-radius: var(--radius-sm);
   --control-border: 1.5px solid var(--color-gray-200);
-  --focus-ring-color: rgba(18, 103, 243, 0.22);
+  --focus-ring-color: rgba(29,78,216, 0.3);
   --focus-ring: 0 0 0 4px var(--focus-ring-color);
 
   /* ---------- Cartes et sections ---------- */
@@ -262,64 +281,64 @@
 /* ==========================================================
    MODE SOMBRE
    ----------------------------------
-   Part directement de --color-deep (l'expresso, deja la couleur
-   sombre de la marque) plutot que d'un noir/marine neutre — coherent
+   Part directement de --color-deep, le bleu marine de la marque,
+   plutot que d'un noir neutre — coherent
    avec l'identite plutot qu'un mode sombre "generique" recolle par
    dessus.
    ========================================================== */
 :root[data-theme="dark"] {
-  --color-surface:       var(--color-deep-2);
-  --color-surface-glass: rgba(7, 18, 34, 0.88);
+  --color-surface:       var(--dark-secondary);
+  --color-surface-glass: rgba(17,24,39, 0.9);
 
-  --color-gray-50:   #030916;
-  --color-gray-100:  #091526;
-  --color-gray-200:  #15243a;
-  --color-gray-300:  #61718a;
-  --color-gray-400:  #8795a9;
-  --color-gray-500:  #aab5c4;
-  --color-gray-600:  #cad2dc;
-  --color-gray-700:  #e2e7ed;
-  --color-gray-800:  #f7f9fc;
+  --color-gray-50:   #070d18;
+  --color-gray-100:  #111827;
+  --color-gray-200:  #263248;
+  --color-gray-300:  #64748b;
+  --color-gray-400:  #9ca3af;
+  --color-gray-500:  #c6ceda;
+  --color-gray-600:  #d1d5db;
+  --color-gray-700:  #e5e7eb;
+  --color-gray-800:  #f7f6f1;
 
-  --color-text:            #f5f7f4;
-  --color-text-secondary:  #9bb0b5;
+  --color-text:            #f8fafc;
+  --color-text-secondary:  #c6ceda;
 
-  --color-primary-50:  #071934;
-  --color-primary-100: #0a2349;
-  --color-primary-200: #10366f;
-  --color-primary-300: #1757b8;
+  --color-primary-50:  #12213d;
+  --color-primary-100: #18325c;
+  --color-primary-200: #1e3a5f;
+  --color-primary-300: #3b82f6;
 
-  --color-gold-50:  #091b38;
-  --color-gold-100: #0c2854;
+  --color-gold-50:  #2b2114;
+  --color-gold-100: #49361e;
 
   --color-danger-tint:  rgba(178, 58, 46, 0.2);
   --color-success-tint: rgba(76, 122, 74, 0.2);
 
-  --color-surface-muted: #050d1c;
+  --color-surface-muted: #0b1220;
 
-  --surface-canvas: #030916;
-  --surface-subtle: #091526;
-  --surface-card: var(--color-deep-2);
+  --surface-canvas: #070d18;
+  --surface-subtle: #111827;
+  --surface-card: var(--dark-secondary);
   --surface-media: var(--color-surface-muted);
   --surface-inverse: var(--color-white);
 
-  --text-primary: #f5f7f4;
-  --text-secondary: #9bb0b5;
-  --text-muted: #8795a9;
+  --text-primary: #f8fafc;
+  --text-secondary: #c6ceda;
+  --text-muted: #9ca3af;
   --text-inverse: var(--color-deep);
   --text-link: var(--color-clay-300);
 
-  --border-color: #15243a;
-  --border-color-strong: #243652;
+  --border-color: #263248;
+  --border-color-strong: #475569;
   --grid-line-color: rgba(255, 255, 255, 0.06);
-  --focus-ring-color: rgba(148, 186, 255, 0.22);
+  --focus-ring-color: rgba(37,99,235, 0.26);
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 24px 55px rgba(0, 0, 0, 0.55);
-  --shadow-primary: 0 12px 28px rgba(18, 103, 243, 0.2);
-  --shadow-gold:    0 12px 30px rgba(75, 141, 248, 0.18);
+  --shadow-primary: 0 12px 28px rgba(37,99,235, 0.16);
+  --shadow-gold:    0 12px 30px rgba(214, 168, 95, 0.14);
 
   color-scheme: dark;
 }

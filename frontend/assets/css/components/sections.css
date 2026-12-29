@@ -2,7 +2,7 @@
   SECTIONS GENERIQUES REUTILISABLES
   ----------------------------------
   Blocs de mise en page utilises sur plusieurs pages (accueil,
-  categories, marques, promotions, a-propos...) : en-tete de section,
+  categories, marques, a-propos...) : en-tete de section,
   grille de categories, bloc mission/chiffres, temoignages, bandeau
   newsletter. Regroupes ici (plutot que dans pages/home.css) car ils
   ne sont pas propres a la page d'accueil.

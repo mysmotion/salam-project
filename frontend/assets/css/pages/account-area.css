@@ -1,0 +1,92 @@
+/* Account-only layout: no shared storefront or registration selectors. */
+.customer-account{--font-display:var(--font-primary);--type-page-title-size:28px;--type-title-weight:700;--type-title-leading:1.25;--type-title-tracking:-.025em;--type-section-leading:1.35;--type-section-tracking:-.02em}
+.customer-account{--account-ink:var(--navy,#0b1220);--account-blue:var(--blue-primary,#2563eb);--account-line:#e2e8f0;max-width:1160px;margin:112px auto 72px;padding:0 28px;color:var(--account-ink);font-size:14px;line-height:1.6}
+.customer-account *{box-sizing:border-box;min-width:0}
+.customer-account .account-heading{margin-bottom:28px}
+.customer-account .account-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--account-blue);margin-bottom:7px}
+.customer-account h1{font-size:28px;line-height:1.25;letter-spacing:-.025em;margin:0 0 8px;font-weight:700}
+.customer-account h2{font-size:21px;line-height:1.35;letter-spacing:-.02em;margin:0 0 7px;font-weight:700;overflow-wrap:anywhere}
+.customer-account h3{font-size:16px;line-height:1.5;letter-spacing:normal;margin:0 0 8px;font-weight:600}
+.customer-account p{margin:0;color:#526174;text-wrap:pretty}
+.customer-account .account-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.customer-account .account-sidebar,.customer-account .account-panel{background:#fff;border:1px solid var(--account-line);border-radius:16px;box-shadow:0 3px 12px rgb(15 23 42 / 3%)}
+.customer-account .account-sidebar{padding:22px 14px 14px}
+.customer-account .account-identity{display:flex;align-items:center;gap:12px;padding:0 8px 22px;border-bottom:1px solid var(--account-line);margin-bottom:14px}
+.customer-account .account-avatar{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:var(--blue-soft,#eaf1ff);color:var(--account-blue);font-size:15px;font-weight:700}
+.customer-account .account-identity strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.customer-account .account-identity span:not(.account-avatar){display:block;font-size:11px;color:#64748b;overflow-wrap:anywhere;margin-top:3px}
+.customer-account #accountNavigation{display:grid;gap:5px}
+.customer-account #accountNavigation a{display:block;padding:11px 13px;border-radius:8px;font-weight:500;text-decoration:none;color:#475569;transition:background .15s,color .15s}
+.customer-account #accountNavigation a:hover{background:#f8fafc;color:var(--account-blue)}
+.customer-account #accountNavigation a[aria-current=page]{background:var(--blue-soft,#eaf1ff);color:var(--blue-hover,#1d4ed8);font-weight:600}
+.customer-account .account-signout{border-top:1px solid var(--account-line);margin-top:18px;padding-top:12px}
+.customer-account .account-signout button{padding:10px 13px;color:#b23a2e;font-size:13px;border-radius:8px;text-align:left;width:100%}
+.customer-account .account-signout button:hover{background:#fff4f2}
+.customer-account .account-panel{padding:30px;min-height:380px}
+.customer-account .account-panel-heading{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--account-line)}
+.customer-account .account-panel-heading p{font-size:13px}
+.customer-account .account-email-field{margin-bottom:25px;overflow-wrap:anywhere}
+.customer-account .account-email-field span{display:block;font-size:12px;color:#64748b;margin-bottom:5px}
+.customer-account .account-email-field strong{font-size:14px;font-weight:500}
+.customer-account .account-profile-form{display:grid;grid-template-columns:minmax(0,1fr);max-width:470px}
+.customer-account .account-profile-form label{font-weight:600;font-size:13px;margin-bottom:7px}
+.customer-account .account-profile-form label span{font-weight:400;color:#64748b;font-size:12px}
+.customer-account .account-profile-form input{display:block;width:100%;height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--account-ink);font-size:14px;box-shadow:none}
+.customer-account .account-profile-form small{font-size:11px;color:#64748b;margin:6px 0 23px}
+.customer-account .account-form-actions{border-top:1px solid var(--account-line);padding-top:22px;margin-top:2px}
+.customer-account .account-button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:10px 17px;border-radius:8px;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:normal;text-transform:none;white-space:normal;text-align:center;max-width:100%;text-decoration:none}
+.customer-account .account-button{background:var(--account-blue);border:1px solid var(--account-blue);color:white;box-shadow:none}
+.customer-account .account-button:hover{background:var(--blue-hover,#1d4ed8)}
+.customer-account button:disabled{opacity:.6;cursor:wait}
+.customer-account :is(a,button,input):focus-visible{outline:3px solid #93b4fc;outline-offset:3px}
+.customer-account .account-help{font-size:12px;margin-top:18px;text-align:center}
+.customer-account .account-help a,.customer-account .account-back{color:var(--blue-hover,#1d4ed8);text-decoration:underline;text-underline-offset:3px}
+.customer-account .account-back{display:inline-block;font-size:12px;margin-bottom:20px}
+.customer-account .account-feedback{padding:13px 16px;border:1px solid #edbbb8;border-radius:10px;background:#fff4f2;color:#9b2923;margin-bottom:16px;font-size:13px;overflow-wrap:anywhere}
+.customer-account .account-feedback[data-state=success]{background:#edf8f2;color:#166344;border-color:#b7ddc8}
+.customer-account .account-loading{padding:40px 0;color:#64748b;text-align:center}
+.customer-account .account-list{display:grid}
+.customer-account .account-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 0;border-bottom:1px solid var(--account-line);text-decoration:none;color:inherit;overflow-wrap:anywhere}
+.customer-account .account-row:first-child{padding-top:4px}
+.customer-account .account-row:last-child{border-bottom:0}
+.customer-account a.account-row:hover .account-row-link{text-decoration:underline}
+.customer-account .account-row strong{font-size:13px;font-weight:600}
+.customer-account .account-row small{display:block;font-size:11px;color:#64748b;margin-top:6px}
+.customer-account .account-row-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:flex-end;text-align:right}
+.customer-account .account-row-link{font-size:11px;color:var(--blue-hover,#1d4ed8)}
+.customer-account .account-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:600;line-height:1.5;padding:4px 9px;border-radius:6px;background:#f1f5f9;color:#475569;white-space:nowrap}
+.customer-account .account-badge[data-status=en_attente]{background:#fff5db;color:#865a0b}
+.customer-account .account-badge:is([data-status=confirmee],[data-status=expediee],[data-status=unread]){background:#eaf1ff;color:#1d4ed8}
+.customer-account .account-badge[data-status=livree]{background:#edf8f2;color:#166344}
+.customer-account .account-badge[data-status=annulee]{background:#fff0ed;color:#a52e27}
+.customer-account .account-empty{text-align:center;padding:35px 20px;background:#f8fafc;border:1px dashed var(--account-line);border-radius:10px}
+.customer-account .account-empty p{font-size:13px;max-width:360px;margin:0 auto}
+.customer-account .account-empty .account-button{margin-top:22px}
+.customer-account #accountRetry{margin-top:18px}
+.customer-account .account-totals{border-top:1px solid var(--account-line);padding-top:16px;margin-top:15px}
+.customer-account .account-totals div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.customer-account .account-totals div:last-child{font-weight:700;font-size:16px}
+.customer-account .account-address{margin-top:26px;padding:20px;background:#f8fafc;border-radius:10px}
+.customer-account .account-address p{font-size:13px;overflow-wrap:anywhere}
+.customer-account .account-message-body{white-space:pre-wrap;overflow-wrap:anywhere;padding-top:24px;font-size:14px;line-height:1.9}
+.customer-account [hidden]{display:none!important}
+@media(max-width:760px){
+  .customer-account{--type-page-title-size:24px;margin-top:100px;padding:0 16px;margin-bottom:40px}
+  .customer-account h1{font-size:24px}
+  .customer-account h2{font-size:19px}
+  .customer-account .account-heading{margin-bottom:20px}
+  .customer-account .account-heading>p:last-child{font-size:13px}
+  .customer-account .account-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .customer-account .account-sidebar{padding:16px}
+  .customer-account .account-identity{padding:0 0 15px;margin-bottom:12px}
+  .customer-account #accountNavigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .customer-account #accountNavigation a{padding:10px 4px;font-size:11px;text-align:center}
+  .customer-account .account-signout{padding-top:8px;margin-top:12px;text-align:right}
+  .customer-account .account-signout button{width:auto;font-size:12px;padding:7px}
+  .customer-account .account-panel{padding:22px 18px;min-height:300px}
+  .customer-account .account-profile-form{max-width:none}
+  .customer-account .account-profile-form input{font-size:16px}
+  .customer-account .account-row{flex-direction:column;align-items:stretch;gap:12px}
+  .customer-account .account-row-meta{justify-content:flex-start;text-align:left}
+  .customer-account .account-empty{padding:28px 14px}
+}

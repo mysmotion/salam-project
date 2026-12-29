@@ -7,9 +7,9 @@
   messages.html) plutot que dans le localStorage du navigateur.
 */
 
-import api from '../services/api.js';
+import api from '../services/api.js?v=3';
 import { showToast } from '../modules/toast.js';
-import { fetchSettings } from '../data/settings.js';
+import { fetchSettings } from '../data/settings.js?v=3';
 
 const VALIDATORS = {
   nom: (value) => value.trim().length >= 2 || 'Veuillez indiquer votre nom.',
@@ -89,7 +89,8 @@ async function loadContactSettings() {
 
     address.textContent = settings.address;
     phone.textContent = settings.contact_phone;
-    phone.href = `tel:${String(settings.contact_phone).replace(/[^+\d]/g, '')}`;
+    const phoneDigits = String(settings.contact_phone).replace(/\D/g, '');
+    phone.href = `tel:${phoneDigits.startsWith('0') ? `+212${phoneDigits.slice(1)}` : `+${phoneDigits}`}`;
     email.textContent = settings.contact_email;
     email.href = `mailto:${settings.contact_email}`;
   } catch {

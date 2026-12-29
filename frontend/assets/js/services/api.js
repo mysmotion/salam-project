@@ -8,38 +8,62 @@
   repeter dans chaque page.
 */
 
-const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const localApiHost = window.location.hostname || 'localhost';
-const API_BASE_URL = window.SALAM_API_BASE_URL
-  || (isLocalFrontend || window.location.protocol === 'file:'
-    ? `http://${localApiHost}:5050/api`
-    : '/api');
+import { API_BASE_URL, normalizeApiAssetUrls } from '../config/apiBase.js?v=4';
 
 export class ApiRequestError extends Error {
-  constructor(message, status) {
+  constructor(message, status = 0, code = 'API_ERROR', requestUrl = '') {
     super(message);
     this.name = 'ApiRequestError';
     this.status = status;
+    this.code = code;
+    this.requestUrl = requestUrl;
   }
 }
 
 async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options,
-  });
-
-  const body = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new ApiRequestError(body.message || `Erreur ${response.status}`, response.status);
+  const requestUrl = `${API_BASE_URL}${path}`;
+  let response;
+  try {
+    response = await fetch(requestUrl, {
+      signal: AbortSignal.timeout(15000),
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', ...options.headers },
+      ...options,
+    });
+  } catch (error) {
+    throw new ApiRequestError(
+      'Impossible de joindre le serveur.',
+      0,
+      'NETWORK_ERROR',
+      requestUrl,
+    );
   }
 
-  return body.data;
+  const isJsonResponse = response.headers.get('content-type')?.includes('application/json');
+  const body = isJsonResponse ? await response.json().catch(() => ({})) : {};
+
+  if (response.ok && (!isJsonResponse || body.success !== true)) {
+    throw new ApiRequestError('Réponse du serveur invalide.', response.status, 'INVALID_RESPONSE', requestUrl);
+  }
+
+  if (!response.ok) {
+    const isRealApiNotFound = response.status === 404
+      && isJsonResponse
+      && body.success === false;
+    throw new ApiRequestError(
+      body.message || `Erreur ${response.status}`,
+      response.status,
+      isRealApiNotFound ? 'NOT_FOUND' : 'HTTP_ERROR',
+      requestUrl,
+    );
+  }
+
+  return normalizeApiAssetUrls(body.data);
 }
 
 const api = {
   get: (path) => request(path),
+  put: (path, data) => request(path, { method: 'PUT', body: JSON.stringify(data) }),
   post: (path, data) => request(path, { method: 'POST', body: JSON.stringify(data) }),
 };
 

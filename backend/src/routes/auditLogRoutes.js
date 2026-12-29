@@ -4,6 +4,6 @@ const { protect, adminOnly } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-router.get('/', protect, adminOnly, auditLogController.getAuditLogs);
+router.get('/', protect, adminOnly, require('../middleware/queryValidation').pagination, auditLogController.getAuditLogs);
 
 module.exports = router;

@@ -15,13 +15,11 @@
   chaque ligne du DOM une par une.
 */
 
-import { getCart, updateQuantity, removeFromCart, getCartTotal, replaceCart } from '../modules/cart.js';
-import { fetchSettings, computeShippingCost } from '../data/settings.js';
+import { getCart, updateQuantity, removeFromCart, getCartTotal, replaceCart } from '../modules/cart.js?v=3';
 import { renderIcon } from '../utils/icons.js';
-import api from '../services/api.js';
+import api from '../services/api.js?v=3';
 import { escapeHtml, safeUrl } from '../utils/escapeHtml.js';
 
-let settings = { free_shipping_threshold: 500, flat_shipping_cost: 39 };
 
 function formatPrice(value) {
   return `${value.toLocaleString('fr-FR')} DH`;
@@ -30,13 +28,16 @@ function formatPrice(value) {
 function renderCartItem(item) {
   const slug = escapeHtml(item.slug);
   const name = escapeHtml(item.name);
-  const image = safeUrl(item.image, '../assets/images/favicon.svg');
+  const image = safeUrl(item.image, '../assets/images/product-placeholder.svg');
+  const detailUrl = item.id
+    ? `produit.html?id=${encodeURIComponent(item.id)}`
+    : 'produits.html';
   return `
     <div class="cart-item" data-slug="${slug}">
       <div class="cart-item__image"><img src="${image}" alt="${name}" /></div>
 
       <div class="cart-item__info">
-        <a href="produit.html?slug=${encodeURIComponent(item.slug)}">${name}</a>
+        <a href="${detailUrl}">${name}</a>
         <span class="cart-item__unit-price">${formatPrice(item.price)} / unité</span>
       </div>
 
@@ -75,13 +76,13 @@ async function validateStoredCart() {
 
   try {
     const result = await api.post('/cart/validate', { items: currentItems });
-    const validBySlug = new Map(result.items.filter((item) => item.valid).map((item) => [item.slug, item]));
     const refreshed = currentItems
-      .filter((item) => validBySlug.has(item.slug))
-      .map((item) => {
-        const validated = validBySlug.get(item.slug);
+      .map((item, index) => ({ item, validated: result.items[index] }))
+      .filter(({ validated }) => validated?.valid)
+      .map(({ validated }) => {
         return {
-          slug: item.slug,
+          id: validated.id,
+          slug: validated.slug,
           name: validated.name,
           image: validated.image,
           price: validated.price,
@@ -92,8 +93,15 @@ async function validateStoredCart() {
 
     const changed = refreshed.length !== currentItems.length
       || refreshed.some((item, index) => item.price !== currentItems[index]?.price || item.quantity !== currentItems[index]?.quantity);
+    const removedCount = currentItems.length - refreshed.length;
     replaceCart(refreshed);
-    if (changed) showCartStatus('Le panier a été mis à jour avec les prix et stocks actuels.', 'success');
+    if (removedCount > 0) {
+      showCartStatus(
+        `${removedCount} produit${removedCount > 1 ? 's ont' : ' a'} été retiré${removedCount > 1 ? 's' : ''} du panier car ${removedCount > 1 ? 'ils ne sont' : 'il n’est'} plus disponible${removedCount > 1 ? 's' : ''}.`,
+      );
+    } else if (changed) {
+      showCartStatus('Le panier a été mis à jour avec les prix et stocks actuels.', 'success');
+    }
   } catch {
     showCartStatus('Vérification du stock indisponible. Le panier sera contrôlé de nouveau à la commande.');
   }
@@ -116,20 +124,13 @@ function render() {
   document.getElementById('cartItemsList').innerHTML = items.map(renderCartItem).join('');
 
   const subtotal = getCartTotal();
-  const shipping = computeShippingCost(subtotal, settings);
-
   document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
-  document.getElementById('cartShipping').textContent = shipping === 0 ? 'Gratuite' : formatPrice(shipping);
-  document.getElementById('cartTotal').textContent = formatPrice(subtotal + shipping);
+  document.getElementById('cartShipping').textContent = 'Selon la ville';
+  document.getElementById('cartTotal').textContent = formatPrice(subtotal);
 
   const shippingHint = document.getElementById('shippingHint');
-  if (shipping > 0) {
-    const remaining = Number(settings.free_shipping_threshold) - subtotal;
-    shippingHint.textContent = `Ajoutez ${formatPrice(remaining)} pour bénéficier de la livraison gratuite.`;
-    shippingHint.hidden = false;
-  } else {
-    shippingHint.hidden = true;
-  }
+  shippingHint.textContent = 'Livraison gratuite à Casablanca ; 50 DH dans les autres villes marocaines.';
+  shippingHint.hidden = false;
 }
 
 function bindEvents() {
@@ -170,9 +171,9 @@ function bindEvents() {
 document.addEventListener('DOMContentLoaded', async () => {
   await validateStoredCart();
   try {
-    settings = await fetchSettings();
+    // Les frais exacts sont calculés au checkout après le choix de la ville.
   } catch (error) {
-    console.warn('Paramètres indisponibles, utilisation des valeurs par défaut.', error);
+    showCartStatus('Impossible de charger les frais de livraison. Rechargez la page pour réessayer.');
   }
   render();
   bindEvents();

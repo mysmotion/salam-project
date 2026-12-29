@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "source_database": "salam_vision",
+  "restored_database": "salam_vision_restore_audit",
+  "counts": "90\t10\t8\t1",
+  "dump_bytes": 101720
+}

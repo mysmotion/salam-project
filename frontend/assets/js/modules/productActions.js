@@ -19,7 +19,7 @@
   productCard.js ou pages/produit.js au moment du rendu.
 */
 
-import { addToCart } from './cart.js';
+import { addToCart } from './cart.js?v=3';
 import { showToast } from './toast.js';
 
 const FAVORITES_STORAGE_KEY = 'salamvision_favorites';
@@ -75,12 +75,13 @@ export function initProductActions() {
 }
 
 function handleAddToCart(button) {
-  const { addToCart: slug, productName, productPrice, productImage, productStock } = button.dataset;
-  if (!slug) return;
+  const { addToCart: slug, productId, productName, productPrice, productImage, productStock } = button.dataset;
+  const id = Number(productId);
+  if (!slug || !Number.isSafeInteger(id) || id < 1) return;
 
-  const quantityInput = document.getElementById('productQuantity');
+  const quantityInput = button.closest('.product-info')?.querySelector('#productQuantity');
   const requestedQuantity = quantityInput ? Math.max(1, parseInt(quantityInput.value, 10) || 1) : 1;
-  const stock = Math.max(0, Number(productStock) || requestedQuantity);
+  const stock = Math.max(0, Number(productStock ?? 0) || 0);
   const quantity = Math.min(requestedQuantity, stock);
 
   if (quantity <= 0) {
@@ -93,7 +94,12 @@ function handleAddToCart(button) {
     showToast(`Quantité ajustée au stock disponible (${quantity}).`);
   }
 
-  addToCart({ slug, name: productName, price: Number(productPrice), images: [productImage], stock }, quantity);
+  try {
+    addToCart({ id, slug, name: productName, price: Number(productPrice), images: [productImage], stock }, quantity);
+  } catch {
+    showToast('Impossible de sauvegarder le panier. Autorisez le stockage du navigateur puis réessayez.');
+    return;
+  }
   showToast(`${productName} ajouté au panier`);
 
   button.classList.add('is-added');

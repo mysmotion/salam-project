@@ -1,3 +1,4 @@
+import { trashIcon, confirmDelete } from './deleteControl.js';
 /*
   MODULE : messageComposer.js
   ----------------------------------
@@ -42,6 +43,7 @@ function ensureComposer() {
         <button type="button" class="modal__close" id="composerClose">✕</button>
       </div>
       <p id="composerRecipient" style="font-size: 0.85rem; color: var(--color-text-secondary); margin-bottom: var(--space-4);"></p>
+      <p>Boîte de réception interne Salam Vision. Aucun email ni SMS n'est envoyé. Un dossier invité ne dispose pas encore d'un accès client.</p>
       <form id="composerForm">
         <div class="form-grid">
           <div class="form-field form-field--full">
@@ -129,6 +131,23 @@ export async function openMessageComposer({ customerId, customerName, orderId, o
     }
   });
 
+  freshForm.querySelector('#composerDeleteTemplate')?.remove();
+  const removeTemplate = document.createElement('button');
+  removeTemplate.id = 'composerDeleteTemplate';
+  removeTemplate.type = 'button'; removeTemplate.className = 'danger';
+  removeTemplate.setAttribute('aria-label', 'Supprimer le modèle sélectionné');
+  removeTemplate.innerHTML = trashIcon;
+  const select = freshForm.querySelector('#composerTemplate');
+  select.after(removeTemplate); removeTemplate.disabled = !select.value;
+  select.addEventListener('change', () => { removeTemplate.disabled = !select.value; });
+  removeTemplate.onclick = () => {
+    const template = templates.find(t => String(t.id) === select.value); if (!template) return;
+    confirmDelete('/customer-messages/templates/' + template.id, template.name, async () => {
+      templatesCache = null;
+      select.querySelector('option[value="' + template.id + '"]').remove();
+      select.value = ''; removeTemplate.disabled = true;
+    });
+  };
   freshForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const subject = freshForm.querySelector('#composerSubject').value.trim();

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS produit (id INT IDENTITY(1,1) PRIMARY KEY, nom NVARCHAR(200), marque NVARCHAR(100), categorie NVARCHAR(50), description NVARCHAR(MAX), prix DECIMAL(10,2), stock INT);
+
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur combiné', N'Toshiba', N'Réfrigérateur', N'Réfrigérateur combiné de la marque Toshiba, modèle performant et économique.', 8817.24, 20);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur frigo', N'Whirlpool', N'Réfrigérateur', N'Réfrigérateur frigo de la marque Whirlpool, modèle performant et économique.', 11313.55, 9);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur combiné', N'Bosch', N'Réfrigérateur', N'Réfrigérateur combiné de la marque Bosch, modèle performant et économique.', 8439.03, 11);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur américain', N'Beko', N'Réfrigérateur', N'Réfrigérateur américain de la marque Beko, modèle performant et économique.', 1237.22, 6);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur américain', N'Bosch', N'Réfrigérateur', N'Réfrigérateur américain de la marque Bosch, modèle performant et économique.', 3578.66, 3);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur frigo', N'Electroplanet', N'Réfrigérateur', N'Réfrigérateur frigo de la marque Electroplanet, modèle performant et économique.', 8645.71, 6);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur combiné', N'Brandt', N'Réfrigérateur', N'Réfrigérateur combiné de la marque Brandt, modèle performant et économique.', 11526.76, 18);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur frigo', N'Brandt', N'Réfrigérateur', N'Réfrigérateur frigo de la marque Brandt, modèle performant et économique.', 912.17, 17);
+INSERT INTO produit (nom, marque, categorie, description, prix, stock) VALUES (N'Réfrigérateur américain', N'Whirlpool', N'Réfrigérateur', N'Réfrigérateur américain de la marque Whirlpool, modèle performant et économique.', 1667.55, 5);

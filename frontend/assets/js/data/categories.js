@@ -7,7 +7,7 @@
   categories.html.
 */
 
-import api from '../services/api.js';
+import api from '../services/api.js?v=3';
 
 export async function fetchCategories() {
   return api.get('/categories');

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-labelledby="title description">
+  <title id="title">Image produit non disponible</title>
+  <desc id="description">Emplacement neutre Salam Vision pour un produit sans photographie correspondante.</desc>
+  <rect width="700" height="700" fill="#f2f0eb"/>
+  <rect x="188" y="126" width="324" height="420" rx="28" fill="#fff" stroke="#cbc6bc" stroke-width="8"/>
+  <path d="M188 260h324M236 202h68M236 306h44" fill="none" stroke="#918a7f" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="350" cy="402" r="84" fill="none" stroke="#918a7f" stroke-width="12"/>
+  <circle cx="350" cy="402" r="54" fill="#e5e1d8"/>
+  <text x="350" y="610" text-anchor="middle" fill="#37332d" font-family="Arial, sans-serif" font-size="28" font-weight="700">SALAM VISION</text>
+</svg>

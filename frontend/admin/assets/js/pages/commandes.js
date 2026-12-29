@@ -1,3 +1,5 @@
+import { trashIcon, confirmDelete } from '../deleteControl.js';
+import { paymentLabel } from '../../../../assets/js/utils/paymentStatus.js';
 /*
   SCRIPT DE PAGE : commandes.js (admin)
   ----------------------------------
@@ -12,6 +14,7 @@ import { requireAuth } from '../authGuard.js';
 import { showToast } from '../../../../assets/js/modules/toast.js';
 import { openConfirmDialog } from '../confirmDialog.js';
 import { openMessageComposer } from '../messageComposer.js';
+import { escapeHtml } from '../../../../assets/js/utils/escapeHtml.js';
 
 const STATUS_OPTIONS = ['en_attente', 'confirmee', 'expediee', 'livree', 'annulee'];
 const STATUS_LABELS = {
@@ -46,15 +49,15 @@ function renderStatusSelect(order) {
 
 function renderRow(order) {
   const isArchived = Boolean(order.archived_at);
-  const canConfirm = !isArchived && order.status === 'en_attente';
+  const canConfirm = !isArchived && order.status === 'en_attente' && (order.payment_method !== 'carte' || ['paid', 'simulated'].includes(order.payment_status));
 
   return `
     <tr class="${isArchived ? 'is-archived' : ''}" data-order-row="${order.id}">
-      <td>${order.order_number}</td>
-      <td>${order.prenom} ${order.nom}<br /><span style="color:var(--color-text-secondary); font-size:0.78rem;">${order.email || ''}${order.email && order.telephone ? ' — ' : ''}${order.telephone || ''}</span></td>
+      <td>${escapeHtml(order.order_number)}</td>
+      <td>${escapeHtml(order.prenom)} ${escapeHtml(order.nom)}<br /><span style="color:var(--color-text-secondary); font-size:0.78rem;">${escapeHtml(order.email || '')}${order.email && order.telephone ? ' — ' : ''}${escapeHtml(order.telephone || '')}</span></td>
       <td>${new Date(order.created_at).toLocaleDateString('fr-FR')}</td>
       <td>${formatPrice(order.total)}</td>
-      <td>${order.payment_method === 'carte' ? 'Carte bancaire' : 'Livraison'}</td>
+      <td><span class="badge badge--blue">${escapeHtml(paymentLabel(order))}</span></td>
       <td>${renderStatusSelect(order)}</td>
       <td class="data-table__actions">
         <button data-view="${order.id}" title="Voir le détail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -62,7 +65,8 @@ function renderRow(order) {
         <button data-message="${order.id}" title="Envoyer un message au client"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></button>
         ${isArchived
           ? `<button data-restore="${order.id}" title="Restaurer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>`
-          : `<button class="danger" data-delete="${order.id}" title="Supprimer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></button>`}
+          : `<button class="danger" data-archive="${order.id}" title="Archiver"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v13h14V8M10 12h4"/></svg></button>`}
+        <button class="danger" data-delete="${order.id}" aria-label="Supprimer">${trashIcon}</button>
       </td>
     </tr>
   `;
@@ -98,15 +102,16 @@ async function loadOrders() {
 async function viewOrderDetail(id) {
   const order = await api.get(`/orders/${id}`);
   const itemsHtml = order.items
-    .map((item) => `<tr><td>${item.product_name}</td><td>${item.quantity}</td><td>${formatPrice(item.unit_price)}</td><td>${formatPrice(item.unit_price * item.quantity)}</td></tr>`)
+    .map((item) => `<tr><td>${escapeHtml(item.product_name)}</td><td>${item.quantity}</td><td>${formatPrice(item.unit_price)}</td><td>${formatPrice(item.unit_price * item.quantity)}</td></tr>`)
     .join('');
 
   document.getElementById('orderDetailBody').innerHTML = `
     <p><span class="badge ${STATUS_BADGES[order.status]}">${STATUS_LABELS[order.status]}</span>${order.archived_at ? ' <span class="badge badge--red">Archivée</span>' : ''}</p>
-    <p style="margin-top: var(--space-3);"><strong>Client :</strong> ${order.prenom} ${order.nom} — ${order.email} — ${order.telephone}</p>
-    <p><strong>Adresse :</strong> ${order.adresse}, ${order.ville} ${order.code_postal}</p>
+    <p style="margin-top: var(--space-3);"><strong>Client :</strong> ${escapeHtml(order.prenom)} ${escapeHtml(order.nom)} — ${escapeHtml(order.email)} — ${escapeHtml(order.telephone)}</p>
+    <p><strong>Adresse :</strong> ${escapeHtml(order.adresse)}, ${escapeHtml(order.ville)} ${escapeHtml(order.code_postal)}</p>
     <p><strong>Passée le :</strong> ${new Date(order.created_at).toLocaleString('fr-FR')}</p>
-    ${order.archived_at ? `<p><strong>Archivée le :</strong> ${new Date(order.archived_at).toLocaleString('fr-FR')} — Motif : ${order.archive_reason || 'non précisé'}</p>` : ''}
+    <p><strong>Paiement :</strong> ${escapeHtml(paymentLabel(order))}</p>
+    ${order.archived_at ? `<p><strong>Archivée le :</strong> ${new Date(order.archived_at).toLocaleString('fr-FR')} — Motif : ${escapeHtml(order.archive_reason || 'non précisé')}</p>` : ''}
     <table class="data-table" style="margin-top: var(--space-4);">
       <thead><tr><th>Produit</th><th>Qté</th><th>Prix unit.</th><th>Total</th></tr></thead>
       <tbody>${itemsHtml}</tbody>
@@ -205,16 +210,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
-    const deleteBtn = event.target.closest('[data-delete]');
+    const permanent = event.target.closest('[data-delete]');
+    if (permanent) {
+      const order = ordersCache.find(o => o.id === Number(permanent.dataset.delete));
+      return confirmDelete('/orders/' + order.id, order.order_number, loadOrders);
+    }
+    const deleteBtn = event.target.closest('[data-archive]');
     if (deleteBtn) {
-      const order = ordersCache.find((o) => o.id === Number(deleteBtn.dataset.delete));
+      const order = ordersCache.find((o) => o.id === Number(deleteBtn.dataset.archive));
       return openConfirmDialog({
-        title: 'Supprimer cette commande ?',
+        title: 'Archiver cette commande ?',
         message: 'La commande sera archivée (suppression douce) : elle disparaît des listes actives mais reste consultable et peut être restaurée.',
         targetLabel: `${order?.order_number} — ${order?.prenom} ${order?.nom}`,
         reasonOptions: DELETE_REASONS,
         onConfirm: async (reason) => {
-          await api.put(`/orders/${deleteBtn.dataset.delete}/archive`, { reason });
+          await api.put(`/orders/${deleteBtn.dataset.archive}/archive`, { reason });
           showToast('Commande archivée.');
           await loadOrders();
         },
@@ -230,6 +240,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadOrders();
   } catch (error) {
     document.getElementById('ordersTableBody').innerHTML =
-      `<tr><td colspan="7" class="empty-state">Erreur de chargement : ${error.message}</td></tr>`;
+      `<tr><td colspan="7" class="empty-state">Erreur de chargement : ${escapeHtml(error.message)}</td></tr>`;
   }
 });

@@ -1,0 +1,1573 @@
+{
+  "auditDate": "2026-09-06",
+  "currency": "MAD",
+  "priceBasis": "Consumer catalog prices, intended TTC, excluding delivery and optional installation. Estimates are not supplier quotations.",
+  "sources": {
+    "vac": {
+      "url": "https://www.bosch-home.ma/fr/category/aspirateurs",
+      "note": "Repères marocains comparables : balai 14,4 V 1 499 DH; Flexxo 2 199 DH; Unlimited 7 ProAnimal 4 999 DH. Pas des offres exactes pour les autres modèles."
+    },
+    "brandtVac": {
+      "url": "https://www.brandt.fr/traineau-avec-sac/1416--astas3b-3660767986923.html",
+      "note": "Modèle exact en France 141,73 EUR; repère de positionnement seulement, aucune conversion automatique."
+    },
+    "ac": {
+      "url": "https://electromall.ma/produit/climatiseur-18000-btu-inverter-blanc-whirlpool/",
+      "note": "SPIW418A1 18 000 BTU à 6 999 DH; autres climatiseurs estimés selon type/gamme."
+    },
+    "acExact": {
+      "url": "https://electromall.ma/produit/climatiseur-18000-btu-inverter-blanc-whirlpool/",
+      "note": "SPIW418A1 exact, 6 999 DH, rupture de stock observée."
+    },
+    "boschAC": {
+      "url": "https://www.bosch-homecomfort.com/fr/media/country_pool/residential/catalogue-bosch-clim-2026_web.pdf",
+      "note": "Modèle exact : ensemble 7 kW/24 000 BTU, prix catalogue France 1 821 EUR HT; prix Maroc estimé, pas conversion/devis import."
+    },
+    "brandtAC": {
+      "url": "https://www.nouveauxmarchands.com/brandt-climatiseur-mobile-2600w-blanc-clim20led.html",
+      "note": "Identifie le monobloc 2,6 kW; prix Maroc estimé."
+    },
+    "lgAC": {
+      "url": "https://solutions.lg.com/us/portable-air-conditioners/view-all",
+      "note": "LP1025WHSM 539 USD aux USA; positionnement chaud/froid connecté. Prix et version électrique Maroc à revoir."
+    },
+    "ac12": {
+      "url": "https://tmn.ma/fr/o/31ba545fa6264b7e9ab250a3a1e86a76/",
+      "note": "Repère secondaire Electroplanet SPIW412A1 à 5 799 DH; disponibilité/prix actuels à reconfirmer."
+    },
+    "samsungOven": {
+      "url": "https://www.idealo.fr/prix/202021653/samsung-nv7b4430zab.html",
+      "note": "Modèle NV7B4430ZAB pyrolyse; repère étranger, prix Maroc estimé."
+    },
+    "ovens": {
+      "url": "https://www.bosch-home.ma/fr/category/offer",
+      "note": "Repère local four Bosch Série 6 HJG852YS0 7 999 DH; modèles d’autres marques estimés séparément selon installation/gamme."
+    },
+    "sieraOven": {
+      "url": "https://siera.ma/produit/four-posable-kf3220/",
+      "note": "Modèle exact constructeur : 32 L, 1420 W; prix estimé pour ce posable simple."
+    },
+    "lgOven": {
+      "url": "https://www.lg.com/ae/built-in-appliances/lg-wsed7665b",
+      "note": "Modèle exact InstaView premium; pas de prix Maroc vérifié."
+    },
+    "bekoOven": {
+      "url": "https://www.ixina.lu/fileadmin/user_upload/LUX_SOLEA.pdf",
+      "note": "Repère étranger BBIE17300BMP à 479 EUR; prix Maroc estimé."
+    },
+    "wash": {
+      "url": "https://www.bosch-home.ma/fr/category/lave-linge-et-seche-linge/lave-linge",
+      "note": "Repères Maroc : Bosch 8 kg 4 999–5 699 DH; 9 kg 6 499 DH; 10 kg i-DOS 8 599 DH. Autres modèles : estimations individuelles."
+    },
+    "lgWash": {
+      "url": "https://www.electroplanet.ma/p3131412-mal-f2x5pyny7-8kg-1200t-silver-lg.html",
+      "note": "Comparateur de gamme LG 8 kg : 3 899 DH promotion. Modèle différent du F4Y2TYG6P."
+    },
+    "sieraWash": {
+      "url": "https://www.jumia.ma/ar/mlp-siera-t1049/",
+      "note": "Références T1049 S à 3 149 et 3 220 DH; suffixe 8K de la référence stockée à confirmer."
+    },
+    "dish": {
+      "url": "https://www.bosch-home.ma/fr/product/lave-vaisselle/lave-vaisselle-pose-libre/lave-vaisselle-60-cm/SMS4HMB62T",
+      "note": "Repère Bosch local équipé à 8 999 DH; autres modèles évalués par capacité, installation et gamme."
+    },
+    "boschDish8": {
+      "url": "https://homeappliances.my/onlineshop/product/series-8-freestanding-dishwasher-60-cm-silver-inox-sms8yci01e/",
+      "note": "Modèle exact Série 8, prix étranger RM 6 199; estimation Maroc supérieure aux séries intermédiaires."
+    },
+    "micro": {
+      "url": "https://tangerois.ma/micro-ondes/51691-micro-ondes-encastrable-verre-noir-inox-bosch.html",
+      "note": "Repère encastrable Bosch gril 5 499 DH; les appareils pose libre/solo sont évalués en dessous, selon capacité et marque."
+    },
+    "microExact": {
+      "url": "https://tangerois.ma/micro-ondes/51691-micro-ondes-encastrable-verre-noir-inox-bosch.html",
+      "note": "BEL554MS0 exact : 5 499 DH, en stock."
+    },
+    "micro8": {
+      "url": "https://www.bosch-home.ma/fr/product/cuisson/micro-ondes/micro-ondes-encastrables/BFL7221B1",
+      "note": "BFL7221B1 exact : 9 999 MAD TTC. Justifie l’exception premium à la plage habituelle des micro-ondes."
+    },
+    "small": {
+      "url": "https://www.bosch-home.ma/fr/category/preparation-culinaire/",
+      "note": "Repères de positionnement : blender Bosch 1200 W 1 299 DH, bouilloire premium 899 DH. Petits modèles simples estimés individuellement en dessous."
+    },
+    "blender": {
+      "url": "https://www.bosch-home.ma/fr/category/preparation-culinaire/mini-blenders",
+      "note": "CleverMixx 299–599 DH, ErgoMaster 1000 W 999 DH, 1200 W 1 699 DH; références exactes du catalogue estimées selon accessoires."
+    },
+    "toaster": {
+      "url": "https://electromall.ma/produit/toaster-beko-tam-7321-i-950w-inox/",
+      "note": "TAM 7321 I exact : 490 MAD TTC; proposition commerciale arrondie à 499 DH."
+    },
+    "hob": {
+      "url": "https://www.maison-energy.com/table-vitroceramique-4-foyers-radiants-quicklight-dont-2-zones-o-20-cm-18-kw-bpv6420b.html",
+      "note": "Repère de type Brandt vitrocéramique; prix marocains estimés par nombre de zones, énergie et gamme. Pas de tarif Maroc exact vérifié."
+    },
+    "lgHob": {
+      "url": "https://www.lg.com/us/cooking-appliances/lg-cbgj3623s-gas-cooktop",
+      "note": "LG gaz premium 36 pouces; 30 pouces du catalogue estimé un cran en dessous. Import et variante locale à revoir."
+    },
+    "boschHob": {
+      "url": "https://www.castorama.fr/plaque-de-cuisson-a-induction-bosch-pie631fb1e-60-cm-4-foyers/4242002870281_CAFR.prd",
+      "note": "Modèle exact induction DirectSelect 4 zones; prix Maroc estimé, pas un devis local."
+    },
+    "fridge": {
+      "url": "https://www.bosch-home.ma/fr/category/refrigerateurs-et-congelateurs",
+      "note": "Repères locaux Bosch : armoire 8 999 DH, grands multi-portes 23 999–24 999 DH. Autres modèles estimés selon volume, froid et équipement."
+    },
+    "whirlpoolFridge": {
+      "url": "https://enandn.com/fr/multi-portes/1071-refrigerateur-americain-whirlpool-no-frost-wq9-b2l-ef.html",
+      "note": "WQ9 B2L EF local : 21 500 MAD; autres offres WQ9 B2L 19 999–21 399 DH. Prix commercial proposé 20 999 DH."
+    },
+    "lgTV": {
+      "url": "https://www.iris.ma/28342-tv-lg-55ur7800.html",
+      "note": "Famille LG 55UR7800 : 5 440 DH TTC, disponibilité sur demande. Suffixes/tailles et autres marques évalués séparément."
+    },
+    "qled": {
+      "url": "https://electroromanos.ma/product/tv-samsung-55p-qled-uhd-4k-55q80d/",
+      "note": "Famille Samsung Q80D 55 pouces : 8 099 DH; suffixe régional exact non confirmé."
+    },
+    "oled": {
+      "url": "https://primini.ma/prix/205821/televiseur-samsung-samsung-55-oled-4k-s90d-qa55s90dauxmv",
+      "note": "Repère secondaire famille S90D 55 pouces QA55S90DAUXMV dès 9 590 DH; différent du suffixe européen approuvé."
+    }
+  },
+  "rules": {
+    "ranges": {
+      "Aspirateur": [
+        700,
+        5500
+      ],
+      "Climatiseur": [
+        2500,
+        20000
+      ],
+      "Four": [
+        500,
+        16000
+      ],
+      "Lave-linge": [
+        2500,
+        11000
+      ],
+      "Lave-vaisselle": [
+        3500,
+        15000
+      ],
+      "Micro-ondes": [
+        800,
+        11000
+      ],
+      "Petit électroménager": [
+        150,
+        2000
+      ],
+      "Plaque de cuisson": [
+        500,
+        11000
+      ],
+      "Réfrigérateur": [
+        2500,
+        28000
+      ],
+      "Télévision": [
+        2200,
+        15000
+      ]
+    },
+    "chains": [
+      [
+        60,
+        4,
+        95
+      ],
+      [
+        34,
+        81
+      ],
+      [
+        38,
+        84
+      ],
+      [
+        4,
+        74,
+        84
+      ],
+      [
+        108,
+        60
+      ],
+      [
+        88,
+        4
+      ],
+      [
+        76,
+        17
+      ],
+      [
+        46,
+        130
+      ],
+      [
+        110,
+        27
+      ],
+      [
+        9,
+        139
+      ],
+      [
+        55,
+        133,
+        66
+      ],
+      [
+        96,
+        8
+      ],
+      [
+        57,
+        94,
+        47,
+        89
+      ],
+      [
+        120,
+        53
+      ],
+      [
+        138,
+        40,
+        22
+      ],
+      [
+        67,
+        135,
+        99
+      ],
+      [
+        118,
+        103,
+        134,
+        131,
+        5,
+        128
+      ],
+      [
+        42,
+        41,
+        45
+      ],
+      [
+        37,
+        26,
+        3
+      ],
+      [
+        59,
+        14,
+        147
+      ],
+      [
+        32,
+        132,
+        93
+      ],
+      [
+        98,
+        33
+      ],
+      [
+        51,
+        112
+      ],
+      [
+        72,
+        10,
+        124,
+        106
+      ],
+      [
+        123,
+        114
+      ],
+      [
+        149,
+        20
+      ],
+      [
+        109,
+        86,
+        23,
+        48,
+        58,
+        127,
+        79
+      ]
+    ]
+  },
+  "products": [
+    {
+      "id": 1,
+      "category": "Aspirateur",
+      "brand": "Toshiba",
+      "model": "VC-CF22A",
+      "name": "Toshiba VC-CF22A — Aspirateur traîneau cyclonique",
+      "currentPrice": 2440.52,
+      "proposedPrice": 1699,
+      "reason": "Compact cyclonique filaire 2,2 kg; au-dessus du traîneau basique, sous les balais premium.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 8,
+      "category": "Aspirateur",
+      "brand": "Brandt",
+      "model": "ASTAS3RMW",
+      "name": "Brandt ASTAS3RMW — Aspirateur traîneau avec sac",
+      "currentPrice": 9856.64,
+      "proposedPrice": 1899,
+      "reason": "Traîneau 3 L HEPA 13, 69 dB et rayon 12 m; prime sur ASTAS3B.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 47,
+      "category": "Aspirateur",
+      "brand": "Whirlpool",
+      "model": "VS2511",
+      "name": "Whirlpool VS2511 — Aspirateur balai 2-en-1 sans fil",
+      "currentPrice": 8587.38,
+      "proposedPrice": 2499,
+      "reason": "Balai lithium 25,2 V, 50 min et accessoires UV; milieu de gamme supérieur.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 53,
+      "category": "Aspirateur",
+      "brand": "Toshiba",
+      "model": "VC-CLX73",
+      "name": "Toshiba VC-CLX73 — Aspirateur balai sans fil cyclonique",
+      "currentPrice": 10321.44,
+      "proposedPrice": 4499,
+      "reason": "Balai japonais léger haut de gamme, batterie amovible; prime sur VC-CLS13, import à revoir.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 57,
+      "category": "Aspirateur",
+      "brand": "Whirlpool",
+      "model": "VS1405",
+      "name": "Whirlpool VS1405 — Aspirateur balai 2-en-1 sans fil",
+      "currentPrice": 7207.03,
+      "proposedPrice": 1299,
+      "reason": "Ancien balai NiMH 14,4 V; nettement sous le VS2511 lithium.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 69,
+      "category": "Aspirateur",
+      "brand": "Samsung",
+      "model": "VC18M2120SB/SG",
+      "name": "Samsung VC18M2120SB/SG — Aspirateur traîneau sans sac VC2100M",
+      "currentPrice": 6913.74,
+      "proposedPrice": 1199,
+      "reason": "Traîneau sans sac 1,5 L 1800 W; positionnement grand public, pas premium.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 89,
+      "category": "Aspirateur",
+      "brand": "Bosch",
+      "model": "BCS711XXL",
+      "name": "Bosch BCS711XXL — Aspirateur balai sans fil Unlimited 7",
+      "currentPrice": 8990.8,
+      "proposedPrice": 4299,
+      "reason": "Unlimited 7 standard; sous le ProAnimal marocain à 4 999 DH; variante XXL estimée.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 94,
+      "category": "Aspirateur",
+      "brand": "Brandt",
+      "model": "ASB30R",
+      "name": "Brandt ASB30R — Aspirateur balai 2-en-1 sans fil",
+      "currentPrice": 11446.72,
+      "proposedPrice": 2299,
+      "reason": "Balai lithium 25,2 V 48 min; proche du VS2511, bien sous Unlimited 7.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 96,
+      "category": "Aspirateur",
+      "brand": "Brandt",
+      "model": "ASTAS3B",
+      "name": "Brandt ASTAS3B — Aspirateur traîneau avec sac",
+      "currentPrice": 7084.58,
+      "proposedPrice": 1399,
+      "reason": "Traîneau 3 L HEPA 12; gamme inférieure à ASTAS3RMW.",
+      "sourceKey": "brandtVac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 120,
+      "category": "Aspirateur",
+      "brand": "Toshiba",
+      "model": "VC-CLS13",
+      "name": "Toshiba VC-CLS13 — Aspirateur balai sans fil compact",
+      "currentPrice": 7105.66,
+      "proposedPrice": 2999,
+      "reason": "Balai compact 1,2 kg 32 min; sous le VC-CLX73 plus évolué; import à revoir.",
+      "sourceKey": "vac",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 21,
+      "category": "Climatiseur",
+      "brand": "Toshiba",
+      "model": "RAS-107SKV-E5",
+      "name": "Toshiba RAS-107SKV-E5 — Climatiseur split",
+      "currentPrice": 1952.17,
+      "proposedPrice": 4999,
+      "reason": "Split Toshiba ancien; estimation de gamme compacte, puissance/ensemble vendu à confirmer.",
+      "sourceKey": "ac",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 22,
+      "category": "Climatiseur",
+      "brand": "Bosch",
+      "model": "CL3000i-Set 70 WE",
+      "name": "Bosch CL3000i-Set 70 WE — Climatiseur split",
+      "currentPrice": 10588.2,
+      "proposedPrice": 14999,
+      "reason": "Ensemble Bosch 7 kW/24 000 BTU Inverter; prime sur le Whirlpool 18 000 BTU.",
+      "sourceKey": "boschAC",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 40,
+      "category": "Climatiseur",
+      "brand": "Whirlpool",
+      "model": "SPIW418A1",
+      "name": "Whirlpool SPIW418A1 — Climatiseur split",
+      "currentPrice": 9373.04,
+      "proposedPrice": 6999,
+      "reason": "Offre locale du SPIW418A1 18 000 BTU à 6 999 DH, actuellement épuisée.",
+      "sourceKey": "acExact",
+      "reviewRequired": false,
+      "reviewPriority": "none",
+      "basis": "exact-local-offer"
+    },
+    {
+      "id": 67,
+      "category": "Climatiseur",
+      "brand": "Brandt",
+      "model": "CLIM20LED",
+      "name": "Brandt CLIM20LED — Climatiseur mobile",
+      "currentPrice": 4138.28,
+      "proposedPrice": 2999,
+      "reason": "Mobile monobloc Brandt 2,6 kW; entrée de gamme, sous les mobiles plus puissants.",
+      "sourceKey": "brandtAC",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 82,
+      "category": "Climatiseur",
+      "brand": "LG",
+      "model": "LP1025WHSM",
+      "name": "LG LP1025WHSM — Climatiseur mobile",
+      "currentPrice": 5119.24,
+      "proposedPrice": 6999,
+      "reason": "Mobile LG chaud/froid connecté; estimation premium, variante américaine à revoir.",
+      "sourceKey": "lgAC",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 99,
+      "category": "Climatiseur",
+      "brand": "Whirlpool",
+      "model": "PACF212CO W",
+      "name": "Whirlpool PACF212CO W — Climatiseur mobile",
+      "currentPrice": 7656.97,
+      "proposedPrice": 4499,
+      "reason": "Mobile Whirlpool PACF212CO W; milieu de gamme, au-dessus du petit Brandt.",
+      "sourceKey": "ac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 135,
+      "category": "Climatiseur",
+      "brand": "Whirlpool",
+      "model": "PACHW2900CO",
+      "name": "Whirlpool PACHW2900CO — Climatiseur mobile",
+      "currentPrice": 4931.13,
+      "proposedPrice": 3999,
+      "reason": "Mobile Whirlpool PACHW2900CO; estimation intermédiaire, sous le PACF212.",
+      "sourceKey": "ac",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 138,
+      "category": "Climatiseur",
+      "brand": "Whirlpool",
+      "model": "SPIW412A1",
+      "name": "Whirlpool SPIW412A1 — Climatiseur split",
+      "currentPrice": 6853.77,
+      "proposedPrice": 5799,
+      "reason": "Split Whirlpool 12 000 BTU; repère local 5 799 DH, inférieur au 18 000 BTU.",
+      "sourceKey": "ac12",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 5,
+      "category": "Four",
+      "brand": "Samsung",
+      "model": "NV7B4430ZAB/U1",
+      "name": "Samsung NV7B4430ZAB/U1 — Four électrique encastrable",
+      "currentPrice": 4512.68,
+      "proposedPrice": 7499,
+      "reason": "Four encastrable Samsung Dual Cook pyrolyse; au-dessus du NV7B41301AS.",
+      "sourceKey": "samsungOven",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 12,
+      "category": "Four",
+      "brand": "Brandt",
+      "model": "BOP2112X",
+      "name": "Brandt BOP2112X — Four électrique encastrable",
+      "currentPrice": 3665.67,
+      "proposedPrice": 5499,
+      "reason": "Four encastrable Brandt pyrolyse; milieu de gamme, supérieur au posable.",
+      "sourceKey": "ovens",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 103,
+      "category": "Four",
+      "brand": "Toshiba",
+      "model": "EB-T500APW",
+      "name": "Toshiba EB-T500APW — Four électrique posable",
+      "currentPrice": 11273.68,
+      "proposedPrice": 1799,
+      "reason": "Four posable Toshiba EB-T500APW; estimation grand format, pas tarif encastrable premium.",
+      "sourceKey": "ovens",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 118,
+      "category": "Four",
+      "brand": "Siera",
+      "model": "KF3220",
+      "name": "Siera KF3220 — Four électrique posable",
+      "currentPrice": 3100.09,
+      "proposedPrice": 649,
+      "reason": "Four Siera 32 L 1420 W à thermostat simple; entrée de gamme locale.",
+      "sourceKey": "sieraOven",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 128,
+      "category": "Four",
+      "brand": "LG",
+      "model": "WSED7665B",
+      "name": "LG WSED7665B — Four électrique encastrable",
+      "currentPrice": 3937.76,
+      "proposedPrice": 13999,
+      "reason": "LG InstaView 76 L vapeur/pyrolyse; véritable encastrable premium, prix import estimé.",
+      "sourceKey": "lgOven",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 131,
+      "category": "Four",
+      "brand": "Samsung",
+      "model": "NV7B41301AS/U1",
+      "name": "Samsung NV7B41301AS/U1 — Four électrique encastrable",
+      "currentPrice": 1472.27,
+      "proposedPrice": 5999,
+      "reason": "Four encastrable Samsung; sous le Dual Cook NV7B4430 et au-dessus du Beko.",
+      "sourceKey": "ovens",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 134,
+      "category": "Four",
+      "brand": "Beko",
+      "model": "BBIE17300BMP",
+      "name": "Beko BBIE17300BMP — Four électrique encastrable",
+      "currentPrice": 1215.77,
+      "proposedPrice": 3999,
+      "reason": "Four encastrable Beko 72 L; entrée/milieu de gamme, au-dessus des posables.",
+      "sourceKey": "bekoOven",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 17,
+      "category": "Lave-linge",
+      "brand": "Beko",
+      "model": "BM3WFU410415W",
+      "name": "Beko BM3WFU410415W — Lave-linge 10 kg",
+      "currentPrice": 6148.52,
+      "proposedPrice": 4999,
+      "reason": "Frontal Beko 10 kg; prime de capacité sur le WTE7636X0 7 kg.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 18,
+      "category": "Lave-linge",
+      "brand": "LG",
+      "model": "F4Y2TYG6P",
+      "name": "LG F4Y2TYG6P — Lave-linge 8 kg",
+      "currentPrice": 11645.17,
+      "proposedPrice": 4299,
+      "reason": "Frontal LG 8 kg; milieu de gamme, repères LG locaux autour de 3 899–5 599 DH.",
+      "sourceKey": "lgWash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 24,
+      "category": "Lave-linge",
+      "brand": "Brandt",
+      "model": "WFB103QW",
+      "name": "Brandt WFB103QW — Lave-linge 10 kg",
+      "currentPrice": 1660.66,
+      "proposedPrice": 4699,
+      "reason": "Frontal Brandt 10 kg; familial milieu de gamme, légèrement sous Beko 10 kg.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 27,
+      "category": "Lave-linge",
+      "brand": "Toshiba",
+      "model": "TW-BJ90S2ZA(SK)",
+      "name": "Toshiba TW-BJ90S2ZA(SK) — Lave-linge 8 kg",
+      "currentPrice": 11898.22,
+      "proposedPrice": 4499,
+      "reason": "Frontal Toshiba 8 kg; milieu de gamme, supérieur au Toshiba top 8 kg.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 46,
+      "category": "Lave-linge",
+      "brand": "Bosch",
+      "model": "WAN28170GB",
+      "name": "Bosch WAN28170GB — Lave-linge 7 kg",
+      "currentPrice": 7548.86,
+      "proposedPrice": 5299,
+      "reason": "Bosch frontal 7 kg; prime de marque modérée, sous le Bosch 10 kg.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 63,
+      "category": "Lave-linge",
+      "brand": "Samsung",
+      "model": "WW10H9210EW",
+      "name": "Samsung WW10H9210EW — Lave-linge 10 kg",
+      "currentPrice": 4623.57,
+      "proposedPrice": 8499,
+      "reason": "Samsung WW10H9210EW 10 kg haut de gamme ancien; prime justifiée, disponibilité à revoir.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 64,
+      "category": "Lave-linge",
+      "brand": "Siera",
+      "model": "T1049 S 8K",
+      "name": "Siera T1049 S 8K — Lave-linge 8 kg",
+      "currentPrice": 9337.22,
+      "proposedPrice": 3199,
+      "reason": "Siera T1049 S 8 kg; offres locales proches de 3 149–3 220 DH.",
+      "sourceKey": "sieraWash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 76,
+      "category": "Lave-linge",
+      "brand": "Beko",
+      "model": "WTE7636X0",
+      "name": "Beko WTE7636X0 — Lave-linge 7 kg",
+      "currentPrice": 8039.12,
+      "proposedPrice": 3599,
+      "reason": "Beko frontal 7 kg; entrée/milieu de gamme, sous les 8–10 kg comparables.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 110,
+      "category": "Lave-linge",
+      "brand": "Toshiba",
+      "model": "AW-8DHB6(W)",
+      "name": "Toshiba AW-8DHB6(W) — Lave-linge 8 kg",
+      "currentPrice": 11791.11,
+      "proposedPrice": 3299,
+      "reason": "Toshiba top 8 kg; plus simple que le frontal Toshiba TW-BJ90.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 130,
+      "category": "Lave-linge",
+      "brand": "Bosch",
+      "model": "WGA2520XEG",
+      "name": "Bosch WGA2520XEG — Lave-linge 10 kg",
+      "currentPrice": 4250.14,
+      "proposedPrice": 6999,
+      "reason": "Bosch 10 kg WGA2520; sous le 10 kg i-DOS local à 8 599 DH.",
+      "sourceKey": "wash",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 9,
+      "category": "Lave-vaisselle",
+      "brand": "Samsung",
+      "model": "DMS300TRS/XFA",
+      "name": "Samsung DMS300TRS/XFA — Lave-vaisselle 12 couverts",
+      "currentPrice": 1970,
+      "proposedPrice": 4499,
+      "reason": "Samsung 12 couverts ancien; tarif intermédiaire, sous le 14 couverts Samsung.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 13,
+      "category": "Lave-vaisselle",
+      "brand": "Whirlpool",
+      "model": "WDP540HAMZ",
+      "name": "Whirlpool WDP540HAMZ — Lave-vaisselle 12 couverts",
+      "currentPrice": 6502.53,
+      "proposedPrice": 6499,
+      "reason": "Whirlpool encastré marché américain; estimation 12 couverts, import/variante à revoir.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 28,
+      "category": "Lave-vaisselle",
+      "brand": "Beko",
+      "model": "DEN28420GB",
+      "name": "Beko DEN28420GB — Lave-vaisselle 14 couverts",
+      "currentPrice": 10121.02,
+      "proposedPrice": 5999,
+      "reason": "Beko 14 couverts finition noire; milieu de gamme, sous Bosch premium.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 30,
+      "category": "Lave-vaisselle",
+      "brand": "Whirlpool",
+      "model": "W2F HKD624",
+      "name": "Whirlpool W2F HKD624 — Lave-vaisselle 14 couverts",
+      "currentPrice": 3059.25,
+      "proposedPrice": 4999,
+      "reason": "Whirlpool 14 couverts gamme standard; inférieur au Beko mieux positionné.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 55,
+      "category": "Lave-vaisselle",
+      "brand": "Bosch",
+      "model": "SMV25BX03R",
+      "name": "Bosch SMV25BX03R — Lave-vaisselle intégrable 12 couverts",
+      "currentPrice": 11193.07,
+      "proposedPrice": 6999,
+      "reason": "Bosch intégrable Série 2; surcoût d'encastrement, inférieur à la Série 8.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 66,
+      "category": "Lave-vaisselle",
+      "brand": "Bosch",
+      "model": "SMS8YCI01E",
+      "name": "Bosch SMS8YCI01E — Lave-vaisselle 14 couverts",
+      "currentPrice": 8618.92,
+      "proposedPrice": 12999,
+      "reason": "Bosch Série 8 14 couverts Zeolith; prime premium sur les séries 2/4.",
+      "sourceKey": "boschDish8",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 71,
+      "category": "Lave-vaisselle",
+      "brand": "Samsung",
+      "model": "DW60R2014AP/AC",
+      "name": "Samsung DW60R2014AP/AC — Lave-vaisselle intégrable 12 couverts",
+      "currentPrice": 6726.55,
+      "proposedPrice": 5999,
+      "reason": "Samsung intégrable 12 couverts; prime sur le Samsung pose libre ancien.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 133,
+      "category": "Lave-vaisselle",
+      "brand": "Bosch",
+      "model": "SMS4IVI01P",
+      "name": "Bosch SMS4IVI01P — Lave-vaisselle 12 couverts",
+      "currentPrice": 6690.7,
+      "proposedPrice": 7499,
+      "reason": "Bosch Série 4 12 couverts; milieu/supérieur, nettement sous Série 8.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 139,
+      "category": "Lave-vaisselle",
+      "brand": "Samsung",
+      "model": "DW60M5070FS/SG",
+      "name": "Samsung DW60M5070FS/SG — Lave-vaisselle 14 couverts",
+      "currentPrice": 2011.56,
+      "proposedPrice": 6499,
+      "reason": "Samsung 14 couverts; familial supérieur, au-dessus du DMS300 12 couverts.",
+      "sourceKey": "dish",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 2,
+      "category": "Micro-ondes",
+      "brand": "Bosch",
+      "model": "FEL053MS2",
+      "name": "Bosch FEL053MS2 — Micro-ondes gril",
+      "currentPrice": 3342.66,
+      "proposedPrice": 1999,
+      "reason": "Bosch micro-ondes gril 25 L pose libre; sous le Bosch encastrable.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 3,
+      "category": "Micro-ondes",
+      "brand": "LG",
+      "model": "MH8265CPW",
+      "name": "LG MH8265CPW — Micro-ondes gril",
+      "currentPrice": 10823.19,
+      "proposedPrice": 2799,
+      "reason": "LG grand micro-ondes gril NeoChef; prime de capacité/technologie sur le solo.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 14,
+      "category": "Micro-ondes",
+      "brand": "Bosch",
+      "model": "BEL554MS0",
+      "name": "Bosch BEL554MS0 — Micro-ondes gril encastrable",
+      "currentPrice": 11070.64,
+      "proposedPrice": 5499,
+      "reason": "Modèle exact BEL554MS0 affiché à 5 499 DH chez Tangerois.",
+      "sourceKey": "microExact",
+      "reviewRequired": false,
+      "reviewPriority": "none",
+      "basis": "exact-local-offer"
+    },
+    {
+      "id": 26,
+      "category": "Micro-ondes",
+      "brand": "Brandt",
+      "model": "GE2626S",
+      "name": "Brandt GE2626S — Micro-ondes gril",
+      "currentPrice": 3085.43,
+      "proposedPrice": 1699,
+      "reason": "Brandt gril 26 L; milieu de gamme pose libre.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 37,
+      "category": "Micro-ondes",
+      "brand": "Beko",
+      "model": "MGC20100B1",
+      "name": "Beko MGC20100B1 — Micro-ondes gril",
+      "currentPrice": 5953.24,
+      "proposedPrice": 1199,
+      "reason": "Beko gril compact 20 L; entrée de gamme, sous les grands grils.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 41,
+      "category": "Micro-ondes",
+      "brand": "Samsung",
+      "model": "MS23F300EEW",
+      "name": "Samsung MS23F300EEW — Micro-ondes solo",
+      "currentPrice": 1450.76,
+      "proposedPrice": 1299,
+      "reason": "Samsung solo 23 L; modèle simple, nettement sous MG30T5018 gril.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 42,
+      "category": "Micro-ondes",
+      "brand": "Toshiba",
+      "model": "ML-EM23P(SS)",
+      "name": "Toshiba ML-EM23P(SS) — Micro-ondes solo",
+      "currentPrice": 4529.77,
+      "proposedPrice": 1099,
+      "reason": "Toshiba solo 23 L; entrée/milieu de gamme, sans prime de gril.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 45,
+      "category": "Micro-ondes",
+      "brand": "Samsung",
+      "model": "MG30T5018CK/SP",
+      "name": "Samsung MG30T5018CK/SP — Micro-ondes gril",
+      "currentPrice": 10130.42,
+      "proposedPrice": 2299,
+      "reason": "Samsung gril 30 L; prime de volume/fonctions sur le solo 23 L.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 59,
+      "category": "Micro-ondes",
+      "brand": "Brandt",
+      "model": "BKS7131LX",
+      "name": "Brandt BKS7131LX — Micro-ondes solo encastrable",
+      "currentPrice": 7729.58,
+      "proposedPrice": 3999,
+      "reason": "Brandt solo encastrable; prime d'intégration, sous le Bosch gril encastrable.",
+      "sourceKey": "micro",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 147,
+      "category": "Micro-ondes",
+      "brand": "Bosch",
+      "model": "BFL7221B1",
+      "name": "Bosch BFL7221B1 — Micro-ondes solo encastrable",
+      "currentPrice": 9628.75,
+      "proposedPrice": 9999,
+      "reason": "Bosch Maroc vend le modèle exact Série 8 à 9 999 DH; exception premium documentée.",
+      "sourceKey": "micro8",
+      "reviewRequired": false,
+      "reviewPriority": "none",
+      "basis": "exact-local-offer"
+    },
+    {
+      "id": 32,
+      "category": "Petit électroménager",
+      "brand": "Toshiba",
+      "model": "KT-17SH1NMY",
+      "name": "Toshiba KT-17SH1NMY — Bouilloire électrique 1,7 L",
+      "currentPrice": 4077.84,
+      "proposedPrice": 299,
+      "reason": "Bouilloire Toshiba inox simple 1,7 L; premier niveau de la gamme Toshiba.",
+      "sourceKey": "small",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 33,
+      "category": "Petit électroménager",
+      "brand": "Bosch",
+      "model": "MSM6M623GB",
+      "name": "Bosch MSM6M623GB — Mixeur plongeant Série 6 1000 W",
+      "currentPrice": 11998.43,
+      "proposedPrice": 1299,
+      "reason": "Bosch Série 6 1000 W avec accessoires; entre ErgoMaster local 999 et 1 699 DH.",
+      "sourceKey": "blender",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 51,
+      "category": "Petit électroménager",
+      "brand": "Beko",
+      "model": "TAM 7321 I",
+      "name": "Beko TAM 7321 I — Grille-pain 2 fentes",
+      "currentPrice": 7431.4,
+      "proposedPrice": 499,
+      "reason": "Beko TAM 7321 I 2 fentes inox; proche de l'offre locale exacte à 490 DH.",
+      "sourceKey": "toaster",
+      "reviewRequired": false,
+      "reviewPriority": "none",
+      "basis": "exact-local-offer"
+    },
+    {
+      "id": 93,
+      "category": "Petit électroménager",
+      "brand": "Toshiba",
+      "model": "KT-17DR1NMY",
+      "name": "Toshiba KT-17DR1NMY — Bouilloire électrique double paroi 1,7 L",
+      "currentPrice": 5988.31,
+      "proposedPrice": 349,
+      "reason": "Bouilloire Toshiba 1,7 L double paroi; faible prime sur KT-17SH1NMY.",
+      "sourceKey": "small",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 98,
+      "category": "Petit électroménager",
+      "brand": "Bosch",
+      "model": "MSM2610BG",
+      "name": "Bosch MSM2610BG — Mixeur plongeant CleverMixx",
+      "currentPrice": 3623.42,
+      "proposedPrice": 399,
+      "reason": "Bosch CleverMixx simple; cohérent avec les mixeurs Bosch locaux 299–599 DH.",
+      "sourceKey": "blender",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 112,
+      "category": "Petit électroménager",
+      "brand": "Bosch",
+      "model": "TAT3P420",
+      "name": "Bosch TAT3P420 — Grille-pain DesignLine 2 fentes",
+      "currentPrice": 5386.77,
+      "proposedPrice": 599,
+      "reason": "Bosch DesignLine inox 2 fentes; prime modérée sur Beko, pas prix gros électroménager.",
+      "sourceKey": "small",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 132,
+      "category": "Petit électroménager",
+      "brand": "Toshiba",
+      "model": "KT-15PS1VME(K)",
+      "name": "Toshiba KT-15PS1VME(K) — Bouilloire électrique double paroi 1,5 L",
+      "currentPrice": 5012.92,
+      "proposedPrice": 329,
+      "reason": "Bouilloire Toshiba double paroi 1,5 L; légèrement sous le 1,7 L double paroi.",
+      "sourceKey": "small",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 136,
+      "category": "Petit électroménager",
+      "brand": "Brandt",
+      "model": "BO1702C",
+      "name": "Brandt BO1702C — Bouilloire électrique 1,7 L",
+      "currentPrice": 1463.82,
+      "proposedPrice": 349,
+      "reason": "Bouilloire Brandt 1,7 L finition crème; gamme standard, proche de Toshiba.",
+      "sourceKey": "small",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 141,
+      "category": "Petit électroménager",
+      "brand": "Toshiba",
+      "model": "BL-60PHNMY",
+      "name": "Toshiba BL-60PHNMY — Blender 1,5 L",
+      "currentPrice": 1804.54,
+      "proposedPrice": 499,
+      "reason": "Blender Toshiba 600 W 1,5 L avec moulin; sous les blenders Bosch 1200 W.",
+      "sourceKey": "small",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 10,
+      "category": "Plaque de cuisson",
+      "brand": "Brandt",
+      "model": "BPV6420B",
+      "name": "Brandt BPV6420B — Plaque vitrocéramique 60 cm 4 foyers",
+      "currentPrice": 11551.16,
+      "proposedPrice": 2999,
+      "reason": "Vitrocéramique Brandt 4 zones 60 cm; sous une induction 4 zones comparable.",
+      "sourceKey": "hob",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 20,
+      "category": "Plaque de cuisson",
+      "brand": "LG",
+      "model": "CBGJ3623S",
+      "name": "LG CBGJ3623S — Plaque à gaz 36″ 5 foyers",
+      "currentPrice": 2002.46,
+      "proposedPrice": 9499,
+      "reason": "LG gaz large 36 pouces 5 brûleurs UltraHeat/fonte; premium import, pas gaz basique.",
+      "sourceKey": "lgHob",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 72,
+      "category": "Plaque de cuisson",
+      "brand": "Brandt",
+      "model": "BPV6320B",
+      "name": "Brandt BPV6320B — Plaque vitrocéramique 60 cm 3 foyers",
+      "currentPrice": 10114.69,
+      "proposedPrice": 2799,
+      "reason": "Vitrocéramique Brandt 3 zones; faible écart sous BPV6420B 4 zones.",
+      "sourceKey": "hob",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 106,
+      "category": "Plaque de cuisson",
+      "brand": "Bosch",
+      "model": "PIE631FB1E",
+      "name": "Bosch PIE631FB1E — Plaque à induction 60 cm",
+      "currentPrice": 2643.14,
+      "proposedPrice": 5499,
+      "reason": "Bosch induction Série 6 4 zones DirectSelect; prime sur vitrocéramique et Samsung simple.",
+      "sourceKey": "boschHob",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 114,
+      "category": "Plaque de cuisson",
+      "brand": "Beko",
+      "model": "HIC 64402 T",
+      "name": "Beko HIC 64402 T — Plaque vitrocéramique 60 cm",
+      "currentPrice": 9629.28,
+      "proposedPrice": 2499,
+      "reason": "Beko vitrocéramique 4 zones; entrée/milieu de gamme, sous Brandt.",
+      "sourceKey": "hob",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 117,
+      "category": "Plaque de cuisson",
+      "brand": "Whirlpool",
+      "model": "WHG75R522W2XBGDZ",
+      "name": "Whirlpool WHG75R522W2XBGDZ — Plaque à gaz 75 cm 5 foyers",
+      "currentPrice": 9010.83,
+      "proposedPrice": 3999,
+      "reason": "Whirlpool gaz 75 cm 5 brûleurs avec wok; milieu de gamme supérieur.",
+      "sourceKey": "hob",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 123,
+      "category": "Plaque de cuisson",
+      "brand": "Toshiba",
+      "model": "IC-20S1UPH",
+      "name": "Toshiba IC-20S1UPH — Plaque à induction portable 2 000 W",
+      "currentPrice": 2503.52,
+      "proposedPrice": 699,
+      "reason": "Toshiba induction portable 1 zone 2000 W; nettement sous encastrables 4 zones.",
+      "sourceKey": "hob",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 124,
+      "category": "Plaque de cuisson",
+      "brand": "Samsung",
+      "model": "NZ64M3NM1BB/UR",
+      "name": "Samsung NZ64M3NM1BB/UR — Plaque à induction 60 cm 4 foyers",
+      "currentPrice": 11072.36,
+      "proposedPrice": 4499,
+      "reason": "Samsung induction 60 cm 4 zones; milieu de gamme, sous Bosch DirectSelect.",
+      "sourceKey": "hob",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 149,
+      "category": "Plaque de cuisson",
+      "brand": "LG",
+      "model": "CBGJ3023S",
+      "name": "LG CBGJ3023S — Plaque à gaz 30″ 5 foyers",
+      "currentPrice": 1897.72,
+      "proposedPrice": 8499,
+      "reason": "LG gaz 30 pouces 5 brûleurs premium import; sous le 36 pouces équivalent.",
+      "sourceKey": "lgHob",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 23,
+      "category": "Réfrigérateur",
+      "brand": "Toshiba",
+      "model": "GR-RB449WE-PMJ(06)",
+      "name": "Toshiba GR-RB449WE-PMJ(06) — Réfrigérateur combiné 338 L",
+      "currentPrice": 8817.24,
+      "proposedPrice": 5999,
+      "reason": "Toshiba combiné No Frost inverter 338 L; milieu de gamme, sous Bosch 326 L.",
+      "sourceKey": "fridge",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 29,
+      "category": "Réfrigérateur",
+      "brand": "Whirlpool",
+      "model": "SW8 AM2Q X 2",
+      "name": "Whirlpool SW8 AM2Q X 2 — Réfrigérateur 1 porte pose libre",
+      "currentPrice": 11313.55,
+      "proposedPrice": 6999,
+      "reason": "Whirlpool armoire 1 porte grand format; supérieur au petit 2 portes Brandt.",
+      "sourceKey": "fridge",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 48,
+      "category": "Réfrigérateur",
+      "brand": "Bosch",
+      "model": "KGN36VLEAG",
+      "name": "Bosch KGN36VLEAG — Réfrigérateur combiné No Frost 326 L",
+      "currentPrice": 8439.03,
+      "proposedPrice": 7999,
+      "reason": "Bosch combiné 326 L No Frost; cohérent avec Bosch 60 cm local à 7 999 DH.",
+      "sourceKey": "fridge",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 58,
+      "category": "Réfrigérateur",
+      "brand": "Beko",
+      "model": "GN163241XBN",
+      "name": "Beko GN163241XBN — Réfrigérateur américain Side-by-Side 91 cm",
+      "currentPrice": 1237.22,
+      "proposedPrice": 11999,
+      "reason": "Beko américain 91 cm No Frost inverter; grande capacité, inférieur à Bosch américain.",
+      "sourceKey": "fridge",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 79,
+      "category": "Réfrigérateur",
+      "brand": "Bosch",
+      "model": "KAD93ABEP",
+      "name": "Bosch KAD93ABEP — Réfrigérateur américain Side-by-Side Total No Frost",
+      "currentPrice": 3578.66,
+      "proposedPrice": 22999,
+      "reason": "Bosch américain 562 L eau/glace; premium, proche des grands Bosch locaux 23–25 kDH.",
+      "sourceKey": "fridge",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 86,
+      "category": "Réfrigérateur",
+      "brand": "Brandt",
+      "model": "BFC8611EX",
+      "name": "Brandt BFC8611EX — Réfrigérateur combiné Fast No Frost 327 L",
+      "currentPrice": 11526.76,
+      "proposedPrice": 5499,
+      "reason": "Brandt combiné No Frost 327 L; milieu de gamme, sous Toshiba inverter et Bosch.",
+      "sourceKey": "fridge",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 109,
+      "category": "Réfrigérateur",
+      "brand": "Brandt",
+      "model": "BLT5510EW",
+      "name": "Brandt BLT5510EW — Réfrigérateur 2 portes 55 cm",
+      "currentPrice": 912.17,
+      "proposedPrice": 3299,
+      "reason": "Brandt petit 2 portes 55 cm; entrée de gamme, capacité exacte à confirmer.",
+      "sourceKey": "fridge",
+      "reviewRequired": true,
+      "reviewPriority": "high",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 127,
+      "category": "Réfrigérateur",
+      "brand": "Whirlpool",
+      "model": "WQ9 B2L EF",
+      "name": "Whirlpool WQ9 B2L EF — Réfrigérateur américain multi-portes",
+      "currentPrice": 1667.55,
+      "proposedPrice": 20999,
+      "reason": "Whirlpool multi-portes; offres marocaines WQ9 B2L autour de 19 999–21 500 DH.",
+      "sourceKey": "whirlpoolFridge",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 4,
+      "category": "Télévision",
+      "brand": "LG",
+      "model": "55UR78006LK",
+      "name": "LG 55UR78006LK — Téléviseur LED UHD 4K 55″",
+      "currentPrice": 8171.23,
+      "proposedPrice": 4999,
+      "reason": "LG UR78 LED 55 pouces; repère local 55UR7800 à 5 440 DH, suffixe estimé.",
+      "sourceKey": "lgTV",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 34,
+      "category": "Télévision",
+      "brand": "Samsung",
+      "model": "TU43DU7175UXXC",
+      "name": "Samsung TU43DU7175UXXC — Téléviseur Crystal UHD 4K 43″",
+      "currentPrice": 4398.64,
+      "proposedPrice": 3499,
+      "reason": "Samsung Crystal UHD 43 pouces 50 Hz; entrée de gamme 4K, sous le 65 pouces.",
+      "sourceKey": "lgTV",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 38,
+      "category": "Télévision",
+      "brand": "Samsung",
+      "model": "TQ48S90DAEXXC",
+      "name": "Samsung TQ48S90DAEXXC — Téléviseur OLED 4K 48″",
+      "currentPrice": 5844.29,
+      "proposedPrice": 9499,
+      "reason": "Samsung S90D OLED 48 pouces; premium, sous S90D 55 pouces.",
+      "sourceKey": "oled",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 60,
+      "category": "Télévision",
+      "brand": "LG",
+      "model": "43UR78006LK",
+      "name": "LG 43UR78006LK — Téléviseur LED UHD 4K 43″",
+      "currentPrice": 4863.43,
+      "proposedPrice": 3499,
+      "reason": "LG UR78 LED 43 pouces; même gamme que 55/65 pouces, prix progressif.",
+      "sourceKey": "lgTV",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 74,
+      "category": "Télévision",
+      "brand": "Samsung",
+      "model": "TQ55Q80DATXXC",
+      "name": "Samsung TQ55Q80DATXXC — Téléviseur QLED Smart TV 4K 55″",
+      "currentPrice": 9731.02,
+      "proposedPrice": 8999,
+      "reason": "Samsung Q80D QLED Full Array 55 pouces; offre locale famille à 8 099 DH, sous OLED.",
+      "sourceKey": "qled",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 81,
+      "category": "Télévision",
+      "brand": "Samsung",
+      "model": "TU65DU7175UXXC",
+      "name": "Samsung TU65DU7175UXXC — Téléviseur Crystal UHD 4K 65″",
+      "currentPrice": 9959.12,
+      "proposedPrice": 6499,
+      "reason": "Samsung Crystal UHD 65 pouces; prime de taille sur 43 pouces, sous QLED/OLED.",
+      "sourceKey": "lgTV",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 84,
+      "category": "Télévision",
+      "brand": "Samsung",
+      "model": "TQ55S90DAEXXC",
+      "name": "Samsung TQ55S90DAEXXC — Téléviseur OLED 4K 55″",
+      "currentPrice": 6006.39,
+      "proposedPrice": 10999,
+      "reason": "Samsung S90D OLED 55 pouces; repère famille Maroc dès 9 590 DH; suffixe européen estimé.",
+      "sourceKey": "oled",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 88,
+      "category": "Télévision",
+      "brand": "Brandt",
+      "model": "BA55H600A",
+      "name": "Brandt BA55H600A — Téléviseur Android UHD 4K 55″",
+      "currentPrice": 6765.18,
+      "proposedPrice": 3799,
+      "reason": "Brandt LED Android 55 pouces; positionnement inférieur au LG 55 pouces.",
+      "sourceKey": "lgTV",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 95,
+      "category": "Télévision",
+      "brand": "LG",
+      "model": "65UR78006LK",
+      "name": "LG 65UR78006LK — Téléviseur LED UHD 4K 65″",
+      "currentPrice": 10750.31,
+      "proposedPrice": 6499,
+      "reason": "LG UR78 LED 65 pouces; supérieur au 55 pouces équivalent, sous OLED 48/55.",
+      "sourceKey": "lgTV",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    },
+    {
+      "id": 108,
+      "category": "Télévision",
+      "brand": "Beko",
+      "model": "B43M D 790 B",
+      "name": "Beko B43M D 790 B — Téléviseur Smart LED UHD 4K 43″",
+      "currentPrice": 2706.98,
+      "proposedPrice": 2799,
+      "reason": "Beko LED Android 43 pouces; entrée de gamme, sous LG/Samsung 43 pouces.",
+      "sourceKey": "lgTV",
+      "reviewRequired": true,
+      "reviewPriority": "normal",
+      "basis": "estimated-Morocco-price"
+    }
+  ]
+}

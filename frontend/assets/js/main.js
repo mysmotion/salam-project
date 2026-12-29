@@ -12,21 +12,30 @@
   — coherent avec la contrainte "JavaScript vanilla" du projet.
 */
 
-import { initNavbar } from './modules/navbar.js';
-import { initProductActions } from './modules/productActions.js';
-import { initSiteEnhancements } from './modules/siteEnhancements.js';
+import { initNavbar } from './modules/navbar.js?v=3';
+import { initProductActions } from './modules/productActions.js?v=4';
+import { initSiteEnhancements } from './modules/siteEnhancements.js?v=3';
 import { initScrollAnimations } from './modules/scrollAnimations.js';
 import { initCounters } from './modules/counters.js';
 import { initPageTransitions } from './modules/pageTransitions.js';
 import { initPremiumInteractions } from './modules/premiumInteractions.js';
 
-// ES modules are deferred and this entry point is loaded at the end of every
-// page, so every global interaction can initialise immediately without a
-// second DOM-ready pass.
-initNavbar();
-initProductActions();
-initSiteEnhancements();
-initScrollAnimations();
-initCounters();
-initPageTransitions();
-initPremiumInteractions();
+// A decorative or optional initializer must never prevent the page content
+// and the remaining controls from becoming usable.
+const initializers = [
+  ['scroll animations', initScrollAnimations],
+  ['navbar', initNavbar],
+  ['product actions', initProductActions],
+  ['site enhancements', initSiteEnhancements],
+  ['counters', initCounters],
+  ['page navigation', initPageTransitions],
+  ['premium interactions', initPremiumInteractions],
+];
+
+initializers.forEach(([name, initialize]) => {
+  try {
+    initialize();
+  } catch (error) {
+    console.error(`[Salam Vision] Unable to initialize ${name}.`, error);
+  }
+});

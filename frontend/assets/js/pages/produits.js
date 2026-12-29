@@ -14,12 +14,17 @@
   lourd, pas le navigateur.
 */
 
-import { fetchProducts } from '../data/products.js';
-import { fetchCategories } from '../data/categories.js';
-import { fetchBrands } from '../data/brands.js';
-import { renderProductCard } from '../components/productCard.js';
+import { fetchProducts } from '../data/products.js?v=3';
+import { fetchCategories } from '../data/categories.js?v=3';
+import { fetchBrands } from '../data/brands.js?v=3';
+import { renderProductCard } from '../components/productCard.js?v=3';
 import { escapeHtml } from '../utils/escapeHtml.js';
 import { loadingState, errorState, bindPageRetry } from '../utils/states.js';
+
+// The catalogue is intentionally rendered as one continuous grid. Keeping the
+// request comfortably above the current database size prevents the API total
+// from describing products that are hidden on a later page.
+const CATALOG_PAGE_SIZE = 200;
 
 const state = {
   search: '',
@@ -99,7 +104,9 @@ function renderPagination(page, totalPages) {
   pagination.innerHTML = buttons;
 }
 
+let renderVersion = 0;
 async function render() {
+  const version = ++renderVersion;
   const grid = document.getElementById('productsGrid');
   const emptyState = document.getElementById('shopEmptyState');
   grid.setAttribute('aria-busy', 'true');
@@ -117,9 +124,10 @@ async function render() {
       enStock: state.inStockOnly ? 'true' : '',
       tri: state.sort,
       page: state.page,
-      taille: 9,
+      taille: CATALOG_PAGE_SIZE,
     });
   } catch (error) {
+    if (version !== renderVersion) return;
     // Le backend est peut-etre indisponible (serveur eteint, probleme
     // reseau...) : sans ce filet, la grille resterait silencieusement
     // vide, sans aucune indication du probleme pour l'utilisateur.
@@ -131,6 +139,7 @@ async function render() {
     return;
   }
 
+  if (version !== renderVersion) return;
   state.page = result.page;
 
   document.getElementById('resultsCount').textContent =

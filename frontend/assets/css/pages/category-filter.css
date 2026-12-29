@@ -1,0 +1,150 @@
+/* Shared catalogue filter cards: categories, brands, price and stock. */
+.page-products .filter-card {
+  min-width: 0;
+  padding: 14px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+}
+.page-products .filter-card .filter-block__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin: 0 0 12px;
+}
+body.page-products #shopFilters .filter-card h3 {
+  margin: 0 0 12px;
+  padding: 0;
+  font-family: var(--font-body), sans-serif;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .07em;
+  color: #0b1220;
+  text-transform: uppercase;
+}
+.page-products .filter-card .filter-reset {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: .7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.page-products .filter-card .filter-reset:hover { color: #1d4ed8; text-decoration: underline; }
+.page-products .filter-card .filter-reset:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.page-products :is(#categoryFilters, #brandFilters) {
+  gap: 4px;
+  max-height: 272px;
+  padding: 2px 5px 2px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #c3d1e4 transparent;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.page-products :is(#categoryFilters, #brandFilters)::-webkit-scrollbar { width: 5px; }
+.page-products :is(#categoryFilters, #brandFilters)::-webkit-scrollbar-track { background: transparent; }
+.page-products :is(#categoryFilters, #brandFilters)::-webkit-scrollbar-thumb { background: #c3d1e4; border-radius: 10px; }
+.page-products :is(#categoryFilters, #brandFilters)::-webkit-scrollbar-thumb:hover { background: #94a9c6; }
+.page-products #shopFilters .filter-card .filter-checkbox {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  color: #475569;
+  font-size: .78rem;
+  line-height: 1.5;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.page-products #shopFilters .filter-card .filter-checkbox > span:not(.filter-checkbox__count) { overflow-wrap: anywhere; }
+.page-products #shopFilters .filter-card .filter-checkbox:hover { background: #f4f7fc; }
+.page-products #shopFilters .filter-card .filter-checkbox:has(input:checked) { background: #eaf1ff; color: #1d4ed8; }
+.page-products #shopFilters .filter-card input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #b5c2d3;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+}
+/* Shared storefront input rules use !important; override only these checkboxes. */
+.page-products #shopFilters .filter-card input[type="checkbox"]:checked { background: #2563eb !important; border-color: #2563eb !important; }
+.page-products #shopFilters .filter-card input[type="checkbox"]:checked::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.page-products #shopFilters .filter-card input[type="checkbox"]:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.page-products #shopFilters .filter-card .filter-checkbox__count {
+  min-width: 22px;
+  margin: 0;
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-size: .7rem;
+  line-height: 1.5;
+  text-align: right;
+}
+.page-products #shopFilters .filter-card .filter-checkbox:has(input:checked) .filter-checkbox__count { color: #1d4ed8; background: #dce8ff; }
+@media (forced-colors: active) {
+  .page-products #shopFilters .filter-card input[type="checkbox"] { appearance: auto; }
+  .page-products #shopFilters .filter-card input[type="checkbox"]::after { content: none; }
+}
+
+/* Aligned card edges and one spacing rhythm, including the mobile drawer. */
+.page-products #shopFilters { gap: 14px; }
+.page-products #shopFilters .filter-card { width: 100%; box-sizing: border-box; margin: 0; }
+body.page-products #shopFilters .filter-block__header h3 { margin-bottom: 0; }
+.page-products #shopFilters .filter-card--stock .filter-checkbox { grid-template-columns: 18px minmax(0, 1fr); }
+.page-products #shopFilters .price-range-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.page-products #shopFilters .price-range-inputs > span { color: #94a3b8; font-size: .85rem; }
+.page-products #shopFilters .price-range-inputs input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  padding: 8px;
+  border: 1px solid #d9dee7 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #334155;
+  font-family: inherit;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.page-products #shopFilters .price-range-inputs input:focus {
+  outline: none;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 13%);
+}

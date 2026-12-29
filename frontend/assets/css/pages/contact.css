@@ -61,6 +61,7 @@
 
 .business-hours h3 {
   margin-bottom: var(--space-4);
+  color: #fff;
 }
 
 .business-hours__row {
@@ -69,6 +70,7 @@
   padding-block: var(--space-2);
   font-size: 0.88rem;
   border-bottom: 1px solid var(--color-gray-100);
+  color: #dbe7f7;
 }
 
 .business-hours__row:last-child {
@@ -77,8 +79,37 @@
 
 .business-hours__row span:last-child {
   font-weight: 600;
-  color: var(--color-text);
+  color: #fff;
 }
+
+.business-hours__row:last-child span:last-child { color: #f7cbd1; }
+
+.contact-map-card {
+  margin: var(--space-3) 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--radius-md);
+  background: #0b1220;
+  box-shadow: 0 16px 36px rgba(2,8,20,.24);
+}
+
+.contact-map-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  background: #101b2d;
+}
+
+.contact-map-card figcaption {
+  display: grid;
+  gap: .25rem;
+  padding: 1rem 1.1rem;
+  color: #fff;
+}
+
+.contact-map-card figcaption span { color: #cbd9ee; font-size: .86rem; }
 
 .map-placeholder {
   position: relative;
@@ -140,4 +171,10 @@
   .contact-layout {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 560px) {
+  .business-hours__row { gap: 1rem; }
+  .business-hours__row span:last-child { text-align: right; }
+  .contact-map-card img { max-height: none; }
 }

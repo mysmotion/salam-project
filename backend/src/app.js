@@ -20,6 +20,7 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const helmet = require('helmet');
 const morgan = require('morgan');
 
 const notFound = require('./middleware/notFound');
@@ -27,22 +28,54 @@ const errorHandler = require('./middleware/errorHandler');
 const routes = require('./routes');
 
 const app = express();
+app.locals.payments = require('./payments/service').createPaymentService({
+  pool: require('./config/db').pool,
+});
 
-// En developpement, on autorise toute origine locale (Live Server, le
-// serveur statique node, VS Code...) car le port change souvent d'un
-// poste a l'autre. En production, on se limiterait a CLIENT_URL uniquement.
-const allowedOrigins = [process.env.CLIENT_URL, /^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/].filter(Boolean);
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
+// CLIENT_URLS permet d'ajouter plusieurs origines explicites, separees par
+// des virgules. En developpement, les origines loopback et reseau prive sont
+// aussi acceptees afin que le meme frontend fonctionne sur desktop et mobile.
+const configuredOrigins = [
+  process.env.CLIENT_URL,
+  ...(process.env.CLIENT_URLS || '').split(','),
+].map((origin) => origin?.trim()).filter(Boolean);
+
+const developmentOriginPatterns = [
+  /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/,
+  /^http:\/\/\[::1\](?::\d+)?$/,
+  /^http:\/\/10(?:\.\d{1,3}){3}(?::\d+)?$/,
+  /^http:\/\/192\.168(?:\.\d{1,3}){2}(?::\d+)?$/,
+  /^http:\/\/172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}(?::\d+)?$/,
+];
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (configuredOrigins.includes(origin)) return true;
+  return process.env.NODE_ENV !== 'production'
+    && developmentOriginPatterns.some((pattern) => pattern.test(origin));
+}
+
+app.locals.isAllowedOrigin = isAllowedOrigin;
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.some((allowed) => (allowed instanceof RegExp ? allowed.test(origin) : allowed === origin))) {
-      return callback(null, true);
-    }
-    callback(new Error('Origine non autorisée par CORS.'));
+    if (isAllowedOrigin(origin)) return callback(null, true);
+    const error = new Error('Origine non autorisée par CORS.');
+    error.statusCode = 403;
+    return callback(error);
   },
   credentials: true,
 }));
-app.use(express.json());
+app.use(helmet({
+  // Product images are intentionally consumed by the separately hosted
+  // storefront during local/LAN development.
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
+app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
 if (process.env.NODE_ENV !== 'test') {

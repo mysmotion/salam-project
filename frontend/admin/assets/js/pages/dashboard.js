@@ -8,6 +8,8 @@
 
 import api from '../api.js';
 import { requireAuth } from '../authGuard.js';
+import { escapeHtml } from '../../../../assets/js/utils/escapeHtml.js';
+import { paymentLabel } from '../../../../assets/js/utils/paymentStatus.js';
 
 function formatPrice(value) {
   return `${Number(value).toLocaleString('fr-FR')} DH`;
@@ -25,12 +27,15 @@ async function loadStats() {
   const stats = await api.get('/stats/dashboard');
 
   document.getElementById('statProducts').textContent = stats.totalProducts;
+  document.getElementById('statCategories').textContent = stats.totalCategories;
+  document.getElementById('statBrands').textContent = stats.totalBrands;
   document.getElementById('statOrders').textContent = stats.totalOrders;
   document.getElementById('statCustomers').textContent = stats.totalCustomers;
   document.getElementById('statRevenue').textContent = formatPrice(stats.revenue);
   document.getElementById('statOrdersMonth').textContent = stats.ordersThisMonth;
   document.getElementById('statPending').textContent = stats.pendingOrders;
   document.getElementById('statNewMessages').textContent = stats.newMessages;
+  document.getElementById('statAccounts').textContent = stats.totalAccounts;
 }
 
 function formatShortDate(isoDate) {
@@ -65,13 +70,13 @@ async function loadRecentOrders() {
 
   tbody.innerHTML = items
     .map((order) => {
-      const status = STATUS_LABELS[order.status];
+      const status = STATUS_LABELS[order.status] || { label: order.status, badge: 'badge--gray' };
       return `
         <tr>
-          <td>${order.order_number}</td>
-          <td>${order.prenom} ${order.nom}<br /><span style="color:var(--color-text-secondary); font-size:0.78rem;">${order.email || ''}${order.email && order.telephone ? ' — ' : ''}${order.telephone || ''}</span></td>
+          <td>${escapeHtml(order.order_number)}</td>
+          <td>${escapeHtml(order.prenom)} ${escapeHtml(order.nom)}<br /><span style="color:var(--color-text-secondary); font-size:0.78rem;">${escapeHtml(order.email || '')}${order.email && order.telephone ? ' — ' : ''}${escapeHtml(order.telephone || '')}</span></td>
           <td>${formatPrice(order.total)}</td>
-          <td><span class="badge ${status.badge}">${status.label}</span></td>
+          <td><span class="badge ${status.badge}">${escapeHtml(status.label)}</span><br /><span class="badge badge--blue">${escapeHtml(paymentLabel(order))}</span></td>
         </tr>
       `;
     })
@@ -92,9 +97,9 @@ async function loadRecentMessages() {
     .map(
       (msg) => `
         <tr>
-          <td>${msg.nom}</td>
-          <td>${msg.sujet}</td>
-          <td><span class="badge ${msg.status === 'nouveau' ? 'badge--blue' : 'badge--gray'}">${msg.status}</span></td>
+          <td>${escapeHtml(msg.nom)}</td>
+          <td>${escapeHtml(msg.sujet)}</td>
+          <td><span class="badge ${msg.status === 'nouveau' ? 'badge--blue' : 'badge--gray'}">${escapeHtml(msg.status)}</span></td>
         </tr>
       `
     )
@@ -115,7 +120,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadRecentMessages(),
   ]);
 
-  results.forEach((result) => {
-    if (result.status === 'rejected') console.error('Erreur de chargement du tableau de bord :', result.reason);
-  });
+  const [statsResult, chartResult, ordersResult, messagesResult] = results;
+  if (statsResult.status === 'rejected') {
+    ['statProducts', 'statCategories', 'statBrands', 'statOrders', 'statCustomers', 'statRevenue', 'statOrdersMonth', 'statPending', 'statNewMessages', 'statAccounts']
+      .forEach((id) => { document.getElementById(id).textContent = '—'; });
+  }
+  if (chartResult.status === 'rejected') {
+    document.getElementById('recentOrdersChart').innerHTML = '<p class="empty-state">Le graphique est momentanément indisponible.</p>';
+  }
+  if (ordersResult.status === 'rejected') {
+    document.getElementById('recentOrdersBody').innerHTML = '<tr><td colspan="4" class="empty-state">Impossible de charger les commandes.</td></tr>';
+  }
+  if (messagesResult.status === 'rejected') {
+    document.getElementById('recentMessagesBody').innerHTML = '<tr><td colspan="3" class="empty-state">Impossible de charger les messages.</td></tr>';
+  }
 });
+
+// Refresh when returning to the dashboard or another admin tab mutates data.
+const refreshDashboard = () => Promise.allSettled([loadStats(), loadRecentOrdersChart(), loadRecentOrders(), loadRecentMessages()]);
+window.addEventListener('focus', refreshDashboard);
+window.addEventListener('storage', event => { if (event.key === 'salam-admin-data-changed') refreshDashboard(); });
+window.addEventListener('salam-admin-data-changed', refreshDashboard);
+
+window.setInterval(() => { if (!document.hidden) refreshDashboard(); }, 30000);

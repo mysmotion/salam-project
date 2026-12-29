@@ -10,6 +10,8 @@
 
 const asyncHandler = require('../utils/asyncHandler');
 const productModel = require('../models/productModel');
+const categoryModel = require('../models/categoryModel');
+const brandModel = require('../models/brandModel');
 const orderModel = require('../models/orderModel');
 const customerModel = require('../models/customerModel');
 const contactMessageModel = require('../models/contactMessageModel');
@@ -25,6 +27,10 @@ const getDashboardStats = asyncHandler(async (req, res) => {
     ordersThisMonth,
     pendingOrders,
     unreadCustomerMessages,
+    totalCategories,
+    totalBrands,
+    lowStockProducts,
+    totalAccounts,
   ] = await Promise.all([
     productModel.countAll(),
     orderModel.countAll(),
@@ -34,6 +40,10 @@ const getDashboardStats = asyncHandler(async (req, res) => {
     orderModel.countThisMonth(),
     orderModel.countPending(),
     customerMessageModel.countUnread(),
+    categoryModel.countAll(),
+    brandModel.countAll(),
+    productModel.countLowStock(),
+    require('../config/db').pool.query('SELECT COUNT(*) AS total FROM customers WHERE password_hash IS NOT NULL').then(([rows]) => rows[0].total),
   ]);
 
   res.json({
@@ -47,6 +57,10 @@ const getDashboardStats = asyncHandler(async (req, res) => {
       ordersThisMonth,
       pendingOrders,
       unreadCustomerMessages,
+      totalCategories,
+      totalBrands,
+      lowStockProducts,
+      totalAccounts,
     },
   });
 });

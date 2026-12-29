@@ -8,6 +8,8 @@
   serveur de toute facon (jamais confiance a une validation client seule).
 */
 
+import api from '../api.js';
+import { redirectToAdminPage } from '../adminRoutes.js?v=1';
 import { initThemeToggle } from '../../../../assets/js/modules/themeToggle.js';
 
 const RULES = {
@@ -82,18 +84,15 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.textContent = 'Réinitialisation...';
 
     try {
-      const response = await fetch('http://localhost:5050/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, password: passwordInput.value }),
+      const body = await api.postEnvelope('/auth/reset-password', {
+        token,
+        password: passwordInput.value,
       });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.message || 'Une erreur est survenue.');
 
       successEl.textContent = `${body.message} Redirection...`;
       successEl.hidden = false;
       form.hidden = true;
-      setTimeout(() => { window.location.href = 'login.html'; }, 1800);
+      setTimeout(() => { redirectToAdminPage('login.html'); }, 1800);
     } catch (error) {
       errorEl.textContent = error.message;
       errorEl.hidden = false;
